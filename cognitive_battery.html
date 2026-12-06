@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive Test Battery</title>
+<style>
+/*
+VOICE: clinical lab instrument, calm and exact.
+IDEA: a lab protocol sheet: ruled rows, one per test, tick box and order number in the margin.
+PICTURE: the selection list itself; participant screens are plain dark-grey stimulus screens.
+COLOUR and TYPE: white sheet, near-black ink, deep teal accent; category chips coloured. System sans, tabular numbers.
+LAYOUT: one column up to 980px; sticky bottom bar with totals and Confirm.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15171a,#e9ecef);--mute:light-dark(#5d646c,#9aa3ab);--rule:light-dark(#e2e5e8,#2a2e33);--acc:light-dark(#0b6e69,#3cc3b8);--accink:light-dark(#fff,#062a28);--bar:light-dark(#ffffffee,#121416ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+#setup{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 120px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.lscombo{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg)}
+.lscombo .lsbtn{border:0;border-radius:0;border-right:1px solid var(--rule)}
+.lscombo .lsn{border-radius:0;background:transparent;padding:4px 6px 4px 10px;white-space:nowrap}
+.lsbtn{background:var(--bg);color:var(--ink)}
+.lsn{display:flex;align-items:center;gap:8px;font-size:14px;border-radius:6px;padding:4px 4px 4px 10px;color:var(--mute)}
+.lsn input{width:54px;min-height:34px;padding:4px 6px}
+.lshelp{font-size:14px;line-height:1.5;margin:10px 0 0;max-width:78ch;padding:6px 12px;border-left:3px solid #f0a35e;background:light-dark(#fff8f0,#2a2017);color:var(--ink)}
+.lshelp[hidden]{display:none}.lshelp p{margin:6px 0}
+.tools .lsinfo-btn{padding:0;width:40px;border:0;border-left:1px solid var(--rule);border-radius:0;display:grid;place-items:center;color:light-dark(#b8600f,#ffb066)}
+.tools .lsinfo-btn[aria-expanded=true]{background:light-dark(#fff1e2,#2a2017)}
+.lsinfo{font-size:14px;margin:6px 0 0;color:var(--mute)}.lsinfo:empty{display:none}.lsinfo b{color:var(--ink)}
+.pdev.qver{padding-left:0}
+.qver{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-left:30px}.qver legend{float:left;padding:0;margin-right:6px;font-size:14px}.qver label{min-height:32px;gap:8px}
+#home{max-width:760px;margin:0 auto;padding:clamp(40px,8vh,90px) max(4vw,16px) 60px}
+.homebtns{display:grid;gap:8px;margin-top:22px;max-width:420px}
+.hb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;text-align:left;min-height:46px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.hb b{font-size:16px;font-weight:600}.hb span{font-size:15px;color:var(--mute)}.hb em{font-style:normal;font-weight:600;color:var(--ink)}
+.hb:hover{border-color:var(--mute)}
+.hnote{font-size:13px;color:var(--mute);margin-top:18px}
+.hintro{font-size:13.5px;color:var(--mute);max-width:420px;margin:18px 0 0;line-height:1.5}
+.homelink{border:0;background:none;color:var(--mute);padding:0;min-height:32px;font-size:14px;margin-bottom:10px;cursor:pointer;text-decoration:underline dotted}
+.ver{font-size:13px;color:var(--mute);margin:-4px 0 8px}
+.notes{grid-column:1/-1}.notes>span{font-weight:500!important;color:var(--mute);font-size:13px!important}.notes i{font-weight:400}
+.notes textarea{font-size:14px;color:var(--mute);border-color:var(--rule);background:light-dark(#fafafa,#17191b)}.notes textarea::placeholder{color:light-dark(#b0b5ba,#5b6168)}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:9px 10px;width:100%;resize:vertical}
+.endnotes{flex-basis:100%;display:grid;justify-items:center;gap:6px;margin-bottom:6px}
+.endnotes label{font-size:14px;color:#c9ccd0}
+.end .endnotes textarea{width:min(720px,90vw);height:72px;background:#111;color:#eee;border:1px solid #555;font-size:15px}
+.rs{background:#fff3a3;color:#15171a;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px}
+.chk .rs{min-width:8.5em;text-wrap:balance}
+.field input[type=radio]{flex-shrink:0}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;padding:20px 0;border-block:2px solid var(--ink)}
+.field>span,.field legend{display:block;font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:40px}
+input[type=text],input:not([type]),input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:9px 10px;min-height:44px}
+#pid{width:100%;max-width:260px}
+#ivs{width:84px;min-height:36px;padding:4px 8px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);grid-column:1/-1}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}.tools-end{margin:20px 0 4px}.tools{gap:6px}.tools button{padding:0 11px}
+.tools button.on{background:light-dark(#dcf1ee,#11403c);border-color:var(--acc);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+.primary{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.row,.colhead{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:16px;align-items:start}
+.colhead{font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 0}
+.colhead span:not(:first-child){text-align:center}
+.row{padding:20px 0;border-bottom:1px solid var(--rule)}
+.row.off .info{opacity:.5}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.head h3{margin:0;font-size:19px;line-height:1.25}
+.tag{font-size:13px;font-weight:600;color:var(--c);border:1.5px solid var(--c);border-radius:99px;padding:1px 10px;white-space:nowrap}
+.min{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.info p{margin:6px 0 10px;max-width:68ch}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0}
+dd a{color:var(--acc);text-underline-offset:2px}
+.cell{display:flex;justify-content:center;padding-top:2px}
+.cell input[type=checkbox]{width:26px;height:26px}
+.cell input[type=number]{width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.more{font-size:14px;color:var(--mute);margin:16px 0}
+.recover:not(:empty){margin-top:20px;padding:14px 16px;border-left:4px solid #d1495b;background:light-dark(#fdf1f2,#2a1619);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{position:fixed;inset:auto 0 0;background:var(--bar);backdrop-filter:blur(6px);border-top:1px solid var(--rule)}
+.bar>div{max-width:980px;margin:0 auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+#foot{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+#err{font-size:13px;color:#d1495b;margin:0;flex-basis:100%}
+#err:empty{display:none}
+@media(max-width:600px){.row,.colhead{grid-template-columns:minmax(0,1fr) 44px 64px;gap:10px}dl{grid-template-columns:1fr}dt{margin-top:4px}.cell input[type=number]{width:52px}}
+
+/* participant stage */
+#stage{position:fixed;inset:0;background:#1d1e20;color:#f1f1f1;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;z-index:5}
+#stage[hidden]{display:none}
+#stage.form{place-items:start center;overflow-y:auto}
+.qf{max-width:760px;width:100%;padding:40px 20px 90px;text-align:left;font-size:17px}
+.qf h1{font-size:34px;margin:0 0 6px}.qf h2{font-size:21px;margin:40px 0 4px;padding-bottom:6px;border-bottom:1px solid #45484c}
+.qnote{color:#a7abb0;margin:6px 0 0}.qhint{display:block;color:#a7abb0;font-size:14px;margin:-4px 0 8px}
+.q{margin:20px 0}.ql{display:block;font-weight:600;margin-bottom:8px}.ql i{font-weight:400;color:#a7abb0}
+.q.miss .ql{color:#ff6b60}.q.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid #45484c;border-radius:8px;padding:8px 12px;min-height:44px;background:#26282b;cursor:pointer}
+.opts label:has(input:checked){border-color:#3cc3b8;background:#123b38}
+.kss{display:grid}.kss b{display:inline-block;width:1.4em}
+.qf input[type=number],.qf input[type=text],.qf select{background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;min-height:44px}
+.qf input[type=number]{width:120px}.qf input[type=text]{width:min(100%,360px)}
+.sndbtn,.qgo{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #6b7075;background:#2b2d30;color:#eee;cursor:pointer;margin-bottom:10px}
+.qgo{background:#3cc3b8;color:#062a28;border-color:#3cc3b8;font-weight:700;margin-top:20px;padding:0 28px}
+.qerr{color:#ff6b60;min-height:1em;margin:24px 0 0}
+body.running{cursor:none}
+body.running.mouse{cursor:default}
+.boxes{display:flex;gap:min(4vw,40px)}
+.bx{display:grid;justify-items:center;gap:18px}
+.rtbox{width:min(17vw,130px);aspect-ratio:1;border:4px solid #e6e6e6;border-radius:4px;display:grid;place-items:center;font:800 min(11vw,88px)/1 system-ui,sans-serif;color:#fff}
+.rtbox.lit{background:#ffd60a;border-color:#ffd60a}
+.dsst{display:grid;justify-items:center;gap:min(9vh,80px)}
+.dkey{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid #9aa0a6;width:min(92vw,720px)}
+.dkey>div{display:grid;justify-items:center;padding:8px 0;border-left:1px solid #5f6368;color:#f1f1f1}
+.dkey>div:first-child{border-left:0}.dkey b{border-top:1px solid #5f6368;width:100%;text-align:center;padding-top:6px;font-size:22px}
+.dsym{height:130px;color:#fff}
+.pos{display:flex;align-items:center;gap:min(12vw,180px)}
+.pbox{width:min(15vw,120px);aspect-ratio:1;border:3px solid #d0d0d0;display:grid;place-items:center}
+.tgt{width:44%;aspect-ratio:1;background:#fff;border-radius:50%}
+.pc{font-size:60px;width:100px;text-align:center;line-height:1}
+.corsi{position:relative;width:min(90vw,calc(78vh*1.3));aspect-ratio:1.3;background:#2a2c30;border-radius:10px}
+.cb{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);background:#3a6bd1;border-radius:6px}
+.cb.lit{background:#ffd60a}
+.cmsg{text-align:center;margin-top:14px;font-size:20px;color:#c9ccd0;min-height:30px}
+.tmt{width:min(96vw,calc(88vh*1.47));height:auto;display:block}
+.tmt circle{fill:#2b2d30;stroke:#e6e6e6;stroke-width:3}.tmt .done circle{fill:#1f6f43;stroke:#30d158}.tmt .err circle{fill:#9b1c1c;stroke:#ff453a}
+.tmt text{fill:#fff;font:600 24px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tmt text.lab{font-size:16px;fill:#a7abb0}
+.pegwrap{display:grid;justify-items:center;width:min(94vw,900px)}
+.pg{width:100%;height:auto;display:block}.pg.small{width:46%}
+.glabel{font-size:16px;color:#a7abb0;margin-top:6px}
+.pinfo{font-size:20px;margin-top:10px;color:#e6e6e6}.pmsg{color:#ffcc00;margin-left:16px}
+.wrow{display:flex;gap:min(3vw,28px);justify-content:center}
+.wkey{border-radius:10px;padding:4px}.wkey:hover{outline:3px solid #9aa0a6}
+.wrow svg,.wresp svg{width:min(16vw,125px);height:auto;display:block}
+.wresp{margin-top:min(7vh,56px);display:flex;justify-content:center}
+.money{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:22px;margin-bottom:34px;justify-content:center;font-variant-numeric:tabular-nums}
+.decks{display:flex;gap:min(3vw,32px);justify-content:center}
+.deck{width:min(18vw,140px);aspect-ratio:.68;border-radius:12px;background:repeating-linear-gradient(45deg,#2f4f9e 0 10px,#2a4589 10px 20px);border:4px solid #e6e6e6;display:grid;place-items:center;font:800 44px system-ui,sans-serif;color:#fff}
+.deck.empty{opacity:.2}.deck.pick{border-color:#ffd60a}
+.igtres{min-height:96px;margin-top:28px;font-size:28px;text-align:center;line-height:1.5}
+.wtype{font:600 40px system-ui,sans-serif;border-bottom:3px solid #9aa0a6;min-width:280px;min-height:62px;display:inline-block;padding:0 12px}
+.wlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:20px auto 0;min-height:44px}
+.wlist span{background:#2b2d30;border:1px solid #45484c;border-radius:6px;padding:4px 12px;font-size:20px}
+#disp{width:100%;display:grid;place-items:center;padding:24px}
+.scr{max-width:780px;text-align:center}
+.scr h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:.01em;margin-bottom:28px}
+.scr .txt{font-size:clamp(18px,2vw,23px);line-height:1.55}
+.scr .txt p{margin:0 0 16px}
+.scr .nav{margin-top:40px;color:#a7abb0;font-size:18px}
+kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;border-bottom-width:3px;border-radius:6px;font:600 .9em system-ui,sans-serif;color:#fff}
+.fix{font-size:64px;font-weight:300;line-height:1}
+.pvt{width:min(420px,80vw);height:170px;background:#000;border:2px solid #444;border-radius:8px;display:grid;place-items:center}
+.ctr{font:700 84px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#ff453a;font-variant-numeric:tabular-nums}
+.pvtmsg{font-size:30px;font-weight:600;color:#ffcc00}
+.word{font-size:clamp(64px,9vw,110px);font-weight:800;letter-spacing:.03em}
+.arrows{font-size:clamp(56px,8vw,96px);font-weight:700;letter-spacing:.18em;line-height:1}
+.digits{font:700 clamp(48px,6vw,72px)/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.25em;min-height:90px;margin:8px 0}
+.fb{font-size:34px;font-weight:600}.fb.ok{color:#34c759}.fb.no{color:#ff453a}.fb.slow{color:#ffcc00}
+#legend{position:fixed;left:0;right:0;bottom:7vh;display:flex;justify-content:center;flex-wrap:wrap;gap:28px;font-size:19px;color:#c9ccd0}
+#legend span{display:flex;align-items:center;gap:10px}
+.sw{width:18px;height:18px;border-radius:3px;display:inline-block}
+.end{position:fixed;left:0;right:0;bottom:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px;color:#9aa0a6;cursor:auto}
+.end button{background:#2b2d30;color:#e6e6e6;border-color:#45484c;min-height:40px;font-size:14px}
+.end textarea{width:min(720px,90vw);height:120px;background:#111;color:#ddd;border:1px solid #444;font:12px ui-monospace,monospace}
+
+/* results view (same layout as the data dashboard) */
+#results{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#faf9f7;color:#1f1e1b;cursor:auto;color-scheme:light;
+  --dbg:#faf9f7;--dpanel:#fff;--dfg:#1f1e1b;--dmut:#6b6862;--dline:#e4e1db;--dbad:#b3261e;--dgrid:#ecebe7;
+  --c0:#2f6fdf;--c1:#d9822b;--c2:#2e9e6b;--c3:#8a5cd1;--c4:#d14d72;--dserif:Georgia,"Times New Roman",serif;
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#results .rw{max-width:1040px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:30px}
+#results .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+#results h1{font-family:var(--dserif);font-weight:400;font-size:30px;margin:0;line-height:1.2}
+#results h2{font-size:18px;font-weight:600;margin:0 0 6px}
+#results .rk{margin:0 0 4px;font-size:13px;color:#9b1c1c;font-weight:600}
+#results .sub{color:var(--dmut);font-size:13px;margin:6px 0 0}#results .take{margin:12px 0 0}
+#results .qwarn{margin:10px 0 0;font-size:13px;background:#fff3a3;display:inline-block;padding:3px 8px;border-radius:4px}
+#results .rnotes{font-size:13px;color:var(--dmut);margin:8px 0 0}
+#results .ra{display:flex;gap:8px;flex-wrap:wrap}#results .ra button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border:1px solid #c9ccd0;border-radius:6px;background:#fff;color:#1f1e1b;cursor:pointer}
+#results .dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#results .dcard{background:var(--dpanel);border:1px solid var(--dline);border-radius:10px;padding:18px;min-width:0}
+#results .k{font-size:13px;color:var(--dmut)}#results .v{font-family:var(--dserif);font-size:34px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+#results .v.sm{font-size:22px}#results .n{font-size:13px;color:var(--dmut);margin-top:4px}
+#results .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--dmut);margin:8px 0 12px}
+#results .legend span{display:inline-flex;align-items:center;gap:6px}#results .legend .sw{width:10px;height:10px;border-radius:2px}
+#results .dchart{position:relative}#results .dchart svg{display:block}
+#results .dchart .lab,#results .dchart .val{font-size:12px;fill:var(--dfg)}#results .dchart .tick{font-size:12px;fill:var(--dmut)}
+#results .dtip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--dline);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:8px;padding:8px 10px;font-size:12px;max-width:250px;z-index:2}
+#results .dtip b{display:block;margin-bottom:2px}#results .dtip div{color:var(--dmut)}
+#results .tablewrap{overflow-x:auto}
+#results table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#results th{text-align:left;font-weight:600;color:var(--dmut);border-bottom:1px solid var(--dline);padding:6px 8px;white-space:nowrap}
+#results td{padding:6px 8px;border-bottom:1px solid var(--dline);vertical-align:top}
+#results .num{text-align:right}#results .low{color:var(--dbad);font-weight:600}#results th small{display:block;font-weight:400;font-size:.85em}
+#results details{font-size:13px;color:var(--dmut)}#results summary{cursor:pointer;color:var(--dfg)}
+.rlink{position:fixed;right:18px;bottom:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;text-decoration:underline dotted;cursor:pointer;min-height:32px;padding:0 6px}
+.rlink:hover,.rlink:focus-visible{color:#c9ccd0}
+.rpanel{max-width:760px;width:100%;padding:40px 20px 60px;text-align:left;cursor:auto;font-size:16px}
+.rpanel h1{font-size:32px;margin:0 0 4px}.rpanel h2{font-size:19px;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid #45484c}
+.rsub{color:#a7abb0;margin:0}.rhint{display:block;color:#a7abb0;font-size:14px;margin:0 0 10px}
+.savest{list-style:none;padding:0;margin:0 0 12px}.savest li{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.savest i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:800}
+.savest .ok i{background:#0aac23}.savest .no i{background:#dc3c3d}
+.rbtns,.rfoot{display:flex;flex-wrap:wrap;gap:8px}.rfoot{margin-top:36px;justify-content:space-between}
+.rpanel button{font:inherit;font-size:15px;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #45484c;background:#2b2d30;color:#e6e6e6;cursor:pointer}
+.rpanel textarea{width:100%;min-height:90px;background:#111;color:#eee;border:1px solid #555;border-radius:6px;padding:10px;font:inherit;font-size:15px}
+.recrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex-basis:100%}
+.scr .demonote{display:inline-block;margin-top:6px;font-size:13px;color:#9aa0a6}
+.scr .vr{font:inherit;font-size:16px;min-height:44px;padding:0 22px;border-radius:6px;border:1px solid;cursor:pointer}
+.rpanel .vr,.end .vr,.scr .vr{background:#2b5f9e!important;border-color:#2b5f9e!important;color:#fff!important;font-weight:600}
+@media print{body.showres>*:not(#results){display:none!important}#results{position:static;overflow:visible;background:#fff}#results .ra{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+  <h1>Welcome!</h1>
+  <div id="recoverHome" class="recover"></div>
+  <div class="homebtns">
+    <button type="button" class="hb" id="hShort"><b>Short demo</b><span>– about 30 min</span></button>
+    <button type="button" class="hb" id="hFull"><b>Long demo</b><span>– about 106 min</span></button>
+    <button type="button" class="hb adv" id="hAdv"><b>Advanced</b><span>– researcher settings</span></button>
+  </div>
+  <p class="hintro"><em>A computerised battery of 18 classic cognitive tests (attention, memory, reaction time, planning and decision-making). Please run on a laptop or desktop computer with a keyboard, and a mouse if possible. Do not run on a tablet or phone. Responses are only saved on this computer.</em></p>
+</main>
+
+<main id="setup" hidden>
+  <button type="button" class="homelink" id="toHome">← Home</button>
+  <h1>Cognitive test battery</h1>
+  <p class="ver" id="ver"></p>
+  <p class="sub"><mark class="rs">Researcher setup</mark> Choose which tests to run and in what order, then confirm and hand the keyboard to the participant.</p>
+
+  <section class="panel">
+    <label class="field"><span>Participant ID</span><input id="pid" autocomplete="off" spellcheck="false" placeholder="e.g. P001"></label>
+    <fieldset class="field"><legend>Between tests</legend>
+      <label><input type="radio" name="iv" value="self" checked><span>Self-paced: the next test starts when the participant presses the spacebar</span></label>
+      <label><input type="radio" name="iv" value="timed"><span>Timed: the next test starts automatically after <input id="ivs" type="number" value="30" min="3" max="600"> s</span></label>
+    </fieldset>
+    <label class="chk"><input type="checkbox" id="quick"> <mark class="rs">Quick check mode</mark> shortened tasks, for trying out the setup (not for real data)</label>
+    <label class="chk"><input type="checkbox" id="qOn" checked> <mark class="rs">Start with the pre-session questionnaire</mark> filled in by the participant before the tests</label>
+    <fieldset class="chk qver"><legend>Questionnaire version</legend>
+      <label><input type="radio" name="qv" value="adult" checked><span>Adult (18+)</span></label>
+      <label><input type="radio" name="qv" value="teen"><span>Adolescent (13–17)</span></label>
+    </fieldset>
+    <label class="chk"><input type="checkbox" id="ravltVis"> Rey word list: show the words on screen instead of reading them aloud (use if the lab computer has no speakers or no English voice is installed on the computer)</label>
+    <fieldset class="chk qver pdev"><legend>Pointing device</legend>
+      <label><input type="radio" name="pd" value="mouse"><span>Mouse</span></label>
+      <label><input type="radio" name="pd" value="trackpad" checked><span>Trackpad</span></label>
+    </fieldset>
+    <label class="field notes"><span>Session notes <i>(optional, saved with the data)</i></span><textarea id="sNotes" rows="2" placeholder="e.g. testing room B; participant wore glasses; Amelie laptop"></textarea></label>
+  </section>
+
+  <div id="recover" class="recover"></div>
+
+  <div class="tools">
+    <button data-act="all" type="button">Select all</button>
+    <button data-act="none" type="button">Deselect all</button>
+    <button data-act="rnd" type="button">Random order</button>
+    <button data-act="chrono" type="button">Chronological order</button>
+    <span class="lscombo"><button data-act="latin" type="button" class="lsbtn">Latin square order</button><label class="lsn" title="Participant number within this group">participant no. <input id="lsn" type="number" min="1" step="1" inputmode="numeric" placeholder="1" aria-label="Participant number in this group"></label><button type="button" class="lsinfo-btn" id="lsHelpBtn" aria-expanded="false" aria-controls="lsHelp" title="What is a Latin square order?" aria-label="What is a Latin square order?"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></span>
+  </div>
+  <div class="lshelp" id="lsHelp" hidden><p><b>Latin square order</b> counterbalances the test order across participants: each person gets a different order, and over a full cycle every test appears equally often in each position and directly after every other test. Tick the tests first, enter the participant's number <i>within their group</i> (1 for the first person given this set of tests, 2 for the second, and so on), then click the button. Keep the same set of tests for everyone in a group.</p></div>
+  <p class="lsinfo"></p>
+  <div class="colhead"><span>Test</span><span>Run</span><span>Order</span></div>
+  <div id="list"></div>
+  <div class="tools tools-end">
+    <button data-act="all" type="button">Select all</button>
+    <button data-act="none" type="button">Deselect all</button>
+    <button data-act="rnd" type="button">Random order</button>
+    <button data-act="chrono" type="button">Chronological order</button>
+    <button data-act="latin" type="button" class="lsbtn">Latin square order</button>
+  </div>
+  <p class="lsinfo"></p>
+  <p class="more">The Rey test's delayed recall and recognition part is not listed separately: it is placed automatically about 20 minutes after the first part.</p>
+</main>
+
+<div class="bar" id="bar" hidden><div>
+  <p id="err"></p>
+  <span id="foot"></span>
+  <button id="go" class="primary" type="button">Confirm and start session</button>
+</div></div>
+
+<div id="stage" hidden><div id="disp"></div><div id="legend"></div></div>
+
+<script>
+{
+/* ============ VERSION ============
+   Change this whenever test descriptions, comments or procedures change; it is saved in every data file.
+   v1.0 (3 Dec 2026): first full version, 18 tests, questionnaire (adult/adolescent), Latin square ordering.
+   v1.1 (3 Dec 2026): explicit task names in data files (e.g. psychomotor_vigilance_task instead of pvt).
+   v1.2 (3 Dec 2026): explicit column and score names; clock time with milliseconds; seconds since session start;
+                      test comments rewritten in plain language.
+   v1.6 (5 Dec 2026): one data file per session (trials + session details + questionnaire); no separate summary file.
+   v1.7 (5 Dec 2026): results view uses the data dashboard layout (no data-quality checks); demo sessions offer "See your results".
+   v1.5 (5 Dec 2026): home page with short demo, long demo and advanced (researcher setup); demo sessions labelled in the data.
+   v1.4 (3 Dec 2026): end of session = thank-you screen + discreet Researcher link; both data files auto-downloaded;
+                      per-session browser backup until downloaded; warning before closing with unsaved data.
+   v1.3 (3 Dec 2026): researcher results view after the session (data-quality checks and scores); shorter comments;
+                      Corsi/digit sequences space-separated (Excel read 2-5-9 as a date); explicit Rey part names; UTF-8 CSV for Excel. */
+const BATTERY_VERSION = '1.7', BATTERY_DATE = '5 Dec 2026';
+
+/* ============ TEST LIBRARY ============
+   To attach a PDF to a citation, put the file next to this page (e.g. in a "pdfs" folder)
+   and set pdf:'pdfs/filename.pdf'. Without a PDF, the citation opens a Google Scholar search. */
+const CATS = {
+  'Reaction Time':'#0f8b8d','Motor & Implicit Learning':'#5f8a1f','Selective Attention':'#7a4fd6',
+  'Impulse Control':'#d1495b','Working Memory':'#c98a12','Cognitive Flexibility':'#00798c',
+  'Planning & Problem Solving':'#30638e','Decision-making & Risk':'#a14a76','Episodic Memory':'#4f6d7a'
+};
+const KEYNOTE = 'Press the <kbd>SPACEBAR</kbd> when you are ready to continue';
+const THANKS = '<p>Thank you for participating in this test. Your responses have been recorded!</p>';
+
+const TASKS = [
+ { id:'pvt', title:'Psychomotor Vigilance Task (PVT)', category:'Reaction Time', minutes:4,
+   desc:'Press the spacebar as fast as possible whenever a counter starts in the box. Measures sustained attention and alertness; highly sensitive to sleep loss.',
+   introduced:[{label:'Dinges & Powell (1985)', q:'Dinges Powell 1985 microcomputer analyses of performance on a portable simple visual RT task'}],
+   mostCited:[{label:'Basner & Dinges (2011)', q:'Basner Dinges 2011 maximizing sensitivity of the PVT to sleep loss'},
+              {label:'Basner et al. (2011)', q:'Basner Mollicone Dinges 2011 validity and sensitivity of a brief psychomotor vigilance test PVT-B'}],
+   comments:'Shortened 3-min version (PVT-B; validated in Basner et al., 2011 and used on the International Space Station). Random 2–5 s wait before counter starts. Lapse = response ≥ 355 ms. False start = press before counter or < 100 ms (too fast to be real reaction). Standard version: wait 2–10 s, lapse ≥ 500 ms.',
+   instructions:'<p>A box will appear in the middle of the screen. At random moments a red counter will start running inside it.</p><p>As soon as you see the counter start, press the <kbd>SPACEBAR</kbd> as fast as you can. Do not press before the counter appears.</p><p>The test lasts about 3 minutes.</p>',
+   run: runPVT },
+ { id:'stroop', title:'Stroop Task', category:'Selective Attention', minutes:3,
+   desc:'Report the ink colour of colour words while ignoring what the word says. Measures selective attention and interference control.',
+   introduced:[{label:'Stroop (1935)', q:'Stroop 1935 studies of interference in serial verbal reactions'}],
+   mostCited:[{label:'MacLeod (1991)', q:'MacLeod 1991 half a century of research on the Stroop effect'},
+              {label:'Golden (1978)', q:'Golden 1978 Stroop color and word test manual'}],
+   comments:'Original (Stroop, 1935): name the ink colours aloud from printed cards. Here: one word per screen (≤ 2 s), one key per colour (D F J K). 12 practice trials with feedback, then 16 congruent (RED in red), 16 incongruent (RED in blue), 16 neutral (XXXX) trials.',
+   instructions:'<p>Colour words (like <b>RED</b> or <b>BLUE</b>) will appear one at a time, printed in different ink colours.</p><p>Respond to the <b>ink colour</b>, not to the word:</p><p><kbd>D</kbd> red &nbsp; <kbd>F</kbd> green &nbsp; <kbd>J</kbd> blue &nbsp; <kbd>K</kbd> yellow</p><p>Be as fast and accurate as you can. You will start with a short practice.</p>',
+   run: runStroop },
+ { id:'flanker', title:'Eriksen Flanker Task', category:'Selective Attention', minutes:3,
+   desc:'Indicate which way the centre arrow points while ignoring the arrows on either side. Measures selective attention and response conflict.',
+   introduced:[{label:'Eriksen & Eriksen (1974)', q:'Eriksen Eriksen 1974 effects of noise letters upon the identification of a target letter'}],
+   mostCited:[{label:'Fan et al. (2002)', q:'Fan McCandliss Sommer Raz Posner 2002 testing the efficiency and independence of attentional networks'}],
+   comments:'Original (Eriksen & Eriksen, 1974): a row of letters, respond to the middle one. Here: as in the more widely used Attention Network Test (ANT; Fan et al., 2002), without its warning cues: 5 arrows, shown ≤ 1.5 s. 12 practice trials with feedback, then 24 congruent trials and 24 incongruent trials. Congruent trials = all arrows point the same way; Incongruent trials = middle arrow points the opposite way.',
+   instructions:'<p>A row of five arrows will appear. Look only at the <b>middle arrow</b>.</p><p>Press <kbd>F</kbd> if the middle arrow points <b>left</b> and <kbd>J</kbd> if it points <b>right</b>. Ignore the other arrows.</p><p>Be as fast and accurate as you can. You will start with a short practice.</p>',
+   run: runFlanker },
+ { id:'gonogo', title:'Go/No-Go Task', category:'Impulse Control', minutes:4,
+   desc:'Press the spacebar for frequent "go" shapes and hold back for rare "no-go" shapes. Measures response inhibition (impulse control).',
+   introduced:[{label:'Donders (1868)', q:'Donders 1868 on the speed of mental processes'}],
+   mostCited:[{label:'Simmonds et al. (2008)', q:'Simmonds Pekar Mostofsky 2008 meta-analysis of Go/No-go tasks'},
+              {label:'Rubia et al. (2001)', q:'Rubia 2001 mapping motor inhibition conjunctive brain activations go/no-go and stop tasks'}],
+   comments:'Based on classic design by Donders (1868). Here: go = green circle (press, 75%); no-go = red square (don’t press, 25%). 12 practice + 80 trials. Shape shown 500 ms; responses count ≤ 1 s.',
+   instructions:'<p>Shapes will appear one at a time in the middle of the screen.</p><p>When you see a <b style="color:#30d158">green circle</b>, press the <kbd>SPACEBAR</kbd> as fast as you can.</p><p>When you see a <b style="color:#ff453a">red square</b>, do <b>not</b> press anything.</p><p>You will start with a short practice.</p>',
+   run: runGoNoGo },
+ { id:'digitspan', title:'Digit Span (forward & backward)', category:'Working Memory', minutes:6,
+   desc:'Remember a sequence of digits and type it back, in the same order and then in reverse. Measures verbal short-term and working memory capacity.',
+   introduced:[{label:'Jacobs (1887)', q:'Jacobs 1887 experiments on prehension Mind'}],
+   mostCited:[{label:'Miller (1956)', q:'Miller 1956 the magical number seven plus or minus two'},
+              {label:'Wechsler (1997)', q:'Wechsler 1997 WAIS-III administration and scoring manual'},
+              {label:'Wechsler (2008)', q:'Wechsler 2008 WAIS-IV technical and interpretive manual'}],
+   comments:'Original (WAIS): examiner reads digits aloud and person repeats them. Here: each digit on screen for 0.8 s, then 0.2 s blank, and typed back. Forward 3–9 digits, then backward 2–8. 2 sequences per length; stops when both are wrong. Span = longest length with ≥ 1 correct.',
+   instructions:'<p>Digits will appear one at a time on the screen.</p><p>When they have finished, type them back using the number keys and press <kbd>ENTER</kbd>.</p><p>First you will type them in the <b>same order</b>. Later you will type them in <b>reverse order</b>.</p><p>The sequences get longer as you go. There is one practice trial.</p>',
+   run: runDigitSpan },
+ { id:'nback', title:'N-Back (2-back)', category:'Working Memory', minutes:5,
+   desc:'Watch a stream of letters and press the spacebar when the letter matches the one shown two steps earlier. Measures working memory updating.',
+   introduced:[{label:'Kirchner (1958)', q:'Kirchner 1958 age differences in short-term retention of rapidly changing information'}],
+   mostCited:[{label:'Jaeggi et al. (2010)', q:'Jaeggi Buschkuehl Perrig Meier 2010 the concurrent validity of the N-back task as a working memory measure'},
+              {label:'Owen et al. (2005)', q:'Owen McMillan Laird Bullmore 2005 N-back working memory paradigm meta-analysis'}],
+   comments:'Letter 2-back. 1 letter every 2.5 s, for 500 ms. 1 practice block with feedback + 2 blocks × 22 letters, 7 targets each (~1 in 3). N level changeable in the code.',
+   instructions:'<p>Letters will appear one at a time.</p><p>Press the <kbd>SPACEBAR</kbd> whenever the letter is the <b>same as the one two letters before</b>.</p><p>For example, in <b>B &nbsp;K &nbsp;B</b> you would press on the second <b>B</b>. Do not press for other letters.</p><p>You will start with a short practice.</p>',
+   run: runNBack },
+ { id:'rt', title:'Simple & Choice Reaction Time', category:'Reaction Time', minutes:4,
+   desc:'Part 1: press the spacebar when an X appears in a box. Part 2: press the key under whichever of four boxes shows the X. Measures basic processing speed.',
+   introduced:[{label:'Donders (1868)', q:'Donders 1868 on the speed of mental processes'}],
+   mostCited:[{label:'Deary et al. (2011)', q:'Deary Liewald Nissan 2011 free easy-to-use computer-based simple and four-choice reaction time programme'}],
+   comments:'Replicates Deary–Liewald. Part 1, simple RT: 1 box; press the spacebar as soon as an X appears (8 practice + 20 trials). Part 2, 4-choice RT: 4 boxes, own key below them (Z, X, comma, full stop) (8 practice + 40 trials). Random 1–3 s wait before each X. X stays until response (≤ 3 s).',
+   instructions:'<p>This test has two short parts.</p><p><b>Part 1:</b> a box will appear. When an <b>X</b> appears inside it, press the <kbd>SPACEBAR</kbd> as fast as you can.</p><p><b>Part 2</b> will be explained afterwards. Each part starts with a few practice trials.</p>',
+   run: runRT },
+ { id:'dsst', title:'Digit Symbol Substitution (DSST)', category:'Reaction Time', minutes:3,
+   desc:'A key pairs each digit 1–9 with a symbol. For each symbol shown, press the matching digit as fast as possible. Measures processing speed and associative learning.',
+   introduced:[{label:'Wechsler (1939)', q:'Wechsler 1939 the measurement of adult intelligence'}],
+   mostCited:[{label:'Wechsler (1997)', q:'Wechsler 1997 WAIS-III administration and scoring manual'},{label:'Wechsler (2008)', q:'Wechsler 2008 WAIS-IV technical and interpretive manual'}],
+   comments:'Computerised version. Original (WAIS = Wechsler Adult Intelligence Scale): draw symbol under each digit. 6 practice items with feedback, then the test: as many symbols as possible in 90 s (the test stops after 90 s; score = number correct). Digit–symbol pairing shuffled each session.',
+   instructions:'<p>At the top of the screen is a key that pairs each number <b>1–9</b> with a symbol. It stays on screen throughout.</p><p>A symbol will appear in the middle. Press the <b>number key</b> that goes with it, as fast and accurately as you can. A new symbol appears straight away.</p><p>After a short practice, the test lasts 90 seconds.</p>',
+   run: runDSST },
+ { id:'srtt', title:'Serial Reaction Time Task (SRTT)', category:'Motor & Implicit Learning', minutes:7,
+   desc:'Press the key under whichever of four boxes lights up. Unknown to the participant, the positions follow a repeating sequence in most blocks. Measures implicit motor sequence learning.',
+   introduced:[{label:'Nissen & Bullemer (1987)', q:'Nissen Bullemer 1987 attentional requirements of learning evidence from performance measures'}],
+   mostCited:[{label:'Nissen & Bullemer (1987)', q:'Nissen Bullemer 1987 attentional requirements of learning evidence from performance measures'}],
+   comments:'Press key under one out of 4 boxes that lights up. 7 × 50 trials. Block 1 = random order; Blocks 2–5 = same 10-step order repeated (sequence from Nissen & Bullemer, 1987); Block 6 = random order again; Block 7 = sequence order again. Participants are not told about the repeated order. If they learn it (often without realising), they get faster during Blocks 2–5, suddenly slower in Block 6 when the order becomes random, and faster again in Block 7. Learning score = RT at Block 6 − average RT across Blocks 5 and 7.',
+   instructions:'<p>Four boxes will appear, with a key under each one: <kbd>Z</kbd> <kbd>X</kbd> <kbd>,</kbd> <kbd>.</kbd></p><p>When a box lights up, press the key under it as fast and accurately as you can. Use your middle and index fingers of both hands.</p><p>There are 7 short blocks with a rest between each.</p>',
+   run: runSRTT },
+ { id:'posner', title:'Posner Cueing Task', category:'Selective Attention', minutes:6,
+   desc:'An arrow cue points left or right, then a dot appears in one of two boxes; press the spacebar as soon as you see it. Measures how attention is shifted in space.',
+   introduced:[{label:'Posner (1980)', q:'Posner 1980 orienting of attention'}],
+   mostCited:[{label:'Posner (1980)', q:'Posner 1980 orienting of attention'}],
+   comments:'Cue = arrow (in some other versions: box flashes). Dot appears 500 ms after cue. Valid trial (80% of cued trials) = arrow points to dot; invalid trial (20% of cued trials) = arrow points away from dot; neutral trials = double-headed arrow ↔ points to both boxes, so no hint; catch trial (10% of trials) = arrow but no dot (checks for pressing without looking). 10 practice + 100 trials. Benefit = neutral RT − valid RT (time gained from a correct hint); Cost = invalid RT − neutral RT (time lost from a wrong hint).',
+   instructions:'<p>You will see a cross between two boxes. The cross will change into an arrow, then a white dot will appear in one of the boxes.</p><p>Press the <kbd>SPACEBAR</kbd> as soon as you see the dot, wherever it appears. The arrow usually points to the right box, but not always.</p><p>Keep your eyes on the centre. Sometimes no dot appears: then do not press.</p><p>You will start with a short practice.</p>',
+   run: runPosner },
+ { id:'stopsignal', title:'Stop-Signal Task', category:'Impulse Control', minutes:9,
+   desc:'Respond to the direction of an arrow, but stop your response if the arrow turns red. Measures how fast an action already started can be cancelled (stop-signal reaction time).',
+   introduced:[{label:'Lappin & Eriksen (1966)', q:'Lappin Eriksen 1966 use of a delayed signal to stop a visual reaction-time response'}],
+   mostCited:[{label:'Logan & Cowan (1984)', q:'Logan Cowan 1984 on the ability to inhibit thought and action theory of an act of control'},
+              {label:'Verbruggen et al. (2019)', q:'Verbruggen 2019 consensus guide to capturing the ability to inhibit actions stop-signal task'}],
+   comments:'Follows guidelines in Verbruggen et al. (2019): agreed recommendations from the main stop-signal researchers on how to run and score Stop-Signal task. Stop signal (25% of trials) = arrow turns red shortly after appearing, try not to press. Stop delay = time between arrow appearing and turning red (starts at 250 ms and adapts to each person - if successfully stop = next delay is 50 ms longer, so harder to stop, if failed stop = next delay is 50 ms shorter, so easier to stop). 20 practice trials, then 4 blocks of 52 trials (13 stop trials per block). Feedback on speed between blocks, with a reminder not to wait for the red arrow. Main score: stop-signal RT (SSRT = how fast an action already started can be cancelled), integration method.',
+   instructions:'<p>An arrow will appear. Press <kbd>F</kbd> if it points <b>left</b> and <kbd>J</kbd> if it points <b>right</b>, as fast as you can.</p><p>Sometimes the arrow will first appear <b>white</b> and then, after a short delay, turn <b style="color:#ff453a">red</b>. When it turns red, try to <b>stop</b> and not press anything.</p><p>The delay changes from trial to trial, so the arrow may turn red very quickly or a little later. Stopping will not always be possible; that is normal. Do <b>not</b> wait for the red arrow: always respond as fast as you can.</p><p>You will start with a short practice.</p>',
+   run: runStopSignal },
+ { id:'corsi', title:'Corsi Block-Tapping', category:'Working Memory', minutes:5,
+   desc:'Blocks light up one at a time; click them in the same order. Measures visuospatial short-term memory span.',
+   introduced:[{label:'Corsi (1972)', q:'Corsi 1972 human memory and the medial temporal region of the brain'}],
+   mostCited:[{label:'Kessels et al. (2000)', q:'Kessels van Zandvoort Postma Kappelle de Haan 2000 the Corsi block-tapping task standardization and normative data'}],
+   comments:'Original: the examiner taps wooden blocks on a board and the person taps them back. Here: 9 blocks on screen (layout similar to the board) light up, and the person clicks them with the mouse. Blocks light up one per second (each lit for 0.7 s, then 0.3 s pause). Starts at 2 blocks; 2 sequences per length; stops when both are wrong. Scores (Kessels et al., 2000): span, total correct, span × total correct.',
+   instructions:'<p>You will see nine blue blocks. Some of them will light up yellow, one at a time.</p><p>When they have finished, <b>click the blocks in the same order</b> with the mouse.</p><p>The sequences get longer as you go. There is one practice trial.</p>',
+   run: runCorsi, mouse:true },
+ { id:'tmt', title:'Trail-Making Test (A & B)', category:'Cognitive Flexibility', minutes:5,
+   desc:'Click circles in order as fast as possible: numbers 1–25 (Part A), then alternating numbers and letters 1-A-2-B… (Part B). Measures processing speed (A) and task switching (B).',
+   introduced:[{label:'Partington & Leiter (1949)', q:'Partington Leiter 1949 Partington pathways test'}],
+   mostCited:[{label:'Reitan (1958)', q:'Reitan 1958 validity of the trail making test as an indicator of organic brain damage'},
+              {label:'Tombaugh (2004)', q:'Tombaugh 2004 trail making test A and B normative data stratified by age and education'}],
+   comments:'Original: join circles on paper with a pencil. Here: click circles on screen with mouse. Part A: 1 → 25. Part B: 1-A-2-B … → 13. Positions of the circles placed once and same for all participants. Wrong circle = red and is counted as error. Time limits: Part A 150 s, Part B 300 s. Cannot be compared to paper version (e.g. Tombaugh, 2004).',
+   instructions:'<p>Circles with numbers will appear on the screen.</p><p>Using the mouse, <b>click the circles in order</b>, starting at 1 and going up, as fast as you can. A line will join the circles you have clicked.</p><p>If you click the wrong circle it flashes red; just click the right one.</p><p>You will start with a short practice.</p>',
+   run: runTMT, mouse:true },
+ { id:'hanoi', title:'Tower of Hanoi', category:'Planning & Problem Solving', minutes:6,
+   desc:'Move a stack of disks from the left peg to the right peg, one at a time, never placing a larger disk on a smaller one. Measures planning and problem solving.',
+   introduced:[{label:'Lucas (1883)', q:'Lucas 1883 tour d\'Hanoi'},{label:'Simon (1975)', q:'Simon 1975 the functional equivalence of problem solving skills'}],
+   mostCited:[{label:'Goel & Grafman (1995)', q:'Goel Grafman 1995 are the frontal lobes implicated in planning functions interpreting data from the Tower of Hanoi'}],
+   comments:'Original: physical wooden puzzle. Here: click a peg to lift its top disk, click another to place it. Practice: 2 disks. Trials: 3 disks (min. 7 moves) and 4 disks (min. 15 moves). Illegal moves are blocked and counted. Problem ends if not solved after 3 min.',
+   instructions:'<p>You will see three pegs with a stack of disks on the left peg.</p><p>Move the whole stack to the <b>right peg</b>. Click a peg to pick up its top disk, then click another peg to put it there.</p><p>Rules: move one disk at a time, and never put a larger disk on a smaller one.</p><p>Try to use as few moves as possible. There is one practice problem.</p>',
+   run: runHanoi, mouse:true },
+ { id:'tol', title:'Tower of London', category:'Planning & Problem Solving', minutes:8,
+   desc:'Rearrange three coloured balls on pegs of different heights to match a goal picture in a set number of moves. Measures planning.',
+   introduced:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'}],
+   mostCited:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'},{label:'Culbertson & Zillmer (2001)', q:'Culbertson Zillmer 2001 Tower of London Drexel University TOL-DX'}],
+   comments:'Original: physical board and balls. Here: 3 balls on screen, moved by clicking the pegs. 12 problems as in Shallice (1982): 2 × 2-move, 2 × 3-move, 4 × 4-move, 4 × 5-move. Same start position and minimum moves shown. Problems chosen by computer once and same for all participants. Cannot be compared to commercial Tower of London test (TOL-DX; Culbertson & Zillmer, 2001) - not same problems. Problem ends if not solved after 2 min or 20 moves.',
+   instructions:'<p>You will see three pegs of different heights with red, green and blue balls. The tall peg holds 3 balls, the middle peg 2 and the short peg 1.</p><p>Make your board look like the <b>goal</b> picture shown above it. Click a peg to pick up its top ball, then click another peg to put it there.</p><p>Each problem tells you the smallest number of moves needed. Try to solve it in that number, and <b>plan before you start</b>.</p><p>There is one practice problem.</p>',
+   run: runTOL, mouse:true },
+ { id:'wcst', title:'Card Sorting Test (WCST-64)', category:'Cognitive Flexibility', minutes:8,
+   desc:'Match each card to one of four key cards by colour, shape or number. The rule is never told and changes without warning; only "Right"/"Wrong" feedback is given. Measures set-shifting and perseveration.',
+   introduced:[{label:'Berg (1948)', q:'Berg 1948 a simple objective technique for measuring flexibility in thinking'},{label:'Grant & Berg (1948)', q:'Grant Berg 1948 behavioral analysis of degree of reinforcement and ease of shifting to new responses in a Weigl-type card-sorting problem'}],
+   mostCited:[{label:'Heaton (1981)', q:'Heaton 1981 Wisconsin Card Sorting Test manual'},{label:'Kongs et al. (2000)', q:'Kongs Thompson Iverson Heaton 2000 Wisconsin Card Sorting Test-64 card version'}],
+   comments:'Original: physical cards sorted by hand. Here: click the matching key card on screen. 64-card version (WCST-64; Kongs et al., 2000) instead of 128. Rule order: colour → shape → number, repeated. A rule is completed after 10 correct sorts in a row; the rule then changes without warning. Ends when 6 rules have been completed (= 6 categories) or all 64 cards are used, whichever comes first. Same fixed card order for all. Main score: perseverative errors = wrong sorts made by sticking to a rule that no longer applies (e.g. still sorting by colour after the rule changed to shape). WCST trademarked and has manual (Heaton, 1981).',
+   instructions:'<p>You will see four cards at the top of the screen and one card at the bottom.</p><p><b>Click the top card that you think the bottom card goes with.</b></p><p>I cannot tell you how to match the cards, but after each choice you will be told whether you were <b>right</b> or <b>wrong</b>. Use this to get as many right as you can.</p><p>There is no time limit.</p>',
+   run: runWCST, mouse:true },
+ { id:'igt', title:'Iowa Gambling Task (IGT)', category:'Decision-making & Risk', minutes:8,
+   desc:'Choose cards from four decks to win as much money as possible. Two decks give big wins but bigger losses; two give small wins and smaller losses. Measures decision-making under uncertainty.',
+   introduced:[{label:'Bechara et al. (1994)', q:'Bechara Damasio Damasio Anderson 1994 insensitivity to future consequences following damage to human prefrontal cortex'}],
+   mostCited:[{label:'Bechara et al. (1994)', q:'Bechara Damasio Damasio Anderson 1994 insensitivity to future consequences following damage to human prefrontal cortex'}],
+   comments:'Each choice: click one of 4 decks (A, B, C, D). Card shows money won and sometimes money lost. Start with $2,000 loan; 100 choices (unbeknown to participant); 40 cards per deck. Payoffs as in original (Bechara et al., 1994). Bad decks A & B: win $100 per card but lose more overall (net −$250 every 10 cards; A = frequent smaller losses (5 per 10 cards), B = one big $1,250 loss per 10 cards). Good decks C & D: win $50 per card with smaller losses (net +$250 every 10 cards; C = frequent small losses, D = one $250 loss per 10 cards). In first 10 cards of each deck, losses come at original positions; after that their order is shuffled (same for every participant), with the same totals. Net score = good-deck choices (C + D) − bad-deck choices (A + B), per block of 20 choices. Rising score shows learning to prefer the good decks.',
+   instructions:'<p>You will see four decks of cards: <b>A, B, C and D</b>. Click a deck to pick a card from it.</p><p>Each card wins you some money, but some cards also make you lose money. Your goal is to <b>win as much money as possible</b>.</p><p>Some decks are worse than others. You can switch between decks as often as you like.</p><p>You start with a loan of <b>$2,000</b>. The money is not real, but play as if it were.</p>',
+   run: runIGT, mouse:true },
+ { id:'ravlt', title:'Rey Auditory Verbal Learning Test (RAVLT)', category:'Episodic Memory', minutes:12,
+   desc:'Learn a list of 15 words over five readings, recall an interference list, then recall the first list immediately, after a 20-minute delay, and in a recognition test. Measures verbal learning and memory.',
+   introduced:[{label:'Rey (1941)', q:'Rey 1941 L\'examen psychologique dans les cas d\'encéphalopathie traumatique'}],
+   mostCited:[{label:'Schmidt (1996)', q:'Schmidt 1996 Rey Auditory Verbal Learning Test a handbook'}],
+   comments:'Original: examiner read words aloud and wrote down what person said. Here: lists A & B read by computer voice, 1 word per second (or shown on screen, 1 word per second: setup option). Steps: (1) list A (15 words) is read and person types every word they remember. Repeated 5 times with same list (trials 1–5, learning). (2) A different list B is read once and recalled (it interferes with memory of list A). (3) Person recalls list A again without hearing it (trial 6, immediate recall). Auto-scored (small misspellings and plurals accepted; scoring saved). (4) ~20 min later (placed automatically in the session; participant waits if needed): recall list A once more (trial 7, delayed recall). (5) Recognition: 50 words shown one at a time; person says whether each was in list A by pressing Y or N (= 15 list A words + 15 list B words + 20 new words). 20 new words were created for this battery and are not the ones on the published recognition sheet, so recognition scores are not directly comparable.',
+   instructions:'<p>You will hear a list of words. Listen carefully: when it ends, <b>type as many of the words as you can remember</b>, in any order.</p><p>Type one word, then press <kbd>ENTER</kbd>. When you cannot remember any more, press <kbd>ENTER</kbd> on an empty line.</p><p>The same list will be read several times.</p>',
+   run: runRAVLT }
+];
+const ORDER = ['rt','pvt','dsst','srtt','stroop','posner','flanker','gonogo','stopsignal','digitspan','nback','corsi','wcst','tmt','hanoi','tol','igt','ravlt'];
+TASKS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+// Task names written in the data files (internal short ids stay the same)
+const DATA_NAME = { rt:'simple_choice_reaction_time', pvt:'psychomotor_vigilance_task', dsst:'digit_symbol_substitution', srtt:'serial_reaction_time',
+  stroop:'stroop', posner:'posner_cueing', flanker:'eriksen_flanker', gonogo:'go_no_go', stopsignal:'stop_signal', digitspan:'digit_span',
+  nback:'n_back', corsi:'corsi_block_tapping', wcst:'card_sorting_wcst64', tmt:'trail_making', hanoi:'tower_of_hanoi', tol:'tower_of_london',
+  igt:'iowa_gambling_task', ravlt:'rey_avlt_immediate', ravlt_delayed:'rey_avlt_delayed' };
+const dn = id => DATA_NAME[id] || id;
+// Not shown on the setup list: inserted automatically ~20 min after the RAVLT.
+const RAVLT_DELAYED = { id:'ravlt_delayed', title:'Rey Auditory Verbal Learning Test (RAVLT): later recall', minutes:3,
+  instructions:'<p>Earlier you heard a list of words <b>five times</b>.</p><p>Please type as many words as you can remember from <b>that first list</b>. It will not be read again.</p><p>Type one word, then press <kbd>ENTER</kbd>. When you cannot remember any more, press <kbd>ENTER</kbd> on an empty line.</p>',
+  before: ravltWait, run: runRAVLTDelayed };
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand = (a,b) => a + Math.random()*(b-a);
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pad = n => String(n).padStart(2,'0');
+const stamp = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+const localISOms = d => `${localISO(d)}.${String(d.getMilliseconds()).padStart(3,'0')}`;
+const localISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const median = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+const r1 = x => x==null ? '' : Math.round(x*10)/10;
+const cite = c => { const href = c.pdf ? c.pdf : 'https://scholar.google.com/scholar?q='+encodeURIComponent(c.q); return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(c.label)}</a>`; };
+
+/* ============ SETUP SCREEN ============ */
+const rows = TASKS.map((t,i) => ({ id:t.id, on:true, order:String(i+1) }));
+const byId = id => TASKS.find(t => t.id === id);
+
+function renderList(){
+  $('#list').innerHTML = TASKS.map((t,i) => {
+    const r = rows[i];
+    return `<article class="row${r.on?'':' off'}" data-i="${i}">
+      <div class="info">
+        <div class="head"><h3>${esc(t.title)}</h3><span class="tag" style="--c:${CATS[t.category]}">${esc(t.category)}</span><span class="min">${t.minutes} min</span></div>
+        <p>${esc(t.desc)}</p>
+        <dl><dt>Introduced</dt><dd>${t.introduced.map(cite).join('; ')}</dd>
+            <dt>Most cited</dt><dd>${t.mostCited.map(cite).join('; ')}</dd>
+            <dt>Comments</dt><dd>${esc(t.comments)}</dd></dl>
+      </div>
+      <div class="cell"><input type="checkbox" id="on-${t.id}" data-i="${i}" ${r.on?'checked':''} aria-label="Run ${esc(t.title)}"></div>
+      <div class="cell"><input type="number" id="ord-${t.id}" data-i="${i}" min="1" value="${esc(r.order)}" ${r.on?'':'disabled'} aria-label="Order for ${esc(t.title)}"></div>
+    </article>`;
+  }).join('');
+  updateFoot();
+}
+const maxOrder = () => Math.max(0, ...rows.filter(r=>r.on).map(r=>+r.order||0));
+
+// How the order was set, saved with the data
+let orderMethod = {method:'list'};
+function showOrderInfo(){
+  const m = orderMethod; let t = '';
+  if (m.method === 'latin') t = `<b>Latin square:</b> order ${m.row} of ${m.rows} for these ${m.n} tests (participant no. ${m.k}; fully balanced every ${m.rows} participants).`;
+  document.querySelectorAll('.lsinfo').forEach(p => p.innerHTML = t);
+  const act = {random:'rnd', chronological:'chrono', latin:'latin'}[m.method];
+  document.querySelectorAll('.tools button').forEach(b => { const on = b.dataset.act === act; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+// Balanced Latin square (Williams design): row r of n conditions; odd n uses 2n rows (second half reversed)
+function williamsRow(n, r){
+  const first = [0]; let lo = 1, hi = n-1, up = true;
+  while (first.length < n) { first.push(up ? lo++ : hi--); up = !up; }
+  const row = first.map(x => (x + (r % n)) % n);
+  return (n % 2 && r >= n) ? row.reverse() : row;
+}
+let lsnTouched = false;
+$('#lsn').addEventListener('input', () => { lsnTouched = $('#lsn').value !== ''; });
+$('#pid').addEventListener('input', () => { if (!lsnTouched) { const d = ($('#pid').value.match(/\d+/g) || []).pop(); $('#lsn').value = d ? String(+d) : ''; } });
+$('#list').addEventListener('change', e => {
+  const i = +e.target.dataset.i; if (isNaN(i)) return;
+  if (e.target.type === 'checkbox') {
+    rows[i].on = e.target.checked;
+    rows[i].order = rows[i].on ? String(maxOrder()+1) : '';
+    renderList();
+  }
+});
+$('#list').addEventListener('input', e => {
+  const i = +e.target.dataset.i; if (e.target.type === 'number' && !isNaN(i)) { rows[i].order = e.target.value; updateFoot(); }
+});
+const yearOf = t => +((t.introduced[0].label.match(/\d{4}/) || [9999])[0]);
+const ACTS = {
+  all:    () => rows.forEach(r => { if (!r.on) { r.on = true; r.order = String(maxOrder()+1); } }),
+  none:   () => rows.forEach(r => { r.on = false; r.order = ''; }),
+  rnd:    () => { shuffle(rows.filter(r=>r.on)).forEach((r,k) => r.order = String(k+1)); orderMethod = {method:'random'}; },
+  latin:  () => {
+    const sel = rows.filter(r=>r.on), n = sel.length;
+    if (!n) { document.querySelectorAll('.lsinfo').forEach(p => p.textContent = 'Tick at least one test first.'); return false; }
+    const k = Math.max(1, Math.round(+$('#lsn').value || 1)); $('#lsn').value = k;
+    const R = n === 1 ? 1 : (n % 2 ? 2*n : n), r = (k-1) % R, row = williamsRow(n, r);
+    row.forEach((ti, pos) => sel[ti].order = String(pos+1));
+    orderMethod = {method:'latin', k, row:r+1, rows:R, n, tests: sel.map(x=>dn(x.id)).join(' ')};
+  },
+  chrono: () => { rows.map((r,i)=>({r,i})).filter(x=>x.r.on)                 // by year the test was introduced; ties keep list order
+                    .sort((a,b) => (yearOf(byId(a.r.id)) - yearOf(byId(b.r.id))) || (a.i-b.i)).forEach((x,k) => x.r.order = String(k+1)); orderMethod = {method:'chronological'}; }
+};
+document.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
+  const act = b.dataset.act;
+  if (ACTS[act]() === false) return;
+  renderList(); showOrderInfo();
+});
+$('#pid').addEventListener('input', updateFoot);
+$('#lsHelpBtn').addEventListener('click', () => { const h = $('#lsHelp'), open = h.hidden; h.hidden = !open; $('#lsHelpBtn').setAttribute('aria-expanded', open ? 'true' : 'false'); });
+$('#qOn').addEventListener('change', () => document.querySelectorAll('input[name=qv]').forEach(r => r.disabled = !$('#qOn').checked));
+
+function sequence(){
+  return rows.map((r,i)=>({r,i})).filter(x=>x.r.on)
+    .sort((a,b) => ((+a.r.order||Infinity)-(+b.r.order||Infinity)) || (a.i-b.i))
+    .map(x => byId(x.r.id));
+}
+function updateFoot(){
+  const sel = rows.filter(r=>r.on);
+  const mins = sel.reduce((s,r)=>s+byId(r.id).minutes,0);
+  $('#foot').textContent = `${sel.length} test${sel.length===1?'':'s'} selected · about ${mins} min of testing`;
+  const nums = sel.map(r=>r.order).filter(Boolean), dup = nums.filter((n,k)=>nums.indexOf(n)!==k);
+  let msg = '';
+  if (dup.length) msg = `Order number ${[...new Set(dup)].join(', ')} is used more than once; those tests will run in list order.`;
+  else if (sel.some(r=>!r.order)) msg = 'Tests without an order number will run last.';
+  $('#err').textContent = msg;
+  $('#go').disabled = !sel.length || !$('#pid').value.trim();
+  $('#go').title = !$('#pid').value.trim() ? 'Enter a participant ID first' : '';
+}
+
+/* ============ DATA ============ */
+let S = null;                 // current session
+const BKEY = 'ctb_backup_v1';
+const BPREFIX = 'ctb_bk_v2:';
+const isSaved = X => !!(X.trialsSaved && !X.dirty);
+function backup(){
+  try {
+    const key = BPREFIX + S.sessionId + '_' + S.pid;
+    if (S.demo) { localStorage.removeItem(key); return; }                    // demo sessions: no backup, no recovery notice
+    if (S.finished && isSaved(S)) { localStorage.removeItem(key); return; }   // safely downloaded: no backup needed
+    localStorage.setItem(key, JSON.stringify({pid:S.pid, sessionId:S.sessionId, started:S.started, rows:S.rows, summary:S.summary, done:S.done, finished:!!S.finished}));
+  } catch(e){}
+}
+function toCSV(rs){
+  if (!rs.length) return '';
+  const cols = []; rs.forEach(r => Object.keys(r).forEach(k => { if (!cols.includes(k)) cols.push(k); }));
+  const q = v => { v = v==null ? '' : String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  return [cols.join(','), ...rs.map(r => cols.map(c => q(r[c])).join(','))].join('\n');
+}
+/* ---------- Explicit column and score names used in the exported files ---------- */
+const COL = { task_position:'task_order_position', quick_mode:'quick_check_mode', trial:'trial_number', correct_key:'expected_response',
+  response:'response_given', rt_ms:'reaction_time_ms', correct:'response_is_correct_1yes_0no', timed_out:'no_response_before_timeout',
+  time:'trial_end_clock_time', elapsed_s:'trial_end_seconds_since_session_start', isi_ms:'interval_before_stimulus_ms',
+  lapse:'pvt_lapse', false_start:'pvt_false_start', anticipation:'anticipatory_response', cue:'cue_direction', target:'target_direction',
+  ssd_ms:'stop_signal_delay_ms', ssd_planned_ms:'stop_signal_delay_planned_ms', stop_success:'stopped_successfully',
+  n_level:'n_back_level', length:'sequence_length', entry_time_ms:'answer_entry_time_ms', errors_before_correct:'wrong_keys_before_correct',
+  time_ms:'completion_time_ms', errors:'error_count', completed:'part_completed', circles_done:'circles_completed',
+  min_moves:'minimum_moves_needed', moves:'moves_made', solved:'problem_solved', perfect:'solved_in_minimum_moves',
+  violations:'rule_violations', planning_ms:'planning_time_before_first_move_ms', total_ms:'total_time_ms',
+  category:'category_number', matched_dims:'dimensions_matched', perseverative:'perseverative_response',
+  gain:'money_won', loss:'money_lost', net:'net_money_this_card', total_money:'total_money_after_card',
+  words_correct:'words_recalled_correctly', repetitions:'repeated_words', intrusions_other_list:'intrusions_from_other_list',
+  intrusions_new:'intrusions_new_words', scoring:'scoring_details', presentation:'word_presentation_mode',
+  delay_min:'delay_since_immediate_recall_min', started:'task_start_clock_time' };
+const METRIC = {
+  // session
+  interval:'break_between_tests', quick_mode:'quick_check_mode', started_local:'session_start_clock_time', screen_px:'screen_size_px',
+  window_px:'window_size_px', browser:'browser_user_agent', rey_presentation:'rey_word_presentation_mode', rey_voice:'rey_computer_voice',
+  order_method:'test_order_method', latin_square_participant_no:'latin_square_participant_number', latin_square_order:'latin_square_order_used',
+  // questionnaire
+  kss:'karolinska_sleepiness_scale_1to9', ehi_writing:'handedness_writing', ehi_throwing:'handedness_throwing', ehi_toothbrush:'handedness_toothbrush',
+  ehi_spoon:'handedness_spoon', ehi_laterality_quotient:'handedness_laterality_quotient', ehi_handedness:'handedness_category',
+  alcohol_24h:'alcohol_last_24_hours', recreational_drugs_24h:'recreational_drugs_last_24_hours', sleep_last_night_h:'sleep_last_night_hours',
+  sleep_usual_h:'usual_sleep_hours', video_games_h_week:'video_games_hours_per_week', caffeine_last:'last_caffeine', nicotine_last:'last_nicotine',
+  tests_done_before:'tests_taken_before', diagnoses:'diagnoses_reported',
+  // shared
+  timeouts:'no_response_timeouts', duration_s:'test_duration_seconds', mean_reciprocal_rt_per_s:'mean_reciprocal_reaction_time_per_second',
+  anticipations:'anticipatory_responses', n_level:'n_back_level', presentation:'word_presentation_mode', delay_min:'delay_since_immediate_recall_min',
+  // task-specific (task:metric)
+  'simple_choice_reaction_time:srt_mean_rt_ms':'simple_mean_reaction_time_ms', 'simple_choice_reaction_time:srt_sd_ms':'simple_reaction_time_sd_ms',
+  'simple_choice_reaction_time:srt_median_rt_ms':'simple_median_reaction_time_ms', 'simple_choice_reaction_time:srt_timeouts':'simple_no_response_timeouts',
+  'simple_choice_reaction_time:crt_mean_rt_correct_ms':'choice_mean_reaction_time_correct_ms', 'simple_choice_reaction_time:crt_sd_ms':'choice_reaction_time_sd_ms',
+  'simple_choice_reaction_time:crt_accuracy_pct':'choice_accuracy_percent',
+  'posner_cueing:benefit_ms':'cue_benefit_neutral_minus_valid_ms', 'posner_cueing:cost_ms':'cue_cost_invalid_minus_neutral_ms',
+  'posner_cueing:validity_effect_ms':'validity_effect_invalid_minus_valid_ms', 'posner_cueing:misses':'missed_targets',
+  'stroop:interference_effect_ms':'interference_effect_incongruent_minus_congruent_ms',
+  'eriksen_flanker:interference_effect_ms':'interference_effect_incongruent_minus_congruent_ms',
+  'digit_symbol_substitution:correct':'items_correct', 'digit_symbol_substitution:errors':'items_wrong', 'digit_symbol_substitution:symbol_mapping':'digit_symbol_mapping',
+  'card_sorting_wcst64:trials':'cards_used', 'card_sorting_wcst64:correct':'correct_sorts',
+  'trail_making:b_minus_a_s':'part_b_minus_part_a_seconds', 'trail_making:b_over_a_ratio':'part_b_divided_by_part_a_ratio',
+  'stop_signal:p_respond_signal':'probability_responding_on_stop_trials', 'stop_signal:race_model_ok':'race_model_assumption_met',
+  'stop_signal:signal_respond_mean_rt_ms':'failed_stop_mean_reaction_time_ms', 'stop_signal:ssrt_integration_ms':'stop_signal_reaction_time_integration_ms',
+  'serial_reaction_time:sequence_learning_ms':'sequence_learning_effect_ms',
+  'tower_of_hanoi:problems':'problems_attempted', 'tower_of_hanoi:solved':'problems_solved', 'tower_of_hanoi:perfect_solutions':'problems_solved_in_minimum_moves',
+  'tower_of_hanoi:total_extra_moves':'total_moves_above_minimum', 'tower_of_hanoi:mean_planning_ms':'mean_planning_time_ms', 'tower_of_hanoi:mean_total_s':'mean_total_time_seconds',
+  'tower_of_london:problems':'problems_attempted', 'tower_of_london:solved':'problems_solved', 'tower_of_london:perfect_solutions':'problems_solved_in_minimum_moves',
+  'tower_of_london:total_extra_moves':'total_moves_above_minimum', 'tower_of_london:mean_planning_ms':'mean_planning_time_ms', 'tower_of_london:mean_total_s':'mean_total_time_seconds',
+  'corsi_block_tapping:corsi_span':'corsi_block_span', 'corsi_block_tapping:total_correct':'total_trials_correct', 'corsi_block_tapping:product_score':'product_score_span_x_total_correct',
+  'digit_span:total_correct':'total_trials_correct', 'n_back:targets':'n_back_targets',
+  'go_no_go:go_trials':'go_trials', 'posner_cueing:catch_false_alarm_pct':'catch_trial_false_alarm_percent',
+  'iowa_gambling_task:final_money':'final_total_money', 'iowa_gambling_task:net_gain':'net_gain_versus_2000_loan',
+  'rey_avlt_immediate:list_b':'list_b_words_recalled', 'rey_avlt_immediate:total_learning':'total_words_trials1to5',
+  'rey_avlt_immediate:learning_slope':'learning_gain_trial5_minus_trial1', 'rey_avlt_immediate:retroactive_interference':'retroactive_interference_trial5_minus_trial6',
+  'rey_avlt_immediate:immediate_recall_trial6':'immediate_recall_trial6_words', 'rey_avlt_delayed:delayed_recall_trial7':'delayed_recall_trial7_words',
+  'rey_avlt_delayed:recognition_false_pos_listB':'recognition_false_positives_list_b', 'rey_avlt_delayed:recognition_false_pos_new':'recognition_false_positives_new_words',
+  'rey_avlt_delayed:intrusions':'delayed_recall_intrusions'
+};
+const TOKEN = { rt:'reaction_time', srt:'simple_reaction_time', crt:'choice_reaction_time', pct:'percent', ssd:'stop_signal_delay', dprime:'d_prime', sd:'sd' };
+function metricName(task, m){
+  if (METRIC[`${task}:${m}`]) return METRIC[`${task}:${m}`];
+  if (METRIC[m]) return METRIC[m];
+  let x = m;
+  x = x.replace(/^net_score_block(\d+)$/, 'net_score_good_minus_bad_decks_block$1').replace(/^net_score_total$/, 'net_score_good_minus_bad_decks_total')
+       .replace(/^deck_([A-D])_choices$/, (_, d) => `deck_${d.toLowerCase()}_choices`).replace(/^trial(\d)$/, 'learning_trial$1_words_recalled');
+  return x.split('_').map((t, i, a) => TOKEN[t] || (t === 's' && i === a.length-1 ? 'seconds' : t)).join('_');
+}
+const exportTrials = rows => rows.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [COL[k] || k, v])));
+// The single data file: every trial, then the session details and questionnaire answers as extra rows
+// (task = session_info or questionnaire, block = info, info_item = name, info_value = value).
+const exportRaw = (rows, summary) => exportTrials(rows).concat((summary || []).filter(r => r.task === 'session' || r.task === 'questionnaire')
+  .map(r => ({ participant_id: r.participant_id, session_id: r.session_id, task: r.task === 'session' ? 'session_info' : 'questionnaire', block: 'info',
+               info_item: metricName(r.task, r.metric), info_value: r.value })));
+const exportSummary = rows => rows.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) =>
+  [COL[k] || k, k === 'metric' ? metricName(r.task, v) : v])));
+function download(name, text){
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text],{type:'text/csv;charset=utf-8'})); a.download = name;
+        document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); return true; } catch(e){ return false; }
+}
+const fname = d => `CTB_${String(d.pid).replace(/[^\w-]+/g,'_')}_${d.sessionId}.csv`;
+
+function showRecover(){
+  const list = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i);
+    if (k && k.startsWith(BPREFIX)) { const b = JSON.parse(localStorage.getItem(k)); if (!b || !b.rows) continue;
+      // Not worth recovering: demo sessions, and sessions stopped before any test or questionnaire was completed
+      if (/^DEMO-/.test(b.pid) || (!b.done.length && !b.summary.some(r => r.task === 'questionnaire'))) { localStorage.removeItem(k); i--; continue; }
+      list.push({k, b}); } } } catch(e){}
+  try { const old = JSON.parse(localStorage.getItem(BKEY)); if (old && !old.saved && old.rows && old.rows.length) list.push({k:BKEY, b:old}); } catch(e){}
+  const boxes = [$('#recover'), $('#recoverHome')];
+  if (!list.length) { boxes.forEach(b => b.innerHTML = ''); return; }
+  const html = list.map((x, i) => `<div class="recrow"><span>Data not yet downloaded from an earlier session: participant <b>${esc(x.b.pid)}</b>, started ${esc(x.b.started)}, ${x.b.done.length} test(s) completed${x.b.finished ? '' : ' (session did not reach the end)'}.</span>
+    <button type="button" data-rec="${i}" data-a="dl">Download it</button><button type="button" data-rec="${i}" data-a="x">Discard</button></div>`).join('');
+  boxes.forEach(b => b.innerHTML = html);
+  document.querySelectorAll('.recover button').forEach(btn => btn.onclick = () => {
+    const x = list[+btn.dataset.rec];
+    if (btn.dataset.a === 'dl') download(fname(x.b), toCSV(exportRaw(x.b.rows, x.b.summary)));
+    try { localStorage.removeItem(x.k); } catch(e){}
+    setTimeout(showRecover, 700);
+  });
+}
+
+/* ============ TIMING CORE ============ */
+const ABORT = new Error('aborted');
+const disp = $('#disp'), legendEl = $('#legend');
+let keyHandler = null; const cancels = new Set();
+const evTime = e => { const t = e.timeStamp, n = performance.now(); return (t > 0 && Math.abs(t-n) < 5000) ? t : n; };
+
+document.addEventListener('keydown', e => {
+  if (!S || !S.running) return;
+  if (e.key === 'Escape' && e.shiftKey) { e.preventDefault(); S.aborted = true; [...cancels].forEach(c=>c()); return; }
+  if (e.key === ' ' || e.key === 'Tab') e.preventDefault();
+  if (e.repeat) return;
+  if (keyHandler) keyHandler(e);
+});
+// Resolves with {key, t} on an accepted key, or {key:null} after timeout ms.
+function waitKey(keys, timeout){
+  return new Promise((res, rej) => {
+    if (S.aborted) return rej(ABORT);
+    let to;
+    const end = () => { keyHandler = null; clearTimeout(to); cancels.delete(cancel); };
+    const cancel = () => { end(); rej(ABORT); };
+    cancels.add(cancel);
+    keyHandler = e => { const k = e.key === ' ' ? ' ' : e.key.toLowerCase(); if (keys.includes(k)) { const t = evTime(e); end(); res({key:k, t}); } };
+    if (timeout != null) to = setTimeout(() => { end(); res({key:null, t:null}); }, timeout);
+  });
+}
+const sleep = ms => waitKey([], ms);
+// Mouse support: resolves with {el, t} for a pointer press on an element matching sel, or {el:null} after timeout.
+let clickHandler = null;
+document.addEventListener('pointerdown', e => { if (S && S.running && clickHandler) clickHandler(e); });
+function waitClick(sel, timeout){
+  return new Promise((res, rej) => {
+    if (S.aborted) return rej(ABORT);
+    let to;
+    const end = () => { clickHandler = null; clearTimeout(to); cancels.delete(cancel); };
+    const cancel = () => { end(); rej(ABORT); };
+    cancels.add(cancel);
+    clickHandler = e => { const el = e.target.closest && e.target.closest(sel); if (el) { const t = evTime(e); end(); res({el, t}); } };
+    if (timeout != null) to = setTimeout(() => { end(); res({el:null, t:null}); }, timeout);
+  });
+}
+const mouse = on => document.body.classList.toggle('mouse', on);
+const sd = a => { if (a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)); };
+function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
+// Draws html at the next frame; resolves with the timestamp of the following frame (≈ when it is on screen).
+const show = html => new Promise(res => requestAnimationFrame(() => { disp.innerHTML = html; requestAnimationFrame(t => res(t)); }));
+const legend = html => { legendEl.innerHTML = html; };
+
+async function screen(title, html, nav = KEYNOTE){
+  legend('');
+  await show(`<div class="scr"><h1>${title}</h1><div class="txt">${html}</div><p class="nav">${nav}</p></div>`);
+  await sleep(400);                    // ignore presses carried over from the previous screen
+  await waitKey([' ']);
+}
+
+async function choiceTrial(o){
+  await show('<div class="fix">+</div>'); await sleep(o.fix);
+  const onset = await show(o.stim);
+  const r = await waitKey(o.keys, o.maxRt);
+  const res = { response: r.key ?? '', rt_ms: r.key ? Math.round(r.t - onset) : '', correct: r.key === o.correct ? 1 : 0, timed_out: r.key ? 0 : 1 };
+  if (o.feedback) {
+    const [cls, txt] = !r.key ? ['slow','Too slow'] : res.correct ? ['ok','Correct'] : ['no','Incorrect'];
+    await show(`<div class="fb ${cls}">${txt}</div>`); await sleep(800);
+  }
+  await show(''); await sleep(o.iti);
+  return res;
+}
+function choiceSummary(ctx, rs){
+  const out = {}; const conds = [...new Set(rs.map(r=>r.condition))];
+  out.accuracy_pct = r1(100*mean(rs.map(r=>r.correct)));
+  out.timeouts = rs.filter(r=>r.timed_out).length;
+  conds.forEach(c => {
+    const cr = rs.filter(r=>r.condition===c);
+    out[`${c}_accuracy_pct`] = r1(100*mean(cr.map(r=>r.correct)));
+    out[`${c}_mean_rt_correct_ms`] = r1(mean(cr.filter(r=>r.correct).map(r=>r.rt_ms)));
+  });
+  if (out.incongruent_mean_rt_correct_ms !== '' && out.congruent_mean_rt_correct_ms !== '')
+    out.interference_effect_ms = r1(out.incongruent_mean_rt_correct_ms - out.congruent_mean_rt_correct_ms);
+  return out;
+}
+async function practiceThenTest(ctx, makeList, trialOpts, legendHtml, nP, nT){
+  legend(legendHtml);
+  let n = 0;
+  for (const s of makeList(nP)) { const r = await choiceTrial({...trialOpts(s), feedback:true}); ctx.record({block:'practice', trial:++n, ...s.data, ...r}); }
+  await screen('Practice complete', '<p>Well done. The real test starts now. There will be no more feedback.</p><p>Remember: respond as fast and accurately as you can.</p>', 'Press the <kbd>SPACEBAR</kbd> to start the test');
+  legend(legendHtml);
+  const test = []; n = 0;
+  for (const s of makeList(nT)) { const r = await choiceTrial({...trialOpts(s), feedback:false}); const row = {block:'test', trial:++n, ...s.data, ...r}; ctx.record(row); test.push(row); }
+  legend('');
+  return choiceSummary(ctx, test);
+}
+
+/* ============ TASKS ============ */
+async function runPVT(ctx){
+  const P = { durationMs: ctx.quick ? 30000 : 180000, isiMin:2000, isiMax:5000, lapseMs:355, fsMs:100, maxRt:30000 };
+  const box = inner => `<div class="pvt">${inner}</div>`;
+  const t0 = performance.now(); let n = 0; const all = [];
+  while (performance.now() - t0 < P.durationMs) {
+    const isi = Math.round(rand(P.isiMin, P.isiMax));
+    await show(box(''));
+    const pre = await waitKey([' '], isi);
+    if (pre.key) {                                   // pressed before the counter appeared
+      const row = {block:'test', trial:++n, condition:'false_start_pre', isi_ms:isi, rt_ms:'', lapse:0, false_start:1, timed_out:0};
+      ctx.record(row); all.push(row);
+      await show(box('<span class="pvtmsg">Too early</span>')); await sleep(1000);
+      continue;
+    }
+    const onset = await show(box('<span class="ctr">0</span>'));
+    const el = disp.querySelector('.ctr'); let raf;
+    const tick = t => { el.textContent = Math.max(0, Math.round(t - onset)); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    let r; try { r = await waitKey([' '], P.maxRt); } finally { cancelAnimationFrame(raf); }
+    const rt = r.key ? Math.round(r.t - onset) : null;
+    const fs = rt != null && rt < P.fsMs ? 1 : 0;
+    const row = {block:'test', trial:++n, condition:'stimulus', isi_ms:isi, rt_ms:rt ?? '', lapse: (!fs && (rt==null || rt >= P.lapseMs)) ? 1 : 0, false_start:fs, timed_out: r.key ? 0 : 1};
+    ctx.record(row); all.push(row);
+    el.textContent = rt ?? 'Time out'; await sleep(1000);
+  }
+  const valid = all.filter(r => r.condition==='stimulus' && !r.false_start && !r.timed_out).map(r=>r.rt_ms);
+  return { valid_trials: valid.length, mean_rt_ms: r1(mean(valid)), median_rt_ms: r1(median(valid)),
+           mean_reciprocal_rt_per_s: r1(mean(valid.map(x=>1000/x))), lapses: all.filter(r=>r.lapse).length,
+           false_starts: all.filter(r=>r.false_start).length, lapse_threshold_ms: P.lapseMs, duration_s: P.durationMs/1000 };
+}
+
+const INKS = [{n:'RED',c:'#ff3b30',k:'d'},{n:'GREEN',c:'#30d158',k:'f'},{n:'BLUE',c:'#409cff',k:'j'},{n:'YELLOW',c:'#ffd60a',k:'k'}];
+function runStroop(ctx){
+  const make = per => { const L = [];
+    for (let i=0;i<per;i++) { const ink = INKS[i%4], other = INKS.filter(x=>x!==ink)[Math.floor(Math.random()*3)];
+      L.push({ink, word:ink.n, data:{condition:'congruent'}}, {ink, word:other.n, data:{condition:'incongruent'}}, {ink, word:'XXXX', data:{condition:'neutral'}}); }
+    shuffle(L); L.forEach(s => Object.assign(s.data, {stimulus:`${s.word} in ${s.ink.n.toLowerCase()}`, correct_key:s.ink.k})); return L; };
+  const opts = s => ({ stim:`<div class="word" style="color:${s.ink.c}">${s.word}</div>`, keys:['d','f','j','k'], correct:s.ink.k, maxRt:2000, fix:500, iti:500 });
+  const lg = INKS.map(i => `<span><kbd>${i.k.toUpperCase()}</kbd><i class="sw" style="background:${i.c}"></i>${i.n.toLowerCase()}</span>`).join('');
+  return practiceThenTest(ctx, make, opts, lg, ctx.quick?2:4, ctx.quick?4:16);
+}
+
+function runFlanker(ctx){
+  const ARW = {left:'←', right:'→'};
+  const make = per => { const L = [];
+    for (let i=0;i<per;i++) for (const dir of ['left','right']) for (const cond of ['congruent','incongruent']) {
+      const fl = cond==='congruent' ? dir : (dir==='left'?'right':'left');
+      const str = [fl,fl,dir,fl,fl].map(d=>ARW[d]).join('');
+      L.push({str, key: dir==='left'?'f':'j', data:{condition:cond, target:dir, stimulus:str, correct_key: dir==='left'?'f':'j'}}); }
+    return shuffle(L); };
+  const opts = s => ({ stim:`<div class="arrows">${s.str}</div>`, keys:['f','j'], correct:s.key, maxRt:1500, fix:Math.round(rand(400,1000)), iti:500 });
+  const lg = '<span><kbd>F</kbd> middle arrow points left</span><span><kbd>J</kbd> middle arrow points right</span>';
+  return practiceThenTest(ctx, make, opts, lg, ctx.quick?1:3, ctx.quick?2:12);
+}
+
+// Inverse normal CDF (Acklam) for d-prime
+function zinv(p){
+  const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+        b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+        c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+        d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];
+  const tail = q => (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  if (p < 0.02425) return tail(Math.sqrt(-2*Math.log(p)));
+  if (p > 0.97575) return -tail(Math.sqrt(-2*Math.log(1-p)));
+  const q = p-0.5, r = q*q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+// d' with log-linear correction (Hautus 1995)
+const dprime = (hits, nSig, fas, nNoise) => Math.round(100*(zinv((hits+.5)/(nSig+1)) - zinv((fas+.5)/(nNoise+1))))/100;
+
+// Shows html for stimMs, keeps accepting a response until windowMs after onset.
+async function timedStim(html, stimMs, windowMs, keys){
+  const onset = await show(html);
+  let r = await waitKey(keys, stimMs);
+  if (r.key) { await sleep(Math.max(0, stimMs - (performance.now()-onset))); await show(''); }
+  else { await show(''); r = await waitKey(keys, Math.max(0, windowMs - (performance.now()-onset))); }
+  return { key:r.key, rt: r.key ? Math.round(r.t - onset) : null, onset };
+}
+
+async function runGoNoGo(ctx){
+  const GO = '<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="76" fill="#30d158"/></svg>';
+  const NOGO = '<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><rect x="14" y="14" width="142" height="142" rx="6" fill="#ff453a"/></svg>';
+  const lg = '<span><i class="sw" style="background:#30d158;border-radius:50%"></i>circle: press <kbd>SPACE</kbd></span><span><i class="sw" style="background:#ff453a"></i>square: do not press</span>';
+  const make = (nGo, nNo) => shuffle([...Array(nGo).fill('go'), ...Array(nNo).fill('nogo')]);
+  const block = async (name, list, fb) => {
+    legend(lg); const out = []; let n = 0;
+    for (const c of list) {
+      await show('<div class="fix">+</div>'); await sleep(Math.round(rand(500,1000)));
+      const r = await timedStim(c==='go'?GO:NOGO, 500, 1000, [' ']);
+      const resp = !!r.key, correct = (c==='go') === resp ? 1 : 0;
+      const row = {block:name, trial:++n, condition:c, stimulus: c==='go'?'green circle':'red square', correct_key: c==='go'?'space':'none',
+                   response: resp?'space':'', rt_ms: r.rt ?? '', correct, timed_out: (c==='go' && !resp) ? 1 : 0};
+      ctx.record(row); out.push(row);
+      if (fb) { const [cls,txt] = correct ? ['ok','Correct'] : c==='go' ? ['slow','Too slow'] : ['no','Do not press for the square'];
+                await show(`<div class="fb ${cls}">${txt}</div>`); await sleep(800); }
+    }
+    legend(''); return out;
+  };
+  await block('practice', make(ctx.quick?3:9, ctx.quick?1:3), true);
+  await screen('Practice complete', '<p>Well done. The real test starts now. There will be no more feedback.</p><p>Green circle: press as fast as you can. Red square: do not press.</p>', 'Press the <kbd>SPACEBAR</kbd> to start the test');
+  const t = await block('test', make(ctx.quick?9:60, ctx.quick?3:20), false);
+  const go = t.filter(r=>r.condition==='go'), no = t.filter(r=>r.condition==='nogo');
+  const hits = go.filter(r=>r.response).length, fas = no.filter(r=>r.response).length;
+  return { go_trials:go.length, nogo_trials:no.length, go_mean_rt_ms: r1(mean(go.filter(r=>r.response).map(r=>r.rt_ms))),
+           omission_errors_pct: r1(100*(go.length-hits)/go.length), commission_errors_pct: r1(100*fas/no.length),
+           dprime: dprime(hits, go.length, fas, no.length) };
+}
+
+async function runNBack(ctx){
+  const N = 2, LET = 'BFHKMQRX'.split(''), stimMs = 500, soa = 2500;
+  const makeSeq = (len, nT) => {
+    const tpos = new Set(shuffle([...Array(len-N).keys()].map(i=>i+N)).slice(0,nT)); const s = [];
+    for (let i=0;i<len;i++) { if (tpos.has(i)) s.push(s[i-N]); else { let c; do c = LET[Math.floor(Math.random()*LET.length)]; while (i>=N && c===s[i-N]); s.push(c); } }
+    return s.map((l,i) => ({l, target:tpos.has(i)}));
+  };
+  const lg = `<span><kbd>SPACE</kbd> same letter as ${N} before</span>`;
+  const block = async (name, items, fb) => {
+    legend(lg); const out = []; let n = 0;
+    for (const it of items) {
+      const r = await timedStim(`<div class="word">${it.l}</div>`, stimMs, soa, [' ']);
+      const resp = !!r.key, correct = resp === it.target ? 1 : 0;
+      const row = {block:name, trial:++n, condition: it.target?'target':'nontarget', stimulus:it.l, correct_key: it.target?'space':'none',
+                   response: resp?'space':'', rt_ms: r.rt ?? '', correct, timed_out: (it.target && !resp) ? 1 : 0, n_level:N};
+      ctx.record(row); out.push(row);
+      await sleep(Math.max(0, soa - (performance.now()-r.onset)));
+      if (fb && (it.target || resp)) { const [cls,txt] = correct ? ['ok','Correct'] : it.target ? ['slow','That was a match'] : ['no','Not a match'];
+        await show(`<div class="fb ${cls}">${txt}</div>`); await sleep(900); await show(''); await sleep(300); }
+    }
+    legend(''); return out;
+  };
+  await block('practice', makeSeq(N + (ctx.quick?4:12), ctx.quick?2:4), true);
+  await screen('Practice complete', `<p>Well done. The real test starts now. There will be no more feedback.</p><p>Press the spacebar when the letter is the same as the one ${N} letters before.</p>`, 'Press the <kbd>SPACEBAR</kbd> to start the test');
+  const nBlocks = ctx.quick ? 1 : 2, all = [];
+  for (let b = 1; b <= nBlocks; b++) {
+    const out = await block('test'+b, makeSeq(N + (ctx.quick?6:20), ctx.quick?2:7), false); all.push(...out);
+    if (b < nBlocks) await screen('End of block', `<p>End of block ${b} of ${nBlocks}. Take a short rest.</p>`, 'Press the <kbd>SPACEBAR</kbd> to start the next block');
+  }
+  const T = all.filter(r=>r.condition==='target'), NT = all.filter(r=>r.condition==='nontarget');
+  const hits = T.filter(r=>r.response).length, fas = NT.filter(r=>r.response).length;
+  return { n_level:N, targets:T.length, hits, misses:T.length-hits, false_alarms:fas, correct_rejections:NT.length-fas,
+           hit_rate_pct: r1(100*hits/T.length), false_alarm_rate_pct: r1(100*fas/NT.length),
+           accuracy_pct: r1(100*mean(all.map(r=>r.correct))), dprime: dprime(hits, T.length, fas, NT.length),
+           mean_rt_hits_ms: r1(mean(T.filter(r=>r.response).map(r=>r.rt_ms))) };
+}
+
+async function runDigitSpan(ctx){
+  const P = { fwd:{start:3, max: ctx.quick?4:9}, bwd:{start:2, max: ctx.quick?3:8}, on:800, off:200 };
+  const gen = len => shuffle([1,2,3,4,5,6,7,8,9]).slice(0,len);
+  const present = async seq => { legend(''); await show('<div class="fix">+</div>'); await sleep(1000);
+    for (const d of seq) { await show(`<div class="word">${d}</div>`); await sleep(P.on); await show(''); await sleep(P.off); } };
+  const typeEntry = prompt => new Promise((res, rej) => {
+    if (S.aborted) return rej(ABORT);
+    let typed = ''; const t0 = performance.now();
+    const render = () => { disp.innerHTML = `<div class="scr"><h1>${prompt}</h1><div class="digits">${typed || '&nbsp;'}</div><p class="nav">Type the digits, then press <kbd>ENTER</kbd>. Use <kbd>BACKSPACE</kbd> to correct.</p></div>`; };
+    const cancel = () => { keyHandler = null; cancels.delete(cancel); rej(ABORT); };
+    cancels.add(cancel); render();
+    keyHandler = e => {
+      if (/^[0-9]$/.test(e.key) && typed.length < 12) typed += e.key;
+      else if (e.key === 'Backspace') typed = typed.slice(0,-1);
+      else if (e.key === 'Enter' && typed) { keyHandler = null; cancels.delete(cancel); return res({typed, ms: Math.round(performance.now()-t0)}); }
+      render();
+    };
+  });
+  const score = {};
+  const direction = async (dir, cfg, label) => {
+    const ask = dir==='forward' ? 'Type the digits in the same order' : 'Type the digits in reverse order';
+    // one practice trial with feedback
+    const ps = gen(cfg.start); await present(ps);
+    const pe = await typeEntry(ask); const pAns = (dir==='forward' ? ps : [...ps].reverse()).join('');
+    ctx.record({block:'practice', trial:0, condition:dir, length:ps.length, stimulus:ps.join(' '), correct_key:pAns.split('').join(' '), response:pe.typed.split('').join(' '), correct: pe.typed===pAns?1:0, entry_time_ms:pe.ms});
+    await screen(pe.typed===pAns ? 'Correct!' : 'Not quite', `<p>The digits were <b>${ps.join(' ')}</b>, so the answer was <b>${pAns.split('').join(' ')}</b>.</p><p>Now the real test begins.</p>`, 'Press the <kbd>SPACEBAR</kbd> to start');
+    let n = 0, span = 0, total = 0;
+    for (let len = cfg.start; len <= cfg.max; len++) {
+      let ok = 0;
+      for (let k = 0; k < 2; k++) {
+        const s = gen(len); await present(s);
+        const e = await typeEntry(ask); const ans = (dir==='forward' ? s : [...s].reverse()).join('');
+        const c = e.typed === ans ? 1 : 0; ok += c; total += c;
+        ctx.record({block:'test', trial:++n, condition:dir, length:len, stimulus:s.join(' '), correct_key:ans.split('').join(' '), response:e.typed.split('').join(' '), correct:c, entry_time_ms:e.ms});
+      }
+      if (ok) span = len; else break;
+    }
+    score[`${label}_span`] = span; score[`${label}_total_correct`] = total;
+  };
+  await direction('forward', P.fwd, 'forward');
+  await screen('Reverse order', '<p>Well done. In the next part, type the digits back in <b>reverse order</b>.</p><p>For example, if you see <b>3 &nbsp;8 &nbsp;1</b>, type <b>1 &nbsp;8 &nbsp;3</b>.</p><p>There is one practice trial first.</p>');
+  await direction('backward', P.bwd, 'backward');
+  score.total_correct = score.forward_total_correct + score.backward_total_correct;
+  return score;
+}
+
+/* ---------- shared 4-box display (Choice RT, SRTT) ---------- */
+const KEYS4 = ['z','x',',','.'];
+const boxes4 = (pos, mode) => `<div class="boxes">${[0,1,2,3].map(i => `<div class="bx"><div class="rtbox${mode==='lit'&&i===pos?' lit':''}">${mode==='x'&&i===pos?'X':''}</div><kbd>${KEYS4[i].toUpperCase()}</kbd></div>`).join('')}</div>`;
+const box1 = x => `<div class="boxes"><div class="rtbox">${x?'X':''}</div></div>`;
+
+async function runRT(ctx){
+  const out = {srt:[], crt:[]};
+  const srtBlock = async (name, n) => {
+    legend('<span>Press <kbd>SPACE</kbd> when the X appears</span>');
+    for (let i=1;i<=n;i++) {
+      await show(box1(false)); await sleep(Math.round(rand(1000,3000)));
+      const on = await show(box1(true)); const r = await waitKey([' '], 3000);
+      const row = {block:name, trial:i, condition:'simple', stimulus:'X', correct_key:'space', response:r.key?'space':'', rt_ms:r.key?Math.round(r.t-on):'', correct:r.key?1:0, timed_out:r.key?0:1};
+      ctx.record(row); if (name==='test') out.srt.push(row);
+      if (name==='practice' && !r.key) { await show('<div class="fb slow">Too slow</div>'); await sleep(800); }
+    }
+  };
+  const crtBlock = async (name, n) => {
+    legend('');
+    for (let i=1;i<=n;i++) {
+      const pos = Math.floor(Math.random()*4);
+      await show(boxes4(-1,'')); await sleep(Math.round(rand(1000,3000)));
+      const on = await show(boxes4(pos,'x')); const r = await waitKey(KEYS4, 3000);
+      const row = {block:name, trial:i, condition:'choice', stimulus:`X in box ${pos+1}`, correct_key:KEYS4[pos], response:r.key??'', rt_ms:r.key?Math.round(r.t-on):'', correct:r.key===KEYS4[pos]?1:0, timed_out:r.key?0:1};
+      ctx.record(row); if (name==='test') out.crt.push(row);
+      if (name==='practice' && !row.correct) { await show(`<div class="fb ${r.key?'no':'slow'}">${r.key?'Wrong key':'Too slow'}</div>`); await sleep(800); }
+    }
+  };
+  await srtBlock('practice', ctx.quick?3:8);
+  await screen('Practice complete', '<p>The real test starts now.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+  await srtBlock('test', ctx.quick?5:20);
+  await screen('Part 2', '<p>Now there will be <b>four boxes</b>, with a key under each: <kbd>Z</kbd> <kbd>X</kbd> <kbd>,</kbd> <kbd>.</kbd></p><p>When an <b>X</b> appears in a box, press the key under that box as fast and accurately as you can.</p><p>Rest your middle and index fingers of both hands on the four keys. You will start with a short practice.</p>');
+  await crtBlock('practice', ctx.quick?3:8);
+  await screen('Practice complete', '<p>The real test starts now.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+  await crtBlock('test', ctx.quick?6:40);
+  legend('');
+  const s = out.srt.filter(r=>r.correct).map(r=>r.rt_ms), c = out.crt.filter(r=>r.correct).map(r=>r.rt_ms);
+  return { srt_mean_rt_ms:r1(mean(s)), srt_sd_ms:r1(sd(s)), srt_median_rt_ms:r1(median(s)), srt_timeouts: out.srt.filter(r=>r.timed_out).length,
+           crt_mean_rt_correct_ms:r1(mean(c)), crt_sd_ms:r1(sd(c)), crt_accuracy_pct:r1(100*mean(out.crt.map(r=>r.correct))) };
+}
+
+/* ---------- Digit Symbol ---------- */
+const SYM = ['M8 32 L20 8 L32 32','M10 8 L10 32 L32 32','M20 6 L20 34 M6 20 L34 20','M9 9 L31 31 M31 9 L9 31','M8 32 L8 10 L32 10 L32 32',
+             'M8 10 L32 10 M8 20 L32 20 M8 30 L32 30','M20 8 L20 32 M8 32 L32 32','M20 8 A12 12 0 1 1 19.99 8','M6 20 L34 20 M20 10 L20 11 M20 29 L20 30'];
+const SYMNAME = ['caret','L','plus','cross','arch','three-lines','inverted-T','circle','divide'];
+const sym = (i, size) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SYM[i]}"/></svg>`;
+async function runDSST(ctx){
+  const map = shuffle([...Array(9).keys()]);                 // map[digit-1] = symbol index
+  const strip = `<div class="dkey">${map.map((s,i)=>`<div>${sym(s,40)}<b>${i+1}</b></div>`).join('')}</div>`;
+  const DIG = ['1','2','3','4','5','6','7','8','9'];
+  let prev = 0; const next = () => { let d; do d = 1 + Math.floor(Math.random()*9); while (d === prev); prev = d; return d; };
+  legend('<span>Press the number key (1–9) that goes with the symbol</span>');
+  for (let i=1;i<=6;i++) {
+    const d = next(); const on = await show(`<div class="dsst">${strip}<div class="dsym">${sym(map[d-1],130)}</div></div>`);
+    const r = await waitKey(DIG, null); const ok = r.key === String(d);
+    ctx.record({block:'practice', trial:i, condition:'symbol', stimulus:SYMNAME[map[d-1]], correct_key:String(d), response:r.key, rt_ms:Math.round(r.t-on), correct:ok?1:0});
+    await show(`<div class="dsst">${strip}<div class="dsym" style="display:grid;place-items:center"><span class="fb ${ok?'ok':'no'}">${ok?'Correct':'The answer was '+d}</span></div></div>`); await sleep(ok?600:1500);
+  }
+  legend('');
+  await screen('Practice complete', '<p>The real test starts now and lasts 90 seconds. There will be no more feedback.</p><p>Work as fast and accurately as you can.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+  legend('<span>Press the number key (1–9) that goes with the symbol</span>');
+  const dur = ctx.quick ? 20000 : 90000, t0 = performance.now(), rows = []; let n = 0;
+  for (;;) {
+    const d = next(); const on = await show(`<div class="dsst">${strip}<div class="dsym">${sym(map[d-1],130)}</div></div>`);
+    const left = dur - (performance.now() - t0); if (left <= 0) break;
+    const r = await waitKey(DIG, left); if (!r.key) break;
+    const row = {block:'test', trial:++n, condition:'symbol', stimulus:SYMNAME[map[d-1]], correct_key:String(d), response:r.key, rt_ms:Math.round(r.t-on), correct:r.key===String(d)?1:0};
+    ctx.record(row); rows.push(row);
+    await show(`<div class="dsst">${strip}<div class="dsym"></div></div>`); await sleep(120);
+  }
+  legend('');
+  return { duration_s: dur/1000, items_completed: rows.length, correct: rows.filter(r=>r.correct).length, errors: rows.filter(r=>!r.correct).length,
+           mean_rt_correct_ms: r1(mean(rows.filter(r=>r.correct).map(r=>r.rt_ms))),
+           symbol_mapping: map.map((s,i)=>`${i+1}=${SYMNAME[s]}`).join(' ') };
+}
+
+/* ---------- Serial Reaction Time ---------- */
+async function runSRTT(ctx){
+  const SEQ = [3,1,2,0,2,1,3,2,1,0];                               // D B C A C B D C B A
+  const plan = ctx.quick ? ['random','sequence','random'] : ['random','sequence','sequence','sequence','sequence','random','sequence'];
+  const per = ctx.quick ? 10 : 50; let seqPos = 0;
+  const randList = n => { const L = []; let p0 = -1; for (let i=0;i<n;i++){ let p; do p = Math.floor(Math.random()*4); while (p===p0); L.push(p); p0 = p; } return L; };
+  const seqList = n => Array.from({length:n}, () => SEQ[(seqPos++) % 10]);
+  const byBlock = [];
+  for (let b=0;b<plan.length;b++) {
+    const list = plan[b]==='random' ? randList(per) : seqList(per); const rows = []; let n = 0;
+    await show(boxes4(-1,'')); await sleep(1000);
+    for (const pos of list) {
+      const on = await show(boxes4(pos,'lit'));
+      const first = await waitKey(KEYS4, 5000); let r = first, errors = 0;
+      while (r.key && r.key !== KEYS4[pos]) { errors++; r = await waitKey(KEYS4, 5000); }
+      const row = {block:'block'+(b+1), trial:++n, condition:plan[b], stimulus:pos+1, correct_key:KEYS4[pos], response:first.key??'',
+                   rt_ms:first.key?Math.round(first.t-on):'', correct:first.key===KEYS4[pos]?1:0, errors_before_correct:errors, timed_out:r.key?0:1};
+      ctx.record(row); rows.push(row);
+      await show(boxes4(-1,'')); await sleep(500);
+    }
+    byBlock.push(rows);
+    if (b < plan.length-1) await screen('Rest', `<p>End of block ${b+1} of ${plan.length}. Take a short rest.</p>`, 'Press the <kbd>SPACEBAR</kbd> to continue');
+  }
+  const rt = rows => mean(rows.filter(r=>r.correct).map(r=>r.rt_ms));
+  const out = {};
+  byBlock.forEach((rows,b) => { out[`block${b+1}_${plan[b]}_mean_rt_ms`] = r1(rt(rows)); out[`block${b+1}_accuracy_pct`] = r1(100*mean(rows.map(r=>r.correct))); });
+  const R = byBlock.map(rt);
+  out.sequence_learning_ms = ctx.quick ? r1(R[2]-R[1]) : r1(R[5] - (R[4]+R[6])/2);
+  return out;
+}
+
+/* ---------- Posner cueing ---------- */
+async function runPosner(ctx){
+  const CUE = {left:'←', right:'→', neutral:'↔'};
+  const disp3 = (center, tgt) => `<div class="pos"><div class="pbox">${tgt==='left'?'<i class="tgt"></i>':''}</div><div class="pc">${center}</div><div class="pbox">${tgt==='right'?'<i class="tgt"></i>':''}</div></div>`;
+  const make = (v, iv, nn, c) => { const L = [], opp = s => s==='left'?'right':'left', side = i => i%2 ? 'left' : 'right';
+    for (let i=0;i<v;i++) L.push({cond:'valid', cue:side(i), target:side(i)});
+    for (let i=0;i<iv;i++) L.push({cond:'invalid', cue:side(i), target:opp(side(i))});
+    for (let i=0;i<nn;i++) L.push({cond:'neutral', cue:'neutral', target:side(i)});
+    for (let i=0;i<c;i++) L.push({cond:'catch', cue:['left','right','neutral'][i%3], target:null});
+    return shuffle(L); };
+  const block = async (name, list, fb) => {
+    legend('<span>Press <kbd>SPACE</kbd> as soon as you see the dot</span>'); const rows = []; let n = 0;
+    for (const t of list) {
+      await show(disp3('+', null)); await sleep(1000);
+      await show(disp3(CUE[t.cue], null));
+      const pre = await waitKey([' '], 500);
+      let row = {block:name, trial:++n, condition:t.cond, cue:t.cue, stimulus:t.target??'none', correct_key:t.target?'space':'none'};
+      let fbTxt = null;
+      if (pre.key) { row = {...row, response:'space', rt_ms:'', correct:0, anticipation:1, timed_out:0}; fbTxt = ['no','Too early']; }
+      else {
+        const on = await show(disp3(CUE[t.cue], t.target)); const r = await waitKey([' '], 1500);
+        const rt = r.key ? Math.round(r.t-on) : null;
+        row = {...row, response:r.key?'space':'', rt_ms:rt??'', anticipation: rt!=null && rt<100 ? 1 : 0,
+               correct: t.target ? (r.key && rt>=100 ? 1 : 0) : (r.key ? 0 : 1), timed_out: t.target && !r.key ? 1 : 0};
+        if (!row.correct) fbTxt = t.target ? (r.key ? ['no','Too early'] : ['slow','Too slow']) : ['no','There was no dot'];
+      }
+      ctx.record(row); rows.push(row);
+      if (fb) { await show(`<div class="fb ${fbTxt?fbTxt[0]:'ok'}">${fbTxt?fbTxt[1]:'Correct'}</div>`); await sleep(700); }
+      await show(disp3('', null)); await sleep(400);
+    }
+    legend(''); return rows;
+  };
+  await block('practice', make(5,1,2,2), true);
+  await screen('Practice complete', '<p>The real test starts now. There will be no more feedback.</p><p>Keep your eyes on the centre and press as soon as you see the dot.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+  const rows = ctx.quick ? await block('test', make(4,2,2,2), false) : await block('test', make(56,14,20,10), false);
+  const rt = c => mean(rows.filter(r=>r.condition===c && r.correct).map(r=>r.rt_ms));
+  const V = rt('valid'), N = rt('neutral'), I = rt('invalid'), catches = rows.filter(r=>r.condition==='catch');
+  return { valid_mean_rt_ms:r1(V), neutral_mean_rt_ms:r1(N), invalid_mean_rt_ms:r1(I),
+           validity_effect_ms: r1(I-V), benefit_ms: r1(N-V), cost_ms: r1(I-N),
+           catch_false_alarm_pct: r1(100*catches.filter(r=>r.response).length/Math.max(1,catches.length)),
+           anticipations: rows.filter(r=>r.anticipation).length, misses: rows.filter(r=>r.timed_out).length };
+}
+
+/* ---------- Stop-signal ---------- */
+async function runStopSignal(ctx){
+  const MAXRT = 1500; let ssd = 250;
+  const arrow = (dir, red) => `<div class="arrows" style="color:${red?'#ff453a':'#f1f1f1'};letter-spacing:0">${dir==='left'?'←':'→'}</div>`;
+  const lg = '<span><kbd>F</kbd> left</span><span><kbd>J</kbd> right</span><span style="color:#ff453a">red arrow: stop</span>';
+  const make = (nGo, nStop) => shuffle([...Array(nGo).fill(0).map((_,i)=>({stop:false, dir:i%2?'left':'right'})), ...Array(nStop).fill(0).map((_,i)=>({stop:true, dir:i%2?'left':'right'}))]);
+  const block = async (name, list, fb) => {
+    legend(lg); const rows = []; let n = 0;
+    for (const t of list) {
+      await show('<div class="fix">+</div>'); await sleep(500);
+      const key = t.dir==='left' ? 'f' : 'j';
+      const on = await show(arrow(t.dir, false));
+      let r, actualSSD = '';
+      if (!t.stop) r = await waitKey(['f','j'], MAXRT);
+      else {
+        r = await waitKey(['f','j'], ssd);
+        if (!r.key) { const sOn = await show(arrow(t.dir, true)); actualSSD = Math.round(sOn - on);
+                      r = await waitKey(['f','j'], Math.max(0, MAXRT - (performance.now()-on))); }
+      }
+      const rt = r.key ? Math.round(r.t - on) : '';
+      const row = {block:name, trial:++n, condition:t.stop?'stop':'go', stimulus:t.dir, correct_key: t.stop?'none':key, response:r.key??'', rt_ms:rt,
+                   correct: t.stop ? (r.key?0:1) : (r.key===key?1:0), timed_out: !t.stop && !r.key ? 1 : 0,
+                   ssd_planned_ms: t.stop ? ssd : '', ssd_ms: t.stop ? (actualSSD===''? ssd : actualSSD) : '', stop_success: t.stop ? (r.key?0:1) : ''};
+      ctx.record(row); rows.push(row);
+      if (t.stop) ssd = Math.min(1200, Math.max(50, ssd + (r.key ? -50 : 50)));
+      if (fb) { const [c,txt] = t.stop ? (r.key ? ['no','You should have stopped'] : ['ok','Well stopped']) : (!r.key ? ['slow','Too slow'] : r.key===key ? ['ok','Correct'] : ['no','Wrong direction']);
+                await show(`<div class="fb ${c}">${txt}</div>`); await sleep(800); }
+      await show(''); await sleep(500);
+    }
+    legend(''); return rows;
+  };
+  await block('practice', make(ctx.quick?6:15, ctx.quick?2:5), true);
+  await screen('Practice complete', '<p>The real test starts now. There will be no more feedback during the blocks.</p><p>Respond as fast as you can and do not wait for the red arrow.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+  const nB = ctx.quick ? 1 : 4, all = [];
+  for (let b=1;b<=nB;b++) {
+    const rows = await block('test'+b, make(ctx.quick?9:39, ctx.quick?3:13), false); all.push(...rows);
+    if (b < nB) {
+      const go = rows.filter(r=>r.condition==='go' && r.correct), st = rows.filter(r=>r.condition==='stop');
+      await screen('Rest', `<p>End of block ${b} of ${nB}.</p><p>Your average response time was <b>${Math.round(mean(go.map(r=>r.rt_ms))||0)} ms</b>. You stopped successfully on <b>${Math.round(100*mean(st.map(r=>r.stop_success))||0)}%</b> of red arrows.</p><p>Remember: respond as fast as you can, and do not wait for the red arrow.</p>`, 'Press the <kbd>SPACEBAR</kbd> to continue');
+    }
+  }
+  const go = all.filter(r=>r.condition==='go'), stop = all.filter(r=>r.condition==='stop');
+  const pResp = mean(stop.map(r=>1-r.stop_success)), meanSSD = mean(stop.map(r=>r.ssd_ms));
+  const goRTs = go.map(r => r.response ? r.rt_ms : MAXRT).sort((a,b)=>a-b);   // integration with replacement of omissions
+  const nth = goRTs[Math.min(goRTs.length-1, Math.max(0, Math.ceil(pResp*goRTs.length)-1))];
+  const goCorrect = go.filter(r=>r.correct).map(r=>r.rt_ms), sr = stop.filter(r=>r.response).map(r=>r.rt_ms);
+  const goAll = go.filter(r=>r.response).map(r=>r.rt_ms);
+  return { ssrt_integration_ms: r1(nth - meanSSD), p_respond_signal: Math.round(pResp*1000)/1000, mean_ssd_ms: r1(meanSSD),
+           go_mean_rt_correct_ms: r1(mean(goCorrect)), go_accuracy_pct: r1(100*mean(go.map(r=>r.correct))),
+           go_omission_pct: r1(100*go.filter(r=>!r.response).length/go.length), signal_respond_mean_rt_ms: r1(mean(sr)),
+           race_model_ok: sr.length && goAll.length ? (mean(sr) < mean(goAll) ? 1 : 0) : '' };
+}
+
+/* ---------- Corsi ---------- */
+async function runCorsi(ctx){
+  mouse(true);
+  try {
+    const POS = [[16,74],[40,84],[80,76],[28,48],[56,58],[86,42],[12,18],[46,24],[74,12]];
+    const draw = msg => { disp.innerHTML = `<div><div class="corsi">${POS.map((p,i)=>`<div class="cb" data-b="${i}" style="left:${p[0]}%;top:${p[1]}%"></div>`).join('')}</div><div class="cmsg">${msg}</div></div>`; };
+    const lit = (i, on) => disp.querySelector(`.cb[data-b="${i}"]`)?.classList.toggle('lit', on);
+    const trial = async (len) => {
+      const seq = shuffle([...Array(9).keys()]).slice(0, len);
+      draw('Watch the blocks'); await sleep(1000);
+      for (const b of seq) { lit(b, true); await sleep(700); lit(b, false); await sleep(300); }
+      draw('Now click the blocks in the same order'); const t0 = performance.now(); const resp = [];
+      while (resp.length < len) { const c = await waitClick('.cb'); const b = +c.el.dataset.b; resp.push(b); lit(b, true); setTimeout(() => lit(b, false), 250); }
+      await sleep(400);
+      return { seq, resp, ok: seq.join('-') === resp.join('-'), ms: Math.round(performance.now()-t0) };
+    };
+    const p = await trial(2);
+    ctx.record({block:'practice', trial:0, condition:'forward', length:2, stimulus:p.seq.map(x=>x+1).join(' '), correct_key:p.seq.map(x=>x+1).join(' '), response:p.resp.map(x=>x+1).join(' '), correct:p.ok?1:0, entry_time_ms:p.ms});
+    await screen(p.ok ? 'Correct!' : 'Not quite', `<p>${p.ok ? 'Well done.' : 'You need to click the blocks in exactly the order they lit up.'}</p><p>Now the real test begins.</p>`, 'Press the <kbd>SPACEBAR</kbd> to start');
+    let span = 0, total = 0, n = 0;
+    for (let len = 2; len <= (ctx.quick?3:9); len++) {
+      let ok = 0;
+      for (let k=0;k<2;k++) {
+        const t = await trial(len); ok += t.ok; total += t.ok;
+        ctx.record({block:'test', trial:++n, condition:'forward', length:len, stimulus:t.seq.map(x=>x+1).join(' '), correct_key:t.seq.map(x=>x+1).join(' '), response:t.resp.map(x=>x+1).join(' '), correct:t.ok?1:0, entry_time_ms:t.ms});
+      }
+      if (ok) span = len; else break;
+    }
+    return { corsi_span: span, total_correct: total, product_score: span*total };
+  } finally { mouse(false); }
+}
+
+/* ---------- Trail-Making ---------- */
+function layoutCircles(n, seed, minD){
+  const rng = mulberry32(seed);
+  for (let d = minD; d > 40; d -= 5) {
+    for (let attempt = 0; attempt < 200; attempt++) {
+      const pts = []; let tries = 0;
+      while (pts.length < n && tries < 4000) { tries++;
+        const p = [60 + rng()*880, 60 + rng()*560];
+        if (pts.every(q => Math.hypot(p[0]-q[0], p[1]-q[1]) >= d)) pts.push(p); }
+      if (pts.length === n) return pts;
+    }
+  }
+}
+async function runTMT(ctx){
+  mouse(true);
+  try {
+    const labelsA = n => Array.from({length:n}, (_,i) => String(i+1));
+    const labelsB = n => Array.from({length:n}, (_,i) => i%2 ? 'ABCDEFGHIJKLM'[(i-1)/2] : String(i/2+1));
+    const part = async (name, cond, labels, seed, limit) => {
+      const pts = layoutCircles(labels.length, seed, labels.length > 10 ? 125 : 170);
+      let next = 0, errors = 0;
+      const draw = () => { disp.innerHTML = `<svg class="tmt" viewBox="0 0 1000 680">
+        ${next > 1 ? `<polyline points="${pts.slice(0,next).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#30d158" stroke-width="3"/>` : ''}
+        ${pts.map((p,i)=>`<g class="tc${i<next?' done':''}" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="30"/><text x="${p[0]}" y="${p[1]}">${labels[i]}</text>
+          ${i===0?`<text class="lab" x="${p[0]}" y="${p[1]+46}">Begin</text>`:''}${i===labels.length-1?`<text class="lab" x="${p[0]}" y="${p[1]+46}">End</text>`:''}</g>`).join('')}</svg>`; };
+      draw(); await new Promise(r => requestAnimationFrame(r)); const t0 = performance.now(); let timedOut = false;
+      while (next < labels.length) {
+        const left = limit ? limit - (performance.now()-t0) : null;
+        if (left != null && left <= 0) { timedOut = true; break; }
+        const c = await waitClick('.tc', left); if (!c.el) { timedOut = true; break; }
+        const i = +c.el.dataset.i;
+        if (i === next) { next++; draw(); }
+        else if (i > next) { errors++; c.el.classList.add('err'); setTimeout(() => disp.querySelector(`.tc[data-i="${i}"]`)?.classList.remove('err'), 350); }
+      }
+      const ms = Math.round(performance.now() - t0);
+      ctx.record({block:name, trial:1, condition:cond, stimulus:`${labels.length} circles`, time_ms:ms, errors, completed:timedOut?0:1, circles_done:next, timed_out:timedOut?1:0});
+      await sleep(500);
+      return {ms, errors, done:!timedOut};
+    };
+    await part('practice', 'A', labelsA(8), 11, null);
+    await screen('Part A', '<p>Well done. Now the real Part A: numbers <b>1 to 25</b>.</p><p>Click them in order as fast as you can.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    const A = await part('test', 'A', labelsA(ctx.quick?10:25), 101, 150000);
+    await screen('Part B', '<p>In this part there are <b>numbers and letters</b>.</p><p>Click them in order, <b>alternating</b> between numbers and letters: 1, A, 2, B, 3, C and so on.</p><p>First a short practice.</p>');
+    await part('practice', 'B', labelsB(8), 22, null);
+    await screen('Part B', '<p>Well done. Now the real Part B: <b>1 to 13</b> and <b>A to L</b>, alternating.</p><p>Click them in order as fast as you can.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    const B = await part('test', 'B', labelsB(ctx.quick?10:25), 202, 300000);
+    return { part_a_time_s: r1(A.ms/1000), part_a_errors: A.errors, part_a_completed: A.done?1:0,
+             part_b_time_s: r1(B.ms/1000), part_b_errors: B.errors, part_b_completed: B.done?1:0,
+             b_minus_a_s: r1((B.ms-A.ms)/1000), b_over_a_ratio: Math.round(100*B.ms/A.ms)/100 };
+  } finally { mouse(false); }
+}
+
+/* ---------- Peg puzzles (Tower of Hanoi, Tower of London) ---------- */
+const BALL = {R:'#ff453a', G:'#30d158', B:'#409cff'};
+function pegSVG(state, caps, kind, sel, small){
+  const W = 900, unit = kind==='tol' ? 64 : 36, maxCap = Math.max(...caps), H = maxCap*unit + unit + 62, baseY = H - 24, X = [170,450,730], n = kind==='hanoi' ? maxCap : 0;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="pg${small?' small':''}"><rect x="40" y="${baseY}" width="${W-80}" height="16" rx="4" fill="#8a6a4a"/>`;
+  X.forEach((x,p) => { const h = caps[p]*unit + 18; s += `<rect x="${x-6}" y="${baseY-h}" width="12" height="${h}" rx="3" fill="#a9845f"/>`; });
+  state.forEach((stack,p) => stack.forEach((it,k) => {
+    const lifted = sel === p && k === stack.length-1, top = baseY - (caps[p]*unit + 18);
+    const cy = lifted ? top - unit/2 - 6 : baseY - unit*(k+.5), ring = lifted ? ' stroke="#fff" stroke-width="4"' : '';
+    if (kind === 'tol') s += `<circle cx="${X[p]}" cy="${cy}" r="${unit/2-3}" fill="${BALL[it]}"${ring}/><text x="${X[p]}" y="${cy}" fill="#111" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central">${it}</text>`;
+    else { const w = 70 + (it-1)*(170/Math.max(1,n-1)); s += `<rect x="${X[p]-w/2}" y="${cy-unit/2+2}" width="${w}" height="${unit-4}" rx="8" fill="hsl(${190+it*32} 70% 55%)"${ring}/>`; }
+  }));
+  if (!small) X.forEach((x,p) => s += `<rect class="pz" data-p="${p}" x="${x-140}" y="0" width="280" height="${H}" fill="#fff" fill-opacity="0" pointer-events="all"/>`);
+  return s + '</svg>';
+}
+async function pegProblem(o){
+  const st = o.start.map(a => [...a]), goalStr = JSON.stringify(o.goal);
+  let sel = null, moves = 0, viol = 0, firstMove = null, solved = false, timedOut = false;
+  const render = (msg='') => { disp.innerHTML = `<div class="pegwrap"><div class="glabel">Goal</div>${pegSVG(o.goal,o.caps,o.kind,null,true)}<div class="glabel">Your board</div>${pegSVG(st,o.caps,o.kind,sel,false)}<div class="pinfo">Moves: ${moves} &nbsp;·&nbsp; solve in ${o.minMoves} moves<span class="pmsg">${msg}</span></div></div>`; };
+  render(); await new Promise(r => requestAnimationFrame(r)); const t0 = performance.now();
+  for (;;) {
+    const left = o.timeLimit - (performance.now()-t0); if (left <= 0) { timedOut = true; break; }
+    const c = await waitClick('.pz', left); if (!c.el) { timedOut = true; break; }
+    const p = +c.el.dataset.p; let msg = '';
+    if (sel === null) { if (st[p].length) { sel = p; if (firstMove === null) firstMove = Math.round(c.t - t0); } }
+    else if (p === sel) sel = null;
+    else {
+      const mv = st[sel][st[sel].length-1], top = st[p][st[p].length-1];
+      if (st[p].length >= o.caps[p]) { viol++; msg = 'That peg is full'; }
+      else if (!o.legal(mv, top)) { viol++; msg = 'A larger disk cannot go on a smaller one'; }
+      else { st[p].push(st[sel].pop()); moves++; }
+      sel = null;
+    }
+    render(msg);
+    if (JSON.stringify(st) === goalStr) { solved = true; break; }
+    if (moves >= o.maxMoves) break;
+  }
+  if (solved) { disp.querySelector('.pinfo').innerHTML = `<span style="color:#30d158">Solved in ${moves} moves</span>`; }
+  await sleep(solved ? 1200 : 600);
+  return { solved: solved?1:0, moves, perfect: solved && moves === o.minMoves ? 1 : 0, violations: viol, planning_ms: firstMove ?? '', total_ms: Math.round(performance.now()-t0), timed_out: timedOut?1:0 };
+}
+function pegSummary(rows){
+  const solvedRows = rows.filter(r=>r.solved);
+  return { problems: rows.length, solved: solvedRows.length, perfect_solutions: rows.filter(r=>r.perfect).length,
+           total_extra_moves: rows.reduce((s,r)=>s + Math.max(0, r.moves - r.min_moves), 0), rule_violations: rows.reduce((s,r)=>s+r.violations,0),
+           mean_planning_ms: r1(mean(rows.filter(r=>r.planning_ms!=='').map(r=>r.planning_ms))), mean_total_s: r1(mean(rows.map(r=>r.total_ms))/1000) };
+}
+async function runHanoi(ctx){
+  mouse(true);
+  try {
+    const prob = n => { const stack = Array.from({length:n}, (_,i) => n-i); return { start:[stack,[],[]], goal:[[],[],stack], caps:[n,n,n], kind:'hanoi', minMoves: 2**n-1,
+      legal:(mv,top) => top === undefined || mv < top, timeLimit:180000, maxMoves: 4*(2**n-1) }; };
+    const pr = prob(2); const p = await pegProblem(pr);
+    ctx.record({block:'practice', trial:0, condition:'2 disks', min_moves:pr.minMoves, ...p});
+    await screen('Practice complete', '<p>Now the real problems. Remember: one disk at a time, never a larger disk on a smaller one, and as few moves as possible.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    const rows = []; let n = 0;
+    for (const d of (ctx.quick ? [3] : [3,4])) {
+      const pd = prob(d); const r = await pegProblem(pd);
+      const row = {block:'test', trial:++n, condition:`${d} disks`, min_moves:pd.minMoves, ...r}; ctx.record(row); rows.push(row);
+    }
+    return pegSummary(rows);
+  } finally { mouse(false); }
+}
+function tolProblems(){
+  const caps = [3,2,1], START = [['R','G'],['B'],[]], key = s => s.map(x=>x.join('')).join('|');
+  const dist = new Map([[key(START), 0]]), states = new Map([[key(START), START]]), q = [START];
+  while (q.length) { const s = q.shift(), d = dist.get(key(s));
+    for (let a=0;a<3;a++) if (s[a].length) for (let b=0;b<3;b++) if (b!==a && s[b].length < caps[b]) {
+      const t = s.map(x=>[...x]); t[b].push(t[a].pop()); const k = key(t);
+      if (!dist.has(k)) { dist.set(k, d+1); states.set(k, t); q.push(t); } } }
+  const rng = mulberry32(1982), used = new Set();
+  const pick = d => { const c = [...dist].filter(([k,v]) => v===d && !used.has(k)).map(([k])=>k).sort(); const k = c[Math.floor(rng()*c.length)]; used.add(k); return {goal:states.get(k), min:d}; };
+  const practice = pick(2);
+  const test = [2,2,3,3,4,4,4,4,5,5,5,5].map(pick);
+  return { caps, START, practice, test };
+}
+async function runTOL(ctx){
+  mouse(true);
+  try {
+    const T = tolProblems();
+    const run = pr => pegProblem({ start:T.START, goal:pr.goal, caps:T.caps, kind:'tol', minMoves:pr.min, legal:() => true, timeLimit:120000, maxMoves:20 });
+    const p = await run(T.practice);
+    ctx.record({block:'practice', trial:0, condition:`${T.practice.min}-move`, stimulus:T.practice.goal.map(x=>x.join('')).join('|'), min_moves:T.practice.min, ...p});
+    await screen('Practice complete', '<p>Now the real problems. Take your time to plan before your first move, then try to solve each one in the number of moves shown.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    const list = ctx.quick ? [T.test[0], T.test[2], T.test[4]] : T.test, rows = []; let n = 0;
+    for (const pr of list) {
+      const r = await run(pr);
+      const row = {block:'test', trial:++n, condition:`${pr.min}-move`, stimulus:pr.goal.map(x=>x.join('')).join('|'), min_moves:pr.min, ...r}; ctx.record(row); rows.push(row);
+    }
+    return pegSummary(rows);
+  } finally { mouse(false); }
+}
+
+function shuffleR(a, rng){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- Card sorting (WCST-64) ---------- */
+const WCOL = {red:'#e53935', green:'#2e9d4a', yellow:'#f2b800', blue:'#2f6fdb'};
+const WSHAPES = ['triangle','star','cross','circle'], WCOLORS = ['red','green','yellow','blue'];
+const WKEYS = [{n:1,c:'red',s:'triangle'},{n:2,c:'green',s:'star'},{n:3,c:'yellow',s:'cross'},{n:4,c:'blue',s:'circle'}];
+function wShape(s, x, y, r, fill){
+  if (s==='circle') return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  let pts;
+  if (s==='triangle') pts = [[0,-r],[r*.95,r*.75],[-r*.95,r*.75]];
+  else if (s==='cross') { const a=r*.38; pts=[[-a,-r],[a,-r],[a,-a],[r,-a],[r,a],[a,a],[a,r],[-a,r],[-a,a],[-r,a],[-r,-a],[-a,-a]]; }
+  else pts = Array.from({length:10}, (_,i) => { const ang = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r*1.05; return [rr*Math.cos(ang), rr*Math.sin(ang)]; });
+  return `<polygon points="${pts.map(p=>`${(x+p[0]).toFixed(1)},${(y+p[1]).toFixed(1)}`).join(' ')}" fill="${fill}"/>`;
+}
+function wCard(c){
+  const P = {1:[[60,85]], 2:[[60,52],[60,118]], 3:[[60,36],[60,85],[60,134]], 4:[[35,55],[85,55],[35,115],[85,115]]}[c.n];
+  return `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="2" y="2" width="116" height="166" rx="8" fill="#fff" stroke="#999" stroke-width="2"/>${P.map(p=>wShape(c.s,p[0],p[1],19,WCOL[c.c])).join('')}</svg>`;
+}
+async function runWCST(ctx){
+  mouse(true);
+  try {
+    const deck = []; for (const c of WCOLORS) for (const s of WSHAPES) for (const n of [1,2,3,4]) deck.push({c,s,n});
+    shuffleR(deck, mulberry32(1948));
+    const RULES = ['color','form','number','color','form','number'];
+    const nCards = ctx.quick ? 24 : 64, toShift = ctx.quick ? 4 : 10;
+    const matches = (card, k) => ({color: card.c===k.c, form: card.s===k.s, number: card.n===k.n});
+    const draw = (card, msg) => { disp.innerHTML = `<div><div class="wrow">${WKEYS.map((k,i)=>`<div class="wkey" data-k="${i}">${wCard(k)}</div>`).join('')}</div><div class="wresp">${card?wCard(card):''}</div><div class="cmsg">${msg}</div></div>`; };
+    let cat = 0, run = 0, fms = 0, firstCat = null; const T = [];
+    for (let i=0; i<nCards && cat<6; i++) {
+      const card = deck[i], rule = RULES[cat];
+      draw(card, 'Click the card it goes with'); await new Promise(r => requestAnimationFrame(r)); const on = performance.now();
+      const c = await waitClick('.wkey'); const k = +c.el.dataset.k, m = matches(card, WKEYS[k]);
+      const dims = Object.keys(m).filter(d => m[d]), correct = m[rule] ? 1 : 0;
+      if (!correct && run >= 5) fms++;
+      run = correct ? run+1 : 0;
+      T.push({trial:i+1, rule, category:cat+1, card, key:k, dims, correct, rt:Math.round(c.t-on)});
+      draw(card, `<span class="fb ${correct?'ok':'no'}" style="font-size:30px">${correct?'Right':'Wrong'}</span>`); await sleep(1000);
+      if (run >= toShift) { cat++; run = 0; if (firstCat === null) firstCat = i+1; }
+    }
+    // Perseveration scoring (simplified Heaton rules)
+    let pp = null, curCat = 1, newRun = {d:null, n:0};
+    T.forEach(t => {
+      if (t.category !== curCat) { pp = RULES[curCat-1]; curCat = t.category; newRun = {d:null, n:0}; }
+      const unamb = t.dims.length === 1 ? t.dims[0] : null;
+      t.pp = pp; t.persev = 0; t.ambCand = 0;
+      if (pp && t.dims.includes(pp)) { if (unamb) t.persev = 1; else t.ambCand = 1; }
+      if (!pp && !t.correct && unamb) { pp = unamb; }                         // first unambiguous error sets the principle in category 1
+      if (!t.correct && unamb && unamb !== pp) {                              // 3 unambiguous errors to a new principle switch it
+        newRun = newRun.d === unamb ? {d:unamb, n:newRun.n+1} : {d:unamb, n:1};
+        if (newRun.n >= 3) { pp = unamb; newRun = {d:null, n:0}; }
+      } else if (!t.correct || unamb) newRun = {d:null, n:0};
+    });
+    T.forEach((t, i) => {                                                     // sandwich rule for ambiguous responses
+      if (!t.ambCand) return;
+      const prev = T.slice(0,i).reverse().find(u => u.dims.length === 1), next = T.slice(i+1).find(u => u.dims.length === 1);
+      if (prev && next && prev.persev && next.persev && prev.pp === t.pp && next.pp === t.pp) t.persev = 1;
+    });
+    let cl = 0, streak = 0; T.forEach((t,i) => { streak = t.correct ? streak+1 : 0; if (streak === 3) cl += 3; else if (streak > 3) cl++; });
+    T.forEach(t => ctx.record({block:'test', trial:t.trial, condition:t.rule, category:t.category, stimulus:`${t.card.n} ${t.card.c} ${t.card.s}`,
+      response:`key card ${t.key+1}`, matched_dims:t.dims.join('+') || 'none', correct:t.correct, rt_ms:t.rt, perseverative_principle:t.pp??'', perseverative:t.persev,
+      perseverative_error: t.persev && !t.correct ? 1 : 0}));
+    const errs = T.filter(t=>!t.correct).length, pe = T.filter(t=>t.persev && !t.correct).length;
+    return { trials: T.length, categories_completed: cat, trials_to_first_category: firstCat ?? '', correct: T.length-errs, total_errors: errs,
+             perseverative_responses: T.filter(t=>t.persev).length, perseverative_errors: pe, nonperseverative_errors: errs-pe,
+             perseverative_errors_pct: r1(100*pe/T.length), conceptual_level_responses_pct: r1(100*cl/T.length), failures_to_maintain_set: fms };
+  } finally { mouse(false); }
+}
+
+/* ---------- Iowa Gambling Task ---------- */
+async function runIGT(ctx){
+  mouse(true);
+  try {
+    const BASE = { A:{win:100, loss:[0,0,150,0,300,0,200,0,250,350]}, B:{win:100, loss:[0,0,0,0,0,0,0,0,1250,0]},
+                   C:{win:50,  loss:[0,0,50,0,50,0,50,0,50,50]},       D:{win:50,  loss:[0,0,0,0,0,0,0,0,0,250]} };
+    const rng = mulberry32(1994), DECK = {};
+    for (const d of 'ABCD') { DECK[d] = [...BASE[d].loss]; for (let b=1;b<4;b++) DECK[d].push(...shuffleR([...BASE[d].loss], rng)); }
+    const used = {A:0,B:0,C:0,D:0}, nTrials = ctx.quick ? 20 : 100; let money = 2000; const rows = [];
+    const fmt = v => (v<0?'−$':'$') + Math.abs(v).toLocaleString('en-US');
+    const draw = (res, pick) => { disp.innerHTML = `<div><div class="money"><span>Total money: <b style="color:${money<2000?'#ff6b60':'#5ee08a'}">${fmt(money)}</b></span><span style="color:#a7abb0">Borrowed: $2,000</span></div>
+      <div class="decks">${'ABCD'.split('').map(d=>`<div class="deck${used[d]>=40?' empty':''}${pick===d?' pick':''}" data-d="${d}">${d}</div>`).join('')}</div><div class="igtres">${res}</div></div>`; };
+    for (let i=1;i<=nTrials;i++) {
+      draw(i===1 ? 'Click a deck to pick a card' : '', null); await new Promise(r => requestAnimationFrame(r)); const on = performance.now();
+      const c = await waitClick('.deck:not(.empty)'); const d = c.el.dataset.d;
+      const win = BASE[d].win, loss = DECK[d][used[d]]; used[d]++; money += win - loss;
+      draw(`<span style="color:#5ee08a">You won $${win}</span>${loss?`<br><span style="color:#ff6b60">but you lost $${loss.toLocaleString('en-US')}</span>`:''}`, d);
+      const row = {block:'test', trial:i, condition:d, stimulus:`card ${used[d]} of deck ${d}`, gain:win, loss, net:win-loss, total_money:money, rt_ms:Math.round(c.t-on)};
+      ctx.record(row); rows.push(row);
+      await sleep(loss ? 2000 : 1400);
+    }
+    const out = { final_money: money, net_gain: money-2000 };
+    for (const d of 'ABCD') out[`deck_${d}_choices`] = rows.filter(r=>r.condition===d).length;
+    const net = rs => rs.filter(r=>'CD'.includes(r.condition)).length - rs.filter(r=>'AB'.includes(r.condition)).length;
+    out.net_score_total = net(rows);
+    for (let b=0;b<Math.ceil(rows.length/20);b++) out[`net_score_block${b+1}`] = net(rows.slice(b*20,(b+1)*20));
+    return out;
+  } finally { mouse(false); }
+}
+
+/* ---------- Rey Auditory Verbal Learning Test ---------- */
+const RAVLT = {
+  A: ['drum','curtain','bell','coffee','school','parent','moon','garden','hat','farmer','nose','turkey','colour','house','river'],
+  B: ['desk','ranger','bird','shoe','stove','mountain','glasses','towel','cloud','boat','lamb','gun','pencil','church','fish'],
+  NEW: ['trumpet','window','horn','tea','teacher','sister','star','flower','cap','field','eye','chicken','paint','home','stream','bench','book','car','apple','glove']
+};
+let VOICE = null;
+const pickVoice = () => { try { const v = speechSynthesis.getVoices(); VOICE = v.find(x=>/en[-_]GB/i.test(x.lang)) || v.find(x=>/^en/i.test(x.lang)) || null; } catch(e){} };
+if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){} }
+const speak = w => { try { const u = new SpeechSynthesisUtterance(w); u.voice = VOICE; u.lang = VOICE.lang; u.rate = 0.95; speechSynthesis.speak(u); } catch(e){} };
+const SPEAKER = '<svg width="110" height="110" viewBox="0 0 48 48" fill="none" stroke="#e6e6e6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 19h8l10-8v26l-10-8H8z" fill="#e6e6e6"/><path d="M32 18c2.5 3 2.5 9 0 12M37 13c5 6 5 16 0 22"/></svg>';
+function lev(a, b){ const d = Array.from({length:a.length+1}, (_,i)=>[i]); for (let j=1;j<=b.length;j++) d[0][j]=j;
+  for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+function matchWord(w, list){
+  const n = w.toLowerCase().replace(/[^a-z]/g,'');
+  for (const t of list) { const tol = t.length <= 4 ? 0 : t.length <= 7 ? 1 : 2;
+    if (n === t || (n.endsWith('s') && n.slice(0,-1) === t) || (t === 'colour' && n === 'color') || (n.length > 2 && lev(n, t) <= tol) || (n.length > 3 && n.endsWith('s') && lev(n.slice(0,-1), t) <= tol)) return t; }
+  return null;
+}
+function scoreRecall(words, target, other){
+  const got = new Set(); let rep = 0, io = 0, inew = 0; const det = [];
+  for (const w of words) { const m = matchWord(w, target);
+    if (m) { if (got.has(m)) rep++; else got.add(m); det.push(w===m ? w : `${w}=${m}`); }
+    else if (matchWord(w, other)) { io++; det.push(`${w}=INTRUSION(other list)`); }
+    else { inew++; det.push(`${w}=INTRUSION`); } }
+  return { words_correct: got.size, repetitions: rep, intrusions_other_list: io, intrusions_new: inew, scoring: det.join('; ') };
+}
+function typeWords(prompt){
+  return new Promise((res, rej) => {
+    if (S.aborted) return rej(ABORT);
+    let cur = '', confirm = false; const words = [], t0 = performance.now();
+    const render = () => { disp.innerHTML = `<div class="scr"><h1>${prompt}</h1><div class="wtype">${esc(cur) || '&nbsp;'}</div>
+      <div class="wlist">${words.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+      <p class="nav">${confirm ? '<b style="color:#ffcc00">Finished? Press <kbd>ENTER</kbd> again to confirm, or keep typing.</b>' : 'Type a word and press <kbd>ENTER</kbd>. Press <kbd>ENTER</kbd> on an empty line when you have finished.'}</p></div>`; };
+    const cancel = () => { keyHandler = null; cancels.delete(cancel); rej(ABORT); };
+    cancels.add(cancel); render();
+    keyHandler = e => {
+      if (/^[a-zA-Z'-]$/.test(e.key) && cur.length < 24) { cur += e.key.toLowerCase(); confirm = false; }
+      else if (e.key === 'Backspace') { cur = cur.slice(0,-1); confirm = false; }
+      else if (e.key === 'Enter') {
+        if (cur) { words.push(cur); cur = ''; confirm = false; }
+        else if (!confirm) confirm = true;
+        else { keyHandler = null; cancels.delete(cancel); return res({ words, ms: Math.round(performance.now()-t0) }); }
+      }
+      render();
+    };
+  });
+}
+async function ravltPresent(list, visual){
+  legend('');
+  if (visual) { await show('<div class="fix">+</div>'); await sleep(1000);
+    for (const w of list) { await show(`<div class="word" style="font-size:clamp(48px,7vw,84px)">${w}</div>`); await sleep(800); await show(''); await sleep(200); } }
+  else { await show(`<div class="scr"><h1>Listen carefully</h1>${SPEAKER}</div>`); await sleep(1200);
+    for (const w of list) { speak(w); await sleep(1000); } await sleep(1200); }
+}
+async function runRAVLT(ctx){
+  const visual = S.ravltVisual || !VOICE, mode = visual ? 'visual' : 'audio';
+  const A = ctx.quick ? RAVLT.A.slice(0,5) : RAVLT.A, B = ctx.quick ? RAVLT.B.slice(0,5) : RAVLT.B, nT = ctx.quick ? 2 : 5;
+  const scores = [];
+  const recall = async (label, cond, target, other, prompt) => {
+    const r = await typeWords(prompt); const s = scoreRecall(r.words, target, other);
+    ctx.record({block:label, trial:scores.length+1, condition:cond, stimulus:target===A?'list A':'list B', response:r.words.join(';'), ...s, entry_time_ms:r.ms, presentation:mode});
+    scores.push(s.words_correct); return s;
+  };
+  for (let t=1;t<=nT;t++) {
+    if (t > 1) await screen(`Reading ${t} of ${nT}`, '<p>You will hear the <b>same list</b> again.</p><p>Afterwards, type as many words as you can remember, <b>including words you typed before</b>.</p>');
+    await ravltPresent(A, visual);
+    await recall('learning_trial_'+t, 'learning', A, B, 'Type the words you remember');
+  }
+  await screen('A new list', '<p>Now you will hear a <b>different list</b> of words, just once.</p><p>Afterwards, type as many words as you can remember from this <b>new list</b>.</p>');
+  await ravltPresent(B, visual);
+  await recall('interference_list_b', 'interference', B, A, 'Type the words from the new list');
+  await screen('The first list', '<p>Now type as many words as you can remember from the <b>first list</b>, the one you heard several times.</p><p>It will not be read again.</p>');
+  await recall('immediate_recall_trial_6', 'immediate_recall', A, B, 'Type the words from the first list');
+  S.ravlt = { end: performance.now(), mode, A, B, t1: scores[0], t5: scores[nT-1], t6: scores[nT+1] };
+  const learn = scores.slice(0, nT);
+  const out = {}; learn.forEach((s,i) => out[`trial${i+1}`] = s);
+  return { ...out, total_learning: learn.reduce((a,b)=>a+b,0), learning_slope: learn[nT-1]-learn[0], list_b: scores[nT],
+           immediate_recall_trial6: scores[nT+1], retroactive_interference: learn[nT-1]-scores[nT+1], presentation: mode };
+}
+async function ravltWait(){
+  if (!S.ravlt) return;
+  const delay = (S.quick ? 1 : 20) * 60000;
+  if (performance.now() - S.ravlt.end >= delay) return;
+  legend('');
+  await show('<div class="scr"><h1>Short rest</h1><div class="txt"><p>Please relax for a moment.</p><p>The next part begins in <b id="rw"></b>.</p></div></div>');
+  for (;;) { const left = delay - (performance.now() - S.ravlt.end); if (left <= 0) break;
+    const el = $('#rw'); if (el) { const s = Math.ceil(left/1000); el.textContent = `${Math.floor(s/60)}:${pad(s%60)}`; } await sleep(Math.min(1000, left)); }
+}
+async function runRAVLTDelayed(ctx){
+  if (!S.ravlt) return { note: 'immediate part was not completed' };
+  const R = S.ravlt, delayMin = r1((performance.now() - R.end)/60000);
+  const r = await typeWords('Type the words from the first list'); const s = scoreRecall(r.words, R.A, R.B);
+  ctx.record({block:'delayed_recall_trial_7', trial:1, condition:'delayed_recall', stimulus:'list A', response:r.words.join(';'), ...s, entry_time_ms:r.ms, delay_min:delayMin});
+  await screen('Recognition', '<p>Now you will see words one at a time.</p><p>Press <kbd>Y</kbd> (yes) if the word was in the <b>first list</b>, the one you heard several times.</p><p>Press <kbd>N</kbd> (no) if it was not.</p>');
+  const NEW = S.quick ? RAVLT.NEW.slice(0,5) : RAVLT.NEW;
+  const items = shuffle([...R.A.map(w=>({w,t:'listA'})), ...R.B.map(w=>({w,t:'listB'})), ...NEW.map(w=>({w,t:'new'}))]);
+  legend('<span><kbd>Y</kbd> yes, it was in the first list</span><span><kbd>N</kbd> no</span>');
+  let n = 0; const rec = [];
+  for (const it of items) {
+    const on = await show(`<div class="word" style="font-size:clamp(48px,7vw,84px)">${it.w}</div>`); const k = await waitKey(['y','n']);
+    const row = {block:'recognition', trial:++n, condition:it.t, stimulus:it.w, correct_key: it.t==='listA'?'y':'n', response:k.key, rt_ms:Math.round(k.t-on), correct: (k.key==='y') === (it.t==='listA') ? 1 : 0};
+    ctx.record(row); rec.push(row); await show(''); await sleep(300);
+  }
+  legend('');
+  const hits = rec.filter(x=>x.condition==='listA' && x.response==='y').length;
+  return { delay_min: delayMin, delayed_recall_trial7: s.words_correct, retention_pct_of_trial5: R.t5 ? r1(100*s.words_correct/R.t5) : '', forgetting_trial6_minus_trial7: R.t6 - s.words_correct,
+           intrusions: s.intrusions_other_list + s.intrusions_new,
+           recognition_hits: hits, recognition_false_pos_listB: rec.filter(x=>x.condition==='listB' && x.response==='y').length,
+           recognition_false_pos_new: rec.filter(x=>x.condition==='new' && x.response==='y').length, recognition_accuracy_pct: r1(100*mean(rec.map(x=>x.correct))) };
+}
+
+/* ============ PRE-SESSION QUESTIONNAIRE ============ */
+const SCALE5 = ['Always right','Usually right','Both equally','Usually left','Always left'];
+const KSS = ['Extremely alert','Very alert','Alert','Rather alert','Neither alert nor sleepy','Some signs of sleepiness','Sleepy, but no effort to keep awake','Sleepy, some effort to keep awake','Very sleepy, great effort to keep awake, fighting sleep'];
+function questions(seq, soundCheck, teen){
+  const Q = [
+    {h:'About you'},
+    {id:'age', label:'Age (years)', type:'number', min: teen?13:18, max: teen?17:110, req:true},
+    {id:'gender', label:'Gender', type:'radio', opts: teen ? ['Girl','Boy','Non-binary','Prefer to self-describe','Prefer not to say'] : ['Woman','Man','Non-binary','Prefer to self-describe','Prefer not to say'], req:true},
+    {id:'gender_self_described', label:'If you prefer to self-describe, please do so here', type:'text'},
+    ...(teen ? [
+      {id:'school_year', label:'Which school year are you in?', type:'select', opts:['Year 8','Year 9','Year 10','Year 11','Year 12','Year 13','College / sixth form (other)','Not in school','Other'], req:true},
+      {id:'school_support', label:'Do you get extra support at school with learning (for example for dyslexia)?', type:'radio', opts:['No','Yes','Not sure','Prefer not to say']}
+    ] : [
+    {id:'education_years', label:'Years of full-time education, counting from the start of primary school', hint:'For example: leaving school after A-levels ≈ 13 years; a bachelor’s degree ≈ 16 years.', type:'number', min:0, max:35, step:0.5, req:true},
+    {id:'education_level', label:'Highest qualification', type:'select', opts:['No formal qualifications','GCSEs or equivalent','A-levels or equivalent','Vocational qualification','Bachelor’s degree','Master’s degree','Doctorate','Other'], req:true}]),
+    {h:'Handedness', note:'Which hand do you use for each of these activities?'},
+    ...[['writing','Writing'],['throwing','Throwing'],['toothbrush','Using a toothbrush'],['spoon','Using a spoon']].map(([k,l]) => ({id:'ehi_'+k, label:l, type:'radio', opts:SCALE5, req:true})),
+    {h:'Language'},
+    {id:'english_first_language', label:'Is English your first language?', type:'radio', opts:['Yes','No'], req:true},
+    {id:'first_language', label:'If not, what is your first language?', type:'text'},
+    {id:'english_fluency', label:'If not, how fluent is your English?', type:'radio', opts:['Basic','Intermediate','Fluent','Bilingual']},
+    {h:'Vision and hearing'},
+    {id:'colour_vision', label:'Do you have any known colour-vision deficiency (colour blindness)?', type:'radio', opts:['No','Yes','Not sure'], req:true},
+    {id:'vision_normal_or_corrected', label:'Is your vision normal, or corrected to normal by the glasses or contact lenses you are wearing now?', type:'radio', opts:['Yes','No'], req:true},
+    {id:'hearing_difficulties', label:'Do you have any hearing difficulties?', type:'radio', opts:['No','Yes','Not sure'], req:true},
+    ...(soundCheck ? [{id:'sound_check', label:'Sound check: press the button, then tell us whether you heard the voice clearly.', type:'sound', opts:['I heard it clearly','I could not hear it clearly'], req:true}] : []),
+    {h:'Today'},
+    {id:'sleep_last_night_h', label:'How many hours did you sleep last night?', type:'number', min:0, max:24, step:0.5, req:true},
+    {id:'sleep_usual_h', label:'How many hours do you usually sleep?', type:'number', min:0, max:24, step:0.5, req:true},
+    {id:'caffeine_last', label:'When did you last have caffeine (coffee, tea, cola, energy drink)?', type:'radio', opts:['Less than 1 hour ago','1–3 hours ago','3–6 hours ago','More than 6 hours ago','Not today'], req:true},
+    ...(teen ? [] : [{id:'nicotine_last', label:'When did you last use nicotine (cigarette, vape, patch)?', type:'radio', opts:['Less than 1 hour ago','1–3 hours ago','More than 3 hours ago','Not today','I don’t use nicotine'], req:true},
+    {id:'alcohol_24h', label:'Have you drunk alcohol in the last 24 hours?', type:'radio', opts:['No','Yes'], req:true}]),
+    {id:'medication_today', label: teen ? 'Have you taken any medicine today that can make you sleepy or affect your concentration (for example hay-fever tablets or ADHD medicine)?' : 'Have you taken any medication today that can affect alertness or concentration (for example sleeping pills, antihistamines, stimulants)?', type:'radio', opts:['No','Yes','Not sure','Prefer not to say'], req:true},
+    {id:'kss', label:'How sleepy do you feel right now?', type:'kss', req:true},
+    {h:'Health (optional)', note:'You can leave these questions blank or choose “Prefer not to say”.'},
+    {id:'diagnoses', label:'Have you ever been diagnosed with any of the following? Tick all that apply.', type:'check', opts:['Stroke','Epilepsy','Head injury or concussion with loss of consciousness','Other neurological condition','Mental health condition','ADHD','Dyslexia or other learning difficulty','None of these','Prefer not to say']},
+    ...(teen ? [] : [{id:'recreational_drugs_24h', label:'Have you used recreational drugs in the last 24 hours?', type:'radio', opts:['No','Yes','Prefer not to say']}]),
+    {h:'Experience'},
+    {id:'tests_done_before', label:'Have you taken any of these tests before? Tick any you recognise.', type:'check', opts:[...seq.filter(t=>t.id!=='ravlt_delayed').map(t=>t.title), 'None of these', 'Not sure']},
+    {id:'typing_skill', label:'How would you describe your typing on a computer keyboard?', type:'radio', opts:['Slow','Average','Fast'], req:true},
+    {id:'video_games_h_week', label:'How many hours a week do you play video games?', type:'radio', opts:['None','Less than 1','1–5','5–10','More than 10'], req:true}
+  ];
+  return Q;
+}
+function qHTML(q){
+  if (q.h) return `<h2>${q.h}</h2>${q.note?`<p class="qnote">${q.note}</p>`:''}`;
+  const name = `q_${q.id}`, opt = (type, v, i) => `<label><input type="${type}" name="${name}" value="${esc(v)}" id="${name}_${i}"><span>${esc(v)}</span></label>`;
+  let inner = '';
+  if (q.type==='number') inner = `<input type="number" inputmode="decimal" name="${name}" min="${q.min}" max="${q.max}" step="${q.step||1}">`;
+  else if (q.type==='text') inner = `<input type="text" name="${name}" maxlength="80" autocomplete="off">`;
+  else if (q.type==='select') inner = `<select name="${name}"><option value="">Choose…</option>${q.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (q.type==='radio' || q.type==='sound') inner = (q.type==='sound' ? '<button type="button" class="sndbtn">Play sound check</button>' : '') + `<div class="opts">${q.opts.map((o,i)=>opt('radio',o,i)).join('')}</div>`;
+  else if (q.type==='check') inner = `<div class="opts">${q.opts.map((o,i)=>opt('checkbox',o,i)).join('')}</div>`;
+  else if (q.type==='kss') inner = `<div class="opts kss">${KSS.map((o,i)=>`<label><input type="radio" name="${name}" value="${i+1}"><span><b>${i+1}</b> ${o}</span></label>`).join('')}</div>`;
+  return `<div class="q" data-q="${q.id}"><span class="ql">${q.label}${q.req?'':' <i>(optional)</i>'}</span>${q.hint?`<span class="qhint">${q.hint}</span>`:''}${inner}</div>`;
+}
+function questionnaire(){
+  const soundCheck = S.seq.some(t=>t.id==='ravlt') && !S.ravltVisual && !!VOICE;
+  const teen = S.qVersion === 'teen';
+  const Q = questions(S.seq, soundCheck, teen);
+  S.running = false; document.body.classList.remove('running'); legend('');
+  $('#stage').classList.add('form');
+  disp.innerHTML = `<form class="qf" novalidate><h1>Before we start</h1><p class="qnote">Please answer these questions. If anything is unclear, ask the researcher.</p>${Q.map(qHTML).join('')}
+    <p id="qerr" class="qerr"></p><button type="submit" class="qgo">Continue</button></form>`;
+  $('#stage').scrollTop = 0;
+  const form = disp.querySelector('form');
+  form.querySelector('.sndbtn')?.addEventListener('click', () => speak('This is a sound check. Can you hear me clearly?'));
+  return new Promise(res => form.addEventListener('submit', e => {
+    e.preventDefault();
+    const ans = { questionnaire_version: teen ? 'adolescent 13-17' : 'adult 18+' }; let firstMiss = null;
+    Q.filter(q=>q.id).forEach(q => {
+      const name = `q_${q.id}`, box = form.querySelector(`[data-q="${q.id}"]`);
+      let v = q.type==='check' ? [...form.querySelectorAll(`[name="${name}"]:checked`)].map(x=>x.value).join('; ')
+            : (q.type==='radio' || q.type==='sound' || q.type==='kss') ? (form.querySelector(`[name="${name}"]:checked`)?.value ?? '')
+            : form.querySelector(`[name="${name}"]`).value.trim();
+      if (q.type==='number' && v !== '' && (isNaN(+v) || +v < q.min || +v > q.max)) v = 'INVALID';
+      const miss = (q.req && v === '') || v === 'INVALID';
+      box.classList.toggle('miss', miss); if (miss && !firstMiss) firstMiss = box;
+      ans[q.id] = v;
+    });
+    if (firstMiss) { $('#qerr').textContent = 'Some questions still need an answer (marked in red).'; firstMiss.scrollIntoView({block:'center'}); return; }
+    const pts = {'Always right':100,'Usually right':50,'Both equally':0,'Usually left':-50,'Always left':-100};
+    const lq = mean(['writing','throwing','toothbrush','spoon'].map(k => pts[ans['ehi_'+k]]));
+    ans.ehi_laterality_quotient = Math.round(lq);
+    ans.ehi_handedness = lq >= 61 ? 'right' : lq <= -61 ? 'left' : 'mixed';
+    Object.entries(ans).forEach(([metric, value]) => S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'questionnaire', task_position:0, started:localISO(new Date()), metric, value}));
+    backup();
+    $('#stage').classList.remove('form'); disp.innerHTML = '';
+    S.running = true; document.body.classList.add('running');
+    res(ans);
+  }));
+}
+const measureHz = () => new Promise(res => { const ts = []; const f = t => { ts.push(t); if (ts.length < 61) requestAnimationFrame(f);
+  else { const d = ts.slice(1).map((x,i)=>x-ts[i]).sort((a,b)=>a-b); res(Math.round(1000/d[d.length>>1])); } }; requestAnimationFrame(f); });
+function sessionInfo(hz){
+  const om = S.orderMethod;
+  const info = { battery_version: `${BATTERY_VERSION} (${BATTERY_DATE})`, demo_session: S.demo || 'no', researcher_notes_setup: S.notes,
+    test_order: S.seq.map(t=>dn(t.id)).join(' > '),
+    order_method: om.method,
+    ...(om.method === 'latin' ? { latin_square_participant_no: om.k, latin_square_order: `${om.row} of ${om.rows}`, latin_square_test_set: om.tests } : {}), interval: S.interval.mode==='timed' ? `timed ${S.interval.secs}s` : 'participant-paced', pointing_device: S.pointer,
+    quick_mode: S.quick?1:0, rey_presentation: S.ravltVisual || !VOICE ? 'visual' : 'audio', rey_voice: VOICE ? `${VOICE.name} (${VOICE.lang})` : 'none',
+    browser: navigator.userAgent, screen_px: `${window.screen.width}x${window.screen.height}`, window_px: `${innerWidth}x${innerHeight}`,
+    device_pixel_ratio: devicePixelRatio, refresh_rate_hz: hz, started_local: S.started };
+  Object.entries(info).forEach(([metric, value]) => S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'session', task_position:0, started:S.started, metric, value}));
+}
+
+/* ============ RESULTS VIEW (researcher, and participants in demo sessions) ============
+   Same scoring and layout as battery_dashboard.html, applied to this session's data file. */
+const DASH = (() => {
+  const DOMAINS = ['Attention & inhibition', 'Working memory', 'Processing speed', 'Planning & flexibility', 'Verbal memory'];
+  let LIST_A_WORDS = 15;
+  const num = v => (v === null || v === undefined || v === '') ? null : +v;
+  const isCorrect = r => num(r.response_is_correct_1yes_0no) === 1;
+  const median = v => { if (!v.length) return null; v = [...v].sort((a, b) => a - b); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2); };
+  const TESTS = [
+    {test:'Stroop', domain:0, measure:'Ink colour named correctly', pick:r => r.task === 'stroop', ok:isCorrect, rt:true},
+    {test:'Eriksen flanker', domain:0, measure:'Centre arrow direction correct', pick:r => r.task === 'eriksen_flanker', ok:isCorrect, rt:true},
+    {test:'Go / No-go', domain:0, measure:'Responded to go, withheld on no-go', pick:r => r.task === 'go_no_go', ok:isCorrect, rt:true},
+    {test:'Stop signal', domain:0, measure:'Correct go responses and successful stops', pick:r => r.task === 'stop_signal', ok:isCorrect, rt:true},
+    {test:'Posner cueing', domain:0, measure:'Detected target, withheld on catch', pick:r => r.task === 'posner_cueing', ok:isCorrect, rt:true},
+    {test:'2-back', domain:1, measure:'Correct target / non-target decision', pick:r => r.task === 'n_back', ok:isCorrect, rt:true},
+    {test:'Corsi block tapping', domain:1, measure:'Block sequence reproduced', pick:r => r.task === 'corsi_block_tapping', ok:isCorrect},
+    {test:'Digit span', domain:1, measure:'Digit sequence recalled (forward and backward)', pick:r => r.task === 'digit_span', ok:isCorrect},
+    {test:'Simple reaction time', domain:2, measure:'Correct key pressed', pick:r => r.task === 'simple_choice_reaction_time' && r.condition === 'simple', ok:isCorrect, rt:true},
+    {test:'Choice reaction time', domain:2, measure:'Correct key pressed', pick:r => r.task === 'simple_choice_reaction_time' && r.condition === 'choice', ok:isCorrect, rt:true},
+    {test:'Digit symbol substitution', domain:2, measure:'Correct digit for symbol', pick:r => r.task === 'digit_symbol_substitution', ok:isCorrect, rt:true},
+    {test:'Serial reaction time', domain:2, measure:'Correct key pressed', pick:r => r.task === 'serial_reaction_time', ok:isCorrect, rt:true},
+    {test:'Psychomotor vigilance', domain:2, measure:'Response with no lapse or false start', pick:r => r.task === 'psychomotor_vigilance_task',
+      ok:r => r.condition === 'stimulus' && num(r.pvt_lapse) === 0 && num(r.pvt_false_start) === 0, rt:true},
+    {test:'Tower of Hanoi', domain:3, measure:'Puzzle solved', pick:r => r.task === 'tower_of_hanoi', ok:r => num(r.problem_solved) === 1},
+    {test:'Tower of London', domain:3, measure:'Puzzle solved', pick:r => r.task === 'tower_of_london', ok:r => num(r.problem_solved) === 1},
+    {test:'Trail making', domain:3, measure:'Part completed (A and B)', pick:r => r.task === 'trail_making', ok:r => num(r.part_completed) === 1},
+    {test:'Card sorting (WCST)', domain:3, measure:'Card sorted by the active rule', pick:r => r.task === 'card_sorting_wcst64', ok:isCorrect},
+    {test:'Iowa gambling task', domain:3, measure:'Pick from advantageous deck (C or D)', pick:r => r.task === 'iowa_gambling_task', ok:r => r.condition === 'C' || r.condition === 'D'},
+    {test:'Word recall', domain:4, measure:'List A words recalled (learning, immediate, delayed)', custom:T => {
+      const rec = T.filter(r => r.stimulus === 'list A' && ['learning', 'immediate_recall', 'delayed_recall'].includes(r.condition));
+      return {correct:rec.reduce((a, r) => a + (num(r.words_recalled_correctly) || 0), 0), total:rec.length * LIST_A_WORDS, median_rt:null}; }},
+    {test:'Word recognition', domain:4, measure:'Correct yes / no on studied words', pick:r => r.task === 'rey_avlt_delayed' && r.block === 'recognition', ok:isCorrect}
+  ];
+  function score(rows, quick){
+    LIST_A_WORDS = quick ? 5 : 15;
+    const T = rows.filter(r => r.block !== 'practice' && r.block !== 'info');
+    return TESTS.map(t => {
+      let res;
+      if (t.custom) res = t.custom(T);
+      else { const rs = T.filter(t.pick), good = rs.filter(t.ok);
+        res = {correct:good.length, total:rs.length, median_rt:t.rt ? median(good.map(r => num(r.reaction_time_ms)).filter(v => v != null)) : null}; }
+      return {test:t.test, domain:DOMAINS[t.domain], measure:t.measure, ...res, rate:res.total ? Math.round(100 * res.correct / res.total) : null};
+    }).filter(r => r.total > 0);
+  }
+  const NS = 'http://www.w3.org/2000/svg', colorOf = d => `var(--c${Math.max(0, DOMAINS.indexOf(d))})`;
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; };
+  function chart(box, scores){
+    box.replaceChildren();
+    const rows = [...scores].sort((a, b) => b.rate - a.rate || a.test.localeCompare(b.test));
+    const W = Math.max(280, box.clientWidth), narrow = W < 560, rowH = narrow ? 40 : 26, top = 4, plotH = rows.length * rowH, H = plotH + top + 26;
+    const svg = el('svg', {width:W, height:H, role:'img', 'aria-label':'Bar chart of success rate per test, highest first, coloured by domain'}, box);
+    let maxL = 0; rows.forEach(r => { const t = el('text', {class:'lab'}, svg); t.textContent = r.test; maxL = Math.max(maxL, t.getComputedTextLength()); t.remove(); });
+    const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = 42, x = v => left + (W - right - left) * v / 100;
+    const band = narrow ? 18 : rowH * 0.78, yOf = i => top + i * rowH + (narrow ? rowH - band - 3 : (rowH - band) / 2);
+    (W < 420 ? [0, 50, 100] : [0, 25, 50, 75, 100]).forEach(t => {
+      el('line', {x1:x(t), x2:x(t), y1:top, y2:top + plotH, stroke:'var(--dgrid)'}, svg);
+      el('text', {class:'tick', x:x(t), y:H - 6, 'text-anchor':t === 100 ? 'end' : t === 0 ? 'start' : 'middle'}, svg).textContent = t + '%';
+    });
+    const tip = document.createElement('div'); tip.className = 'dtip'; tip.hidden = true; box.append(tip);
+    rows.forEach((r, i) => {
+      const yc = yOf(i) + band / 2;
+      const lab = narrow ? el('text', {class:'lab', x:0, y:yOf(i) - 4}, svg) : el('text', {class:'lab', x:left - 8, y:yc, dy:'0.35em', 'text-anchor':'end'}, svg);
+      lab.textContent = r.test;
+      el('rect', {x:x(0), y:yOf(i), width:Math.max(1, x(r.rate) - x(0)), height:band, rx:2, style:`fill:${colorOf(r.domain)}`}, svg);
+      el('text', {class:'val', x:x(r.rate) + 5, y:yc, dy:'0.35em'}, svg).textContent = r.rate + '%';
+      const hit = el('rect', {x:0, y:top + i * rowH, width:W, height:rowH, fill:'transparent'}, svg);
+      hit.addEventListener('pointermove', ev => {
+        tip.innerHTML = `<b>${esc(r.test)} · ${r.rate}%</b><div>${r.correct} of ${r.total} · ${esc(r.domain)}</div><div>${esc(r.measure)}${r.median_rt != null ? ` · median ${r.median_rt} ms` : ''}</div>`;
+        tip.hidden = false;
+        const b = box.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+        tip.style.left = Math.max(0, Math.min(mx + 12, box.clientWidth - tip.offsetWidth)) + 'px';
+        tip.style.top = Math.max(0, my - tip.offsetHeight - 8) + 'px';
+      });
+      hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+    });
+  }
+  return { DOMAINS, score, chart, colorOf };
+})();
+
+function showResults(mode){                 // mode: 'researcher' or 'demo'
+  const rows = exportRaw(S.rows, S.summary), scores = DASH.score(rows, S.quick);
+  const tests = S.seq.filter(t => t.id !== 'ravlt_delayed');
+  const box = document.createElement('div'); box.id = 'results';
+  const head = mode === 'demo'
+    ? `<div><h1>Your results</h1><p class="sub">Demo session · ${esc(S.started.slice(0, 10))} · practice trials excluded</p></div>
+       <div class="ra"><button type="button" id="rDl">Download my data</button><button type="button" id="rClose">Close</button></div>`
+    : `<div><p class="rk">Researcher only · not for participants</p><h1>Cognitive test success rates · ${esc(S.pid)}</h1>
+         <p class="sub">Session ${esc(S.sessionId)} · ${esc(S.started.slice(0, 10))} · ${S.done.filter(id => id !== 'ravlt_delayed').length} of ${tests.length} tests completed${S.aborted ? ' · stopped early' : ''} · practice trials excluded</p></div>
+       <div class="ra"><button type="button" id="rPrint">Print / save as PDF</button><button type="button" id="rClose">Close</button></div>`;
+  const sess = {}; S.summary.filter(r => r.task === 'session').forEach(r => { sess[r.metric] = r.value; });
+  const notes = mode === 'demo' ? [] : [sess.researcher_notes_setup, S.notesAfter].filter(Boolean);
+  const quickLine = S.quick ? `<p class="qwarn">${mode === 'demo' ? 'Short demo: only a few items per test, so these scores are rough.' : 'Quick-check session: only a few items per test, so these scores are rough.'}</p>` : '';
+  let body;
+  if (!scores.length) body = '<p class="sub">No test was completed, so there are no results to show.</p>';
+  else {
+    const correct = scores.reduce((a, r) => a + r.correct, 0), total = scores.reduce((a, r) => a + r.total, 0);
+    const avg = Math.round(scores.reduce((a, r) => a + r.rate, 0) / scores.length), low = scores.reduce((m, r) => r.rate < m.rate ? r : m, scores[0]);
+    const order = d => DASH.DOMAINS.indexOf(d);
+    const table = [...scores].sort((a, b) => order(a.domain) - order(b.domain) || b.rate - a.rate).map(r =>
+      `<tr><td>${esc(r.test)}</td><td>${esc(r.domain)}</td><td>${esc(r.measure)}</td><td class="num">${r.correct}</td><td class="num">${r.total}</td>
+       <td class="num${r.rate < 70 ? ' low' : ''}">${r.rate}%</td><td class="num">${r.median_rt == null ? '—' : r.median_rt}</td></tr>`).join('');
+    body = `<p class="take">Across <b>${scores.length}</b> tests, the average success rate was <b>${avg}%</b>. The lowest score was on <b>${esc(low.test)}</b> (<b>${low.rate}%</b>).</p>
+    </header>
+    <section class="dtiles">
+      <div class="dcard"><div class="k">Average success per test</div><div class="v">${avg}%</div><div class="n">Each test weighted equally</div></div>
+      <div class="dcard"><div class="k">All scored items pooled</div><div class="v">${Math.round(100 * correct / total)}%</div><div class="n">${correct} of ${total} items successful</div></div>
+      <div class="dcard"><div class="k">Tests at 90% or better</div><div class="v">${scores.filter(r => r.rate >= 90).length}</div><div class="n">out of ${scores.length} tests</div></div>
+      <div class="dcard"><div class="k">Weakest test</div><div class="v sm">${esc(low.test)}</div><div class="n">${low.rate}% success</div></div>
+    </section>
+    <section><h2>Success rate by test</h2>
+      <div class="legend">${DASH.DOMAINS.filter(d => scores.some(r => r.domain === d)).map(d => `<span><i class="sw" style="background:${DASH.colorOf(d)}"></i>${esc(d)}</span>`).join('')}</div>
+      <div class="dchart" id="dChart"></div></section>
+    <section><h2>Detail by test</h2><div class="tablewrap"><table>
+      <thead><tr><th>Test</th><th>Domain</th><th>Counts as success</th><th class="num">Successes</th><th class="num">Items<small>(trials, words or puzzles)</small></th><th class="num">Success %</th><th class="num">Median RT (ms)</th></tr></thead>
+      <tbody>${table}</tbody></table></div></section>
+    <details><summary>How success is defined for each test</summary><ul>
+      <li>Only test trials are counted; practice trials are left out.</li>
+      <li>Median RT over successful trials only.</li>
+      <li>Stop signal: successful go responses and successful stops, counted together.</li>
+      <li>Tower of Hanoi and Tower of London: puzzles solved.</li>
+      <li>Trail making: parts A and B completed.</li>
+      <li>Psychomotor vigilance: responses, excluding lapses (355 ms or slower) and false starts.</li>
+      <li>Iowa gambling: share of picks from the advantageous decks C and D.</li>
+      <li>Word recall: list A words recalled across learning, immediate and delayed recall, out of 15 per trial (5 in quick-check sessions).</li>
+      <li>Word recognition: correct yes/no answers.</li></ul></details>`;
+  }
+  box.innerHTML = `<div class="rw"><header><div class="rh">${head}</div>${quickLine}${notes.length ? `<p class="rnotes"><b>Notes:</b> ${notes.map(esc).join(' · ')}</p>` : ''}
+    ${scores.length ? body : body + '</header>'}</div>`;
+  document.body.appendChild(box); document.body.classList.add('showres'); box.scrollTop = 0;
+  const ch = box.querySelector('#dChart'); if (ch) DASH.chart(ch, scores);
+  const onResize = () => { if (ch && document.body.contains(ch)) DASH.chart(ch, scores); };
+  window.addEventListener('resize', onResize);
+  box.querySelector('#rClose').onclick = () => { window.removeEventListener('resize', onResize); box.remove(); document.body.classList.remove('showres'); };
+  const pr = box.querySelector('#rPrint'); if (pr) pr.onclick = () => { box.querySelectorAll('details').forEach(d => d.open = true); try { window.print(); } catch(e){} };
+  const dl = box.querySelector('#rDl'); if (dl) dl.onclick = saveTrials;
+}
+
+/* ============ SESSION FLOW ============ */
+$('#go').onclick = () => {
+  const pid = $('#pid').value.trim(); const seq = sequence();
+  if (!pid || !seq.length) return;
+  startSession({ pid, seq, quick: $('#quick').checked, ravltVisual: $('#ravltVis').checked, questionnaire: $('#qOn').checked, notes: $('#sNotes').value.trim(),
+    orderMethod: {...orderMethod}, qVersion: document.querySelector('input[name=qv]:checked').value,
+    pointer: document.querySelector('input[name=pd]:checked').value,
+    interval: document.querySelector('input[name=iv]:checked').value === 'timed' ? {mode:'timed', secs: Math.max(3, +$('#ivs').value || 30)} : {mode:'self'} });
+};
+function startSession(o){
+  const seq = [...o.seq], pid = o.pid;
+  // Rey delayed recall goes after enough other tests to fill ~20 minutes, or at the end (with a wait if needed)
+  const iR = seq.findIndex(t => t.id === 'ravlt');
+  if (iR >= 0) { let cum = 0, at = seq.length; for (let j = iR+1; j < seq.length; j++) { cum += seq[j].minutes; if (cum >= 18) { at = j+1; break; } } seq.splice(at, 0, RAVLT_DELAYED); }
+  const now = new Date();
+  S = { t0: performance.now(), pid, seq, sessionId: stamp(now), started: localISO(now), rows:[], summary:[], done:[], saved:false, running:true, aborted:false,
+        quick: o.quick, ravltVisual: o.ravltVisual, questionnaire: o.questionnaire, notes: o.notes, orderMethod: o.orderMethod, qVersion: o.qVersion, hz: measureHz(),
+        interval: o.interval, demo: o.demo || '', pointer: o.pointer || 'not recorded (demo)' };
+  try { document.documentElement.requestFullscreen?.().catch(()=>{}); } catch(e){}
+  $('#home').hidden = true; $('#setup').hidden = true; $('#bar').hidden = true; $('#stage').hidden = false; document.body.classList.add('running');
+  runSession();
+}
+/* ---------- home page ---------- */
+const QUICK_MIN = { rt:2, pvt:1, dsst:1, srtt:1.5, stroop:1, posner:1, flanker:1, gonogo:1, stopsignal:1, digitspan:1.5, nback:1.5, corsi:1.5, wcst:1.5, tmt:1.5, hanoi:2, tol:2.5, igt:1, ravlt:3 };
+const aboutTime = m => { m = Math.round(m / 5) * 5; return m < 60 ? `About ${m} min.` : `About ${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}.`; };
+const breaksMin = 0.5 * (TASKS.length - 1) + 2;                       // short self-paced breaks + overall instructions
+const demo = kind => startSession({ pid: kind === 'short' ? 'DEMO-SHORT' : 'DEMO-LONG', seq: [...TASKS], quick: kind === 'short', ravltVisual: false,
+  questionnaire: false, notes: '', orderMethod: {method:'list'}, qVersion: 'adult', interval: {mode:'self'}, demo: kind });
+$('#hShort').onclick = () => demo('short');
+$('#hFull').onclick = () => demo('long');
+const goHome = () => { $('#setup').hidden = true; $('#bar').hidden = true; $('#stage').hidden = true; $('#home').hidden = false; showRecover(); window.scrollTo(0,0); };
+$('#hAdv').onclick = () => { $('#home').hidden = true; $('#setup').hidden = false; $('#bar').hidden = false; updateFoot(); window.scrollTo(0,0); };
+$('#toHome').onclick = goHome;
+
+async function interval(){
+  if (S.interval.mode === 'self') return screen('Break', '<p>Take a short rest.</p><p>The next test will begin when you are ready.</p>');
+  legend('');
+  await show(`<div class="scr"><h1>Break</h1><div class="txt"><p>Take a short rest.</p><p>The next test begins in <b id="cd">${S.interval.secs}</b> seconds.</p></div></div>`);
+  for (let s = S.interval.secs; s > 0; s--) { const el = $('#cd'); if (el) el.textContent = s; await sleep(1000); }
+}
+
+async function runSession(){
+  try {
+    sessionInfo(await S.hz);
+    if (S.questionnaire) await questionnaire();
+    await screen('INSTRUCTIONS', '<p>Welcome to this part of the testing session!</p><p>In this part you will need to complete a series of traditional cognitive tests. Each test begins with its own instructions.</p><p>Keep your fingers near the keyboard and respond as quickly and accurately as you can.</p>');
+    for (let i = 0; i < S.seq.length; i++) {
+      const T = S.seq[i];
+      if (T.before) await T.before();
+      await screen(esc(T.title), T.instructions);
+      const started = localISO(new Date());
+      const ctx = { quick:S.quick, record: row => S.rows.push({ participant_id:S.pid, session_id:S.sessionId, task:dn(T.id), task_position:i+1, quick_mode:S.quick?1:0, ...row, time:localISOms(new Date()), elapsed_s:((performance.now()-S.t0)/1000).toFixed(3) }) };
+      const sum = await T.run(ctx);
+      Object.entries(sum).forEach(([metric, value]) => S.summary.push({ participant_id:S.pid, session_id:S.sessionId, task:dn(T.id), task_position:i+1, started, metric, value }));
+      S.done.push(T.id); backup();
+      await screen(esc(T.title), THANKS);
+      if (i < S.seq.length - 1) await interval();
+    }
+    finish(false);
+  } catch (e) { if (e !== ABORT) console.error(e); finish(true); }
+}
+
+function finish(aborted){
+  S.running = false; S.finished = true; S.aborted = aborted; legend('');
+  document.body.classList.remove('running');
+  backup();
+  showThanks();
+  autoSave();                       // both files download straight away; the browser backup stays until they have
+}
+function putNotes(){
+  const v = S.notesAfter || '', row = S.summary.find(r => r.task==='session' && r.metric==='researcher_notes_after');
+  if (row) row.value = v; else S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'session', task_position:0, started:S.started, metric:'researcher_notes_after', value:v});
+}
+function saveTrials(){ putNotes(); const ok = download(fname(S), toCSV(exportRaw(S.rows, S.summary))); if (ok) { S.trialsSaved = true; S.dirty = false; } backup(); saveStatus(); return ok; }
+function autoSave(){ saveTrials(); }
+function saveStatus(){
+  const el = $('#saveStatus'); if (!el) return;
+  const line = (ok, label, bad) => `<li class="${ok ? 'ok' : 'no'}"><i>${ok ? '✓' : '!'}</i>${label}: ${ok ? 'downloaded' : bad}</li>`;
+  el.innerHTML = line(S.trialsSaved && !S.dirty, `Data file (${esc(fname(S))})`, S.dirty ? 'notes changed since the last download, download it again' : 'not downloaded yet');
+}
+function showThanks(){
+  $('#stage').classList.remove('form');
+  disp.innerHTML = S.aborted
+    ? `<div class="scr"><h1>Session stopped</h1><div class="txt"><p>Thank you for your time.</p><p>Please let the researcher know.</p></div></div>`
+    : S.demo
+      ? `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for trying the demo!</p><p><button type="button" id="seeRes" class="vr">See your results</button><br><small class="demonote">(only in demo mode)</small></p></div></div>`
+      : `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for taking part!</p><p>Please let the researcher know that you have finished.</p></div></div>`;
+  legendEl.innerHTML = '<button type="button" class="rlink" id="rLink">Researcher</button>';
+  $('#rLink').onclick = showResearcher;
+  const sr = $('#seeRes'); if (sr) sr.onclick = () => showResults('demo');
+}
+function showResearcher(){
+  legendEl.innerHTML = '';
+  $('#stage').classList.add('form');
+  disp.innerHTML = `<div class="rpanel">
+    <h1>Researcher</h1>
+    <p class="rsub">Participant <b>${esc(S.pid)}</b> · started ${esc(S.started)} · ${S.done.filter(id => id !== 'ravlt_delayed').length} of ${S.seq.filter(t => t.id !== 'ravlt_delayed').length} tests completed${S.aborted ? ' · <b>stopped early</b>' : ''}</p>
+    <section><h2>Data file</h2><p class="rhint">The data file was downloaded automatically when the session ended.</p>
+      <ul id="saveStatus" class="savest"></ul>
+      <div class="rbtns"><button type="button" id="dT">Download data file</button></div></section>
+    <section><h2>Notes after the session</h2><label class="rhint" for="eNotes">Optional; saved in the data file. Download the data file again after editing.</label>
+      <textarea id="eNotes" placeholder="e.g. fire alarm during Stroop; participant misunderstood N-back instructions">${esc(S.notesAfter || '')}</textarea></section>
+    <section><h2>Results</h2><button type="button" id="vR" class="vr">View results summary</button></section>
+    <div class="rfoot"><button type="button" id="back2">← Back to the thank-you screen</button><button type="button" id="newS" class="vr">Close this session</button></div>
+  </div>`;
+  saveStatus();
+  $('#eNotes').addEventListener('input', () => { S.notesAfter = $('#eNotes').value.trim(); S.dirty = true; putNotes(); backup(); saveStatus(); });
+  $('#dT').onclick = saveTrials;
+  $('#vR').onclick = () => { putNotes(); showResults('researcher'); };
+  $('#back2').onclick = showThanks;
+  $('#newS').onclick = () => {
+    if (!isSaved(S)) saveTrials();                     // never leave unsaved data or notes behind
+    $('#stage').classList.remove('form');
+    $('#sNotes').value = ''; try { document.fullscreenElement && document.exitFullscreen(); } catch(e){}
+    $('#pid').value = ''; S = null; goHome();
+    setTimeout(showRecover, 1000); updateFoot();
+  };
+}
+// Closing or reloading the page: warn if a session is running or something is not downloaded yet (the browser backup is kept either way)
+window.addEventListener('beforeunload', e => { if (S && (S.running || !isSaved(S))) { backup(); e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('pagehide', () => { if (S) backup(); });
+
+$('#ver').textContent = `Version ${BATTERY_VERSION} · ${BATTERY_DATE}`;
+renderList(); showRecover();
+}
+</script>
+</body>
+</html>
