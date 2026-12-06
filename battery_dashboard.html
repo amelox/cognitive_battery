@@ -26,6 +26,7 @@
   h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
   .sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
   .take { margin: 14px 0 0; }
+  .gnote { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .loader { margin-top: 12px; font-size: 13px; color: var(--muted); }
   .loader input, .loader select { font-size: 13px; }
   .drop { margin-top: 14px; border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
@@ -107,6 +108,7 @@
     <p class="sub"><span data-bind="date">—</span><span data-bind="flags"></span></p>
     <p class="take">Across <b data-bind="tests">—</b> tests, the participant&#39;s average success rate was <b data-bind="avg">—</b>.
       The lowest score was on <b data-bind="lowestTest">—</b> (<b data-bind="lowestRate">—</b>).</p>
+    <p class="gnote" id="gnote" hidden>Grey columns show group values. They fill in when data files from 2 or more participants are loaded (use <b>Load data files</b>).</p>
     <p class="err" id="error" hidden></p>
     <div id="drop" class="drop"><b>Drop the session data file(s) here</b><br>Files named like CTB_P001_20261205-2018.csv, saved by the battery. Files stay on this computer.</div>
   </header>
@@ -393,10 +395,10 @@ function renderGroupTiles(on) {
   const vals = on ? { avg: pc(m((x) => parseFloat(x.avg))), pooled: pc(m((x) => parseFloat(x.pooled))),
     tests90: (Math.round(m((x) => x.tests90) * 10) / 10).toString(), lowestTest: lo ? lo[0] : '—' } : {};
   document.querySelectorAll('[data-group]').forEach((el) => {
-    el.hidden = !on; el.querySelector('.gval').textContent = vals[el.dataset.group] || '—';
-    const sub = el.querySelector('.gsub'); if (sub) sub.textContent = lo ? `${lo[1]}% success` : '—';
+    el.hidden = false; el.querySelector('.gval').textContent = vals[el.dataset.group] || '—';
+    const sub = el.querySelector('.gsub'); if (sub) sub.textContent = lo ? `${lo[1]}% success` : '';
   });
-  document.querySelectorAll('.gn').forEach((el) => { el.textContent = on ? `Group (${GROUP.n})` : ''; el.title = on ? `${GROUP.n} participants, ${GROUP.label}` : ''; });
+  document.querySelectorAll('.gn').forEach((el) => { el.textContent = on ? `Group (${GROUP.n})` : 'Group'; el.title = on ? `${GROUP.n} participants, ${GROUP.label}` : 'No group yet: load data files from 2 or more participants'; });
 }
 function renderSummary(sum) {
   document.querySelectorAll('[data-bind]').forEach((el) => {
@@ -480,9 +482,9 @@ function renderTable(scores) {
     cell(String(r.correct), 'num'); cell(String(r.total), 'num');
     const on = GROUP.n >= 2;
     cell(r.rate + '%', 'num' + (r.rate < 70 ? ' low' : ''));
-    if (on) cell(r.groupMean == null ? '—' : r.groupMean + '%', 'num cmp');
+    cell(r.groupMean == null ? '—' : r.groupMean + '%', 'num cmp');
     cell(r.median_rt == null ? '—' : String(r.median_rt), 'num');
-    if (on) cell(r.groupRt == null ? '—' : String(r.groupRt), 'num cmp');
+    cell(r.groupRt == null ? '—' : String(r.groupRt), 'num cmp');
     { const td = tr.insertCell(); td.className = 'mainc', u = (m) => m.unit === '%' ? '%' : m.unit ? ' ' + m.unit : '';
       if (!r.main.length) td.textContent = '—';
       r.main.forEach((m, i) => { const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
@@ -490,7 +492,7 @@ function renderTable(scores) {
         if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group ${m.group}${u(m)})`; line.append(g); }
         td.append(line); }); }
   });
-  document.querySelectorAll('.cmpcol').forEach((th) => { th.hidden = GROUP.n < 2; });
+  document.getElementById('gnote').hidden = GROUP.n >= 2;
 }
 
 
@@ -603,14 +605,13 @@ function renderFeedback(trials) {
   const on = GROUP.n >= 2, G = GROUP.feedback || {}, avg = (v) => v.length ? (Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10).toFixed(1) : '—';
   fb.forEach((f) => {
     const tr = tb.insertRow(), cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; return td; }, g = G[f.task] || {d: [], e: [], b: []};
-    cell(f.test); cell(f.difficulty ?? '—', 'num'); if (on) cell(avg(g.d), 'num cmp');
-    cell(f.engagement ?? '—', 'num'); if (on) cell(avg(g.e), 'num cmp');
-    cell(f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—'); if (on) cell(g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '% yes' : '—', 'cmp');
+    cell(f.test); cell(f.difficulty ?? '—', 'num'); cell(on ? avg(g.d) : '—', 'num cmp');
+    cell(f.engagement ?? '—', 'num'); cell(on ? avg(g.e) : '—', 'num cmp');
+    cell(f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—'); cell(!on ? '—' : g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '% yes' : '—', 'cmp');
     const td = cell('', 'fbc'), line = (lbl, txt) => { if (!txt) return; const d = document.createElement('div'), l = document.createElement('span');
       l.className = 'lbl'; l.textContent = lbl + ': '; d.append(l, document.createTextNode(txt)); td.append(d); };
     line('Done before', f.details); line('Thoughts', f.comments); if (!f.details && !f.comments) td.textContent = '—';
   });
-  sec.querySelectorAll('.cmpcol').forEach((th) => { th.hidden = !on; });
 }
 const SESSIONS = new Map();   // key "participant · session" -> rows
 const isFake = (rows) => rows.some((r) => r.info_item === 'fake_data' && r.info_value === '1');
@@ -682,6 +683,27 @@ function refreshSessions(select) {
 }
 
 renderLegend();
+/* Hand-over from the battery: "See your results" / "View results summary" opens this page with ?session and sends
+   the session's data file (as CSV text) by postMessage; a copy in localStorage is the fallback. */
+function addText(text) {
+  const rows = parseCSV(text.replace(/^\uFEFF/, ''));
+  if (!rows.length || !('task' in rows[0])) return false;
+  rows.forEach((r) => { const k = `${r.participant_id} · ${r.session_id}`; if (!SESSIONS.has(k)) SESSIONS.set(k, []); SESSIONS.get(k).push(r); });
+  refreshSessions(`${rows[0].participant_id} · ${rows[0].session_id}`); return true;
+}
+if (/[?&]session\b/.test(location.search)) {
+  let got = false;
+  window.addEventListener('message', (e) => {
+    if (got || !e.data || e.data.type !== 'ctb-session' || typeof e.data.csv !== 'string') return;
+    got = addText(e.data.csv);
+  });
+  try { window.opener && window.opener.postMessage({type: 'ctb-ready'}, '*'); } catch (e) {}
+  setTimeout(() => {
+    if (got) return;
+    try { const h = JSON.parse(localStorage.getItem('ctb_handoff') || 'null'); if (h && Date.now() - h.t < 10 * 60000) got = addText(h.csv); } catch (e) {}
+    if (!got) { const el = document.getElementById('error'); el.textContent = 'The session data did not arrive from the battery. Use Load data files to open the data file it downloaded.'; el.hidden = false; }
+  }, 1500);
+}
 if (/[?#&]demo\b/.test(location.search + location.hash)) setTimeout(() => document.getElementById('fake-btn').click(), 0);
 document.getElementById('file-input').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
 document.getElementById('fake-btn').addEventListener('click', () => {
