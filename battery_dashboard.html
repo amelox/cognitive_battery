@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive battery: data dashboard</title>
+<style>
+  :root {
+    --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1b; --muted: #6b6862; --line: #e4e1db;
+    --bad: #b3261e; --grid: #ecebe7; --tip-bg: #ffffff; --shadow: 0 4px 16px rgba(0,0,0,.12);
+    --c0: #2f6fdf; --c1: #d9822b; --c2: #2e9e6b; --c3: #8a5cd1; --c4: #d14d72;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1918; --panel: #242321; --fg: #ecebe8; --muted: #a29f98; --line: #3a3835;
+      --bad: #f2867d; --grid: #302e2c; --tip-bg: #2c2b28; --shadow: 0 4px 16px rgba(0,0,0,.5);
+      --c0: #6c9cf0; --c1: #eba15a; --c2: #57c08f; --c3: #a888e3; --c4: #e57a99;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-direction: column; gap: 32px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .take { margin: 14px 0 0; }
+  .loader { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .loader input, .loader select { font-size: 13px; }
+  .drop { margin-top: 14px; border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
+  .drop.over { border-color: var(--c0); }
+  body.empty .tiles, body.empty section, body.empty details, body.empty .take { display: none; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+  .k { font-size: 13px; color: var(--muted); }
+  .v { font-family: var(--serif); font-size: 34px; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .v.sm { font-size: 22px; }
+  .n { font-size: 13px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); margin: 8px 0 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .chart { position: relative; }
+  .chart svg { display: block; }
+  .chart .lab { font-size: 12px; fill: var(--fg); }
+  .chart .tick { font-size: 12px; fill: var(--muted); }
+  .chart .val { font-size: 12px; fill: var(--fg); font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; pointer-events: none; background: var(--tip-bg); border: 1px solid var(--line); box-shadow: var(--shadow);
+         border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 250px; z-index: 2; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip div { color: var(--muted); }
+  .tablewrap { overflow-x: auto; }
+  .legend .mtick { display: inline-block; width: 0; height: 12px; border-left: 1.5px dashed var(--fg); margin: 0 6px 0 3px; vertical-align: -2px; }
+  .vrow { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 10px; }
+  .gv { text-align: right; color: var(--muted); font-size: 12px; line-height: 1.2; }
+  .gv .gn { display: block; margin-bottom: 1px; }
+  .gv b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gv.gw { text-align: left; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .gv.gw .gn { display: inline; margin: 0; } .gv.gw .gn::after { content: ' weakest: '; }
+  .gv.gw b { font-family: inherit; font-size: 12px; font-weight: 600; }
+  .chart .gmean { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  td.cmp { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 8px; white-space: nowrap; }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .num { text-align: right; }
+  .low { color: var(--bad); font-weight: 600; }
+  .err { color: var(--bad); font-size: 13px; }
+  details { font-size: 13px; color: var(--muted); }
+  summary { cursor: pointer; color: var(--fg); }
+  details ul { padding-left: 18px; margin: 8px 0 0; }
+.loader { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fakebtn { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor: pointer; }
+.fakebtn:hover { background: #fff3a3; }
+@media (prefers-color-scheme: dark) { .fakebtn { background: #3a3510; border-color: #8a7a20; color: #f2e48a; } .fakebtn:hover { background: #4a4414; } }
+</style>
+</head>
+<body class="empty">
+
+
+<!-- ============================================================
+     2. PRESENTATION — static layout; numbers are filled in by
+     the render layer below.
+     ============================================================ -->
+<div class="wrap">
+  <header>
+    <h1>Cognitive test success rates · <span data-bind="participant">—</span></h1>
+    <p class="sub">Session <span data-bind="session">—</span> · <span data-bind="date">—</span> · practice trials excluded<span data-bind="flags"></span></p>
+    <p class="take">Across <b data-bind="tests">—</b> tests, the average success rate was <b data-bind="avg">—</b>.
+      The lowest score was on <b data-bind="lowestTest">—</b> (<b data-bind="lowestRate">—</b>).</p>
+    <p class="loader"><label>Load session data files (CSV, one or more): <input type="file" id="file-input" accept=".csv,text/csv" multiple></label>
+      <label id="pick-wrap" hidden>Session: <select id="pick"></select></label>
+      <button type="button" id="fake-btn" class="fakebtn" title="Creates 20 pretend participants with random scores. Nothing is saved.">Generate fake demo data</button></p>
+    <p class="err" id="error" hidden></p>
+    <div id="drop" class="drop"><b>Drop the session data file(s) here</b><br>Files named like CTB_P001_20261205-2018.csv, saved by the battery. Files stay on this computer.</div>
+  </header>
+
+  <section class="tiles">
+    <div class="card"><div class="k">Average success per test</div><div class="vrow"><div class="v" data-bind="avg">—</div><div class="gv" data-group="avg" hidden><span class="gn"></span><b>—</b></div></div><div class="n">Each test weighted equally</div></div>
+    <div class="card"><div class="k">All scored items pooled</div><div class="vrow"><div class="v" data-bind="pooled">—</div><div class="gv" data-group="pooled" hidden><span class="gn"></span><b>—</b></div></div><div class="n"><span data-bind="correct">—</span> of <span data-bind="total">—</span> items successful</div></div>
+    <div class="card"><div class="k">Tests at 90% or better</div><div class="vrow"><div class="v" data-bind="tests90">—</div><div class="gv" data-group="tests90" hidden><span class="gn"></span><b>—</b></div></div><div class="n">out of <span data-bind="tests">—</span> tests</div></div>
+    <div class="card"><div class="k">Weakest test</div><div class="v sm" data-bind="lowestTest">—</div><div class="n"><span data-bind="lowestRate">—</span> success</div><div class="gv gw" data-group="lowestTest" hidden><span class="gn"></span><b>—</b></div></div>
+  </section>
+
+  <section>
+    <h2>Success rate by test</h2>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section>
+    <h2>Detail by test</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Test</th><th>Domain</th><th>Counts as success</th>
+          <th class="num">Successes</th><th class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words or puzzles)</span></th><th class="num">Success %</th><th class="num cmpcol">Group<br>success %</th><th class="num">Median RT (ms)</th><th class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
+        </tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>How success is defined for each test</summary>
+    <ul>
+      <li>Only test trials are counted; practice trials are left out.</li>
+      <li>Median RT over successful trials only.</li>
+      <li>Group: all loaded sessions of the same kind, including this participant (real with real, fake demo data with fake).</li>
+      <li>Group %: mean of the participants&#39; success rates.</li>
+      <li>Group RT: mean of the participants&#39; median RTs.</li>
+      <li>Chart: the dotted line marks the group mean.</li>
+      <li>Stop signal: successful go responses and successful stops, counted together.</li>
+      <li>Tower of Hanoi and Tower of London: puzzles solved.</li>
+      <li>Trail making: parts A and B completed.</li>
+      <li>Psychomotor vigilance: responses, excluding lapses (355 ms or slower) and false starts.</li>
+      <li>Iowa gambling: share of picks from the advantageous decks C and D.</li>
+      <li>Word recall: list A words recalled across learning, immediate and delayed recall, out of 15 per trial (5 in quick-check sessions).</li>
+      <li>Word recognition: correct yes/no answers.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+/* ============================================================
+   3. LOGIC — parse CSV → score each test → summary.
+   Pure functions, no DOM access.
+   ============================================================ */
+const DOMAINS = ['Attention & inhibition', 'Working memory', 'Processing speed', 'Planning & flexibility', 'Verbal memory'];
+let LIST_A_WORDS = 15;   // set per session: 15 words, or 5 in quick-check sessions
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.length > 1 || row[0] !== '') rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+
+const num = (v) => (v === null || v === undefined || v === '') ? null : +v;
+const isCorrect = (r) => num(r.response_is_correct_1yes_0no) === 1;
+const median = (v) => {
+  if (!v.length) return null;
+  v = [...v].sort((a, b) => a - b);
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2);
+};
+
+const TESTS = [
+  {test: 'Stroop', domain: 0, measure: 'Ink colour named correctly', pick: (r) => r.task === 'stroop', ok: isCorrect, rt: true},
+  {test: 'Eriksen flanker', domain: 0, measure: 'Centre arrow direction correct', pick: (r) => r.task === 'eriksen_flanker', ok: isCorrect, rt: true},
+  {test: 'Go / No-go', domain: 0, measure: 'Responded to go, withheld on no-go', pick: (r) => r.task === 'go_no_go', ok: isCorrect, rt: true},
+  {test: 'Stop signal', domain: 0, measure: 'Correct go responses and successful stops', pick: (r) => r.task === 'stop_signal', ok: isCorrect, rt: true},
+  {test: 'Posner cueing', domain: 0, measure: 'Detected target, withheld on catch', pick: (r) => r.task === 'posner_cueing', ok: isCorrect, rt: true},
+  {test: '2-back', domain: 1, measure: 'Correct target / non-target decision', pick: (r) => r.task === 'n_back', ok: isCorrect, rt: true},
+  {test: 'Corsi block tapping', domain: 1, measure: 'Block sequence reproduced', pick: (r) => r.task === 'corsi_block_tapping', ok: isCorrect},
+  {test: 'Digit span', domain: 1, measure: 'Digit sequence recalled (forward and backward)', pick: (r) => r.task === 'digit_span', ok: isCorrect},
+  {test: 'Simple reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'simple_choice_reaction_time' && r.condition === 'simple', ok: isCorrect, rt: true},
+  {test: 'Choice reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'simple_choice_reaction_time' && r.condition === 'choice', ok: isCorrect, rt: true},
+  {test: 'Digit symbol substitution', domain: 2, measure: 'Correct digit for symbol', pick: (r) => r.task === 'digit_symbol_substitution', ok: isCorrect, rt: true},
+  {test: 'Serial reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'serial_reaction_time', ok: isCorrect, rt: true},
+  {test: 'Psychomotor vigilance', domain: 2, measure: 'Response with no lapse or false start', pick: (r) => r.task === 'psychomotor_vigilance_task',
+    ok: (r) => r.condition === 'stimulus' && num(r.pvt_lapse) === 0 && num(r.pvt_false_start) === 0, rt: true},
+  {test: 'Tower of Hanoi', domain: 3, measure: 'Puzzle solved', pick: (r) => r.task === 'tower_of_hanoi', ok: (r) => num(r.problem_solved) === 1},
+  {test: 'Tower of London', domain: 3, measure: 'Puzzle solved', pick: (r) => r.task === 'tower_of_london', ok: (r) => num(r.problem_solved) === 1},
+  {test: 'Trail making', domain: 3, measure: 'Part completed (A and B)', pick: (r) => r.task === 'trail_making', ok: (r) => num(r.part_completed) === 1},
+  {test: 'Card sorting (WCST)', domain: 3, measure: 'Card sorted by the active rule', pick: (r) => r.task === 'card_sorting_wcst64', ok: isCorrect},
+  {test: 'Iowa gambling task', domain: 3, measure: 'Pick from advantageous deck (C or D)', pick: (r) => r.task === 'iowa_gambling_task', ok: (r) => r.condition === 'C' || r.condition === 'D'},
+  {test: 'Word recall', domain: 4, measure: 'List A words recalled (learning, immediate, delayed)', custom: (T) => {
+    const rec = T.filter((r) => r.stimulus === 'list A' && ['learning', 'immediate_recall', 'delayed_recall'].includes(r.condition));
+    return {correct: rec.reduce((a, r) => a + (num(r.words_recalled_correctly) || 0), 0), total: rec.length * LIST_A_WORDS, median_rt: null};
+  }},
+  {test: 'Word recognition', domain: 4, measure: 'Correct yes / no on studied words', pick: (r) => r.task === 'rey_avlt_delayed' && r.block === 'recognition', ok: isCorrect}
+];
+
+function scoreTests(trials) {
+  const info = sessionInfo(trials);
+  LIST_A_WORDS = info.quick_check_mode === '1' ? 5 : 15;
+  const T = trials.filter((r) => r.block !== 'practice' && r.block !== 'info');
+  return TESTS.map((s) => {
+    let res;
+    if (s.custom) res = s.custom(T);
+    else {
+      const rows = T.filter(s.pick), good = rows.filter(s.ok);
+      res = {correct: good.length, total: rows.length,
+             median_rt: s.rt ? median(good.map((r) => num(r.reaction_time_ms)).filter((v) => v != null)) : null};
+    }
+    return {test: s.test, domain: DOMAINS[s.domain], measure: s.measure, ...res,
+            rate: res.total ? Math.round(100 * res.correct / res.total) : null};
+  }).filter((r) => r.total > 0);
+}
+
+function sessionInfo(trials) {
+  const o = {}; trials.filter((r) => r.block === 'info').forEach((r) => { o[r.info_item] = r.info_value; });
+  if (o.quick_check_mode == null) { const q = trials.find((r) => r.quick_check_mode !== undefined && r.quick_check_mode !== ''); if (q) o.quick_check_mode = q.quick_check_mode; }
+  return o;
+}
+
+function summarize(scores, trials) {
+  const correct = scores.reduce((a, r) => a + r.correct, 0);
+  const total = scores.reduce((a, r) => a + r.total, 0);
+  const low = scores.reduce((m, r) => (r.rate < m.rate ? r : m), scores[0]);
+  const first = trials[0] || {};
+  return {
+    participant: first.participant_id || '—',
+    session: first.session_id || '—',
+    date: (first.trial_end_clock_time || '').slice(0, 10) || '—',
+    tests: scores.length,
+    avg: Math.round(scores.reduce((a, r) => a + r.rate, 0) / scores.length) + '%',
+    pooled: Math.round(100 * correct / total) + '%',
+    correct, total,
+    tests90: scores.filter((r) => r.rate >= 90).length,
+    lowestTest: low.test,
+    lowestRate: low.rate + '%',
+    flags: (() => { const i = sessionInfo(trials), f = [];
+      if (i.fake_data === '1') f.push('FAKE DATA, for demonstration only');
+      if (i.quick_check_mode === '1') f.push('quick-check session (few items per test)');
+      if (i.demo_session && i.demo_session !== 'no') f.push(i.demo_session + ' demo');
+      if (i.battery_version && i.fake_data !== '1') f.push('battery v' + i.battery_version.split(' ')[0]);
+      return f.length ? ' · ' + f.join(' · ') : ''; })()
+  };
+}
+</script>
+
+<script>
+/* ============================================================
+   4. RENDER — writes the scored data into the layout.
+   ============================================================ */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const colorOf = (domain) => `var(--c${Math.max(0, DOMAINS.indexOf(domain))})`;
+let current = [], GROUP = {n: 0, rates: {}};
+
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+const pc = (v) => Math.round(v) + '%';
+function renderGroupTiles(on) {
+  const G = GROUP.sums, m = (f) => G.reduce((a, x) => a + f(x), 0) / G.length;
+  const vals = on ? {
+    avg: pc(m((x) => parseFloat(x.avg))),
+    pooled: pc(m((x) => parseFloat(x.pooled))),
+    tests90: (Math.round(m((x) => x.tests90) * 10) / 10).toString(),
+    lowestTest: (() => { let lo = null; for (const [t, v] of Object.entries(GROUP.rates)) { const mv = mean(v); if (!lo || mv < lo[1]) lo = [t, mv]; } return lo ? `${lo[0]} (${lo[1]}%)` : '—'; })()
+  } : {};
+  document.querySelectorAll('[data-group]').forEach((el) => {
+    el.hidden = !on; el.querySelector('b').textContent = vals[el.dataset.group] || '—';
+  });
+  document.querySelectorAll('.gn').forEach((el) => { el.textContent = on ? `Group (${GROUP.n}${GROUP.fake ? ' fake' : ''})` : ''; });
+}
+function renderSummary(sum) {
+  document.querySelectorAll('[data-bind]').forEach((el) => {
+    const v = sum[el.dataset.bind];
+    el.textContent = v == null ? '—' : String(v);
+  });
+}
+
+function renderLegend() {
+  const lg = document.getElementById('legend');
+  lg.replaceChildren(...DOMAINS.map((d) => {
+    const s = document.createElement('span'), sw = document.createElement('i');
+    sw.className = 'sw'; sw.style.background = colorOf(d);
+    s.append(sw, d); return s;
+  }));
+  if (GROUP.n >= 2) {
+    const b = document.createElement('span'); b.innerHTML = '<i class="mtick"></i>';
+    b.append(`Group mean (${GROUP.n} ${GROUP.fake ? 'fake ' : ''}participants)`);
+    lg.append(b);
+  }
+}
+
+function renderChart(scores) {
+  const el = document.getElementById('chart');
+  el.replaceChildren();
+  const rows = [...scores].sort((a, b) => b.rate - a.rate || a.test.localeCompare(b.test));
+  const W = Math.max(280, el.clientWidth), narrow = W < 560;
+  const rowH = narrow ? 40 : 26, top = 4, plotH = rows.length * rowH, H = plotH + top + 26;
+  const svg = svgEl('svg', {width: W, height: H, role: 'img', 'aria-label': 'Bar chart of success rate per test, highest first, coloured by domain'}, el);
+
+  let maxL = 0;
+  rows.forEach((r) => { const t = svgEl('text', {class: 'lab'}, svg); t.textContent = r.test; maxL = Math.max(maxL, t.getComputedTextLength()); t.remove(); });
+  // Narrow screens: test name sits above its bar, so the bar can use the full width.
+  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = 42;
+  const x = (v) => left + (W - right - left) * v / 100;
+  const band = narrow ? 18 : rowH * 0.78, yOf = (i) => top + i * rowH + (narrow ? rowH - band - 3 : (rowH - band) / 2);
+
+  const ticks = W < 420 ? [0, 50, 100] : [0, 25, 50, 75, 100];
+  ticks.forEach((t) => {
+    svgEl('line', {x1: x(t), x2: x(t), y1: top, y2: top + plotH, stroke: 'var(--grid)'}, svg);
+    const tx = svgEl('text', {class: 'tick', x: x(t), y: H - 6, 'text-anchor': t === 100 ? 'end' : t === 0 ? 'start' : 'middle'}, svg);
+    tx.textContent = t + '%';
+  });
+
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+
+  rows.forEach((r, i) => {
+    const yc = yOf(i) + band / 2;
+    const lab = narrow ? svgEl('text', {class: 'lab', x: 0, y: yOf(i) - 4}, svg)
+                       : svgEl('text', {class: 'lab', x: left - 8, y: yc, dy: '0.35em', 'text-anchor': 'end'}, svg);
+    lab.textContent = r.test;
+    svgEl('rect', {x: x(0), y: yOf(i), width: Math.max(1, x(r.rate) - x(0)), height: band, rx: 2, style: `fill:${colorOf(r.domain)}`}, svg);
+    if (r.groupMean != null) svgEl('line', {class: 'gmean', x1: x(r.groupMean), x2: x(r.groupMean), y1: yOf(i) - 3, y2: yOf(i) + band + 3}, svg);
+    const val = svgEl('text', {class: 'val', x: x(Math.max(r.rate, r.groupMean ?? 0)) + 5, y: yc, dy: '0.35em'}, svg); val.textContent = r.rate + '%';
+    const hit = svgEl('rect', {x: 0, y: top + i * rowH, width: W, height: rowH, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', (ev) => {
+      tip.replaceChildren();
+      const b = document.createElement('b'); b.textContent = `${r.test} · ${r.rate}%`;
+      const l1 = document.createElement('div'); l1.textContent = `${r.correct} of ${r.total} · ${r.domain}`;
+      const l2 = document.createElement('div'); l2.textContent = r.measure + (r.median_rt != null ? ` · median ${r.median_rt} ms` : '');
+      tip.append(b, l1, l2);
+      if (r.groupMean != null) { const l3 = document.createElement('div');
+        l3.textContent = `Group mean ${r.groupMean}%` + (r.groupRt != null ? ` · group median RT ${r.groupRt} ms` : ''); tip.append(l3); } tip.hidden = false;
+      const box = el.getBoundingClientRect(), mx = ev.clientX - box.left, my = ev.clientY - box.top;
+      tip.style.left = Math.max(0, Math.min(mx + 12, el.clientWidth - tip.offsetWidth)) + 'px';
+      tip.style.top = Math.max(0, my - tip.offsetHeight - 8) + 'px';
+    });
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+  });
+}
+
+function renderTable(scores) {
+  const tb = document.getElementById('table-body');
+  tb.replaceChildren();
+  const order = (d) => DOMAINS.indexOf(d);
+  [...scores].sort((a, b) => order(a.domain) - order(b.domain) || b.rate - a.rate).forEach((r) => {
+    const tr = tb.insertRow();
+    const cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; };
+    cell(r.test); cell(r.domain); cell(r.measure);
+    cell(String(r.correct), 'num'); cell(String(r.total), 'num');
+    const on = GROUP.n >= 2;
+    cell(r.rate + '%', 'num' + (r.rate < 70 ? ' low' : ''));
+    if (on) cell(r.groupMean == null ? '—' : r.groupMean + '%', 'num cmp');
+    cell(r.median_rt == null ? '—' : String(r.median_rt), 'num');
+    if (on) cell(r.groupRt == null ? '—' : String(r.groupRt), 'num cmp');
+  });
+  document.querySelectorAll('.cmpcol').forEach((th) => { th.hidden = GROUP.n < 2; });
+}
+
+
+/* Fake data for demonstrations: rows in the same format as a battery data file. */
+let fakeCount = 0;
+function makeFakeSession() {
+  fakeCount++;
+  const pid = 'FAKE-' + String(fakeCount).padStart(2, '0');
+  const sid = 'demo' + Date.now().toString().slice(-6) + '-' + fakeCount;
+  const skill = Math.random() * 0.6 - 0.3;          // participant-level ability shift
+  const speed = 0.85 + Math.random() * 0.35;        // participant-level RT multiplier
+  const R = Math.random, clamp = (p) => Math.max(0.02, Math.min(0.99, p + skill * 0.15));
+  const rt = (base, sd) => Math.round(speed * (base + (R() + R() + R() - 1.5) * sd * 1.4));
+  const t0 = new Date(), rows = [];
+  const add = (task, o) => rows.push({participant_id: pid, session_id: sid, task, block: 'test',
+    trial_end_clock_time: new Date(t0.getTime() + rows.length * 2000).toISOString().replace('T', ' ').slice(0, 19), ...o});
+  const trials = (task, n, pOk, base, sd, extra = () => ({})) => { for (let i = 0; i < n; i++) {
+    const ok = R() < clamp(pOk); add(task, {response_is_correct_1yes_0no: ok ? 1 : 0, reaction_time_ms: rt(base, sd), ...extra(i)}); } };
+  trials('simple_choice_reaction_time', 20, 0.99, 290, 40, () => ({condition: 'simple'}));
+  trials('simple_choice_reaction_time', 40, 0.96, 480, 70, () => ({condition: 'choice'}));
+  for (let i = 0; i < 40; i++) { const fs = R() < 0.03, lapse = !fs && R() < clamp(0.06) * 0 + Math.max(0, 0.05 - skill * 0.05);
+    add('psychomotor_vigilance_task', {condition: 'stimulus', pvt_false_start: fs ? 1 : 0, pvt_lapse: lapse ? 1 : 0, reaction_time_ms: fs ? rt(60, 20) : lapse ? rt(480, 80) : rt(285, 35)}); }
+  trials('digit_symbol_substitution', 55 + Math.round(skill * 25), 0.97, 1500, 300);
+  trials('serial_reaction_time', 96, 0.95, 430, 60);
+  trials('stroop', 48, 0.94, 680, 110, (i) => ({condition: i % 3 ? 'congruent' : 'incongruent'}));
+  trials('posner_cueing', 64, 0.96, 360, 50);
+  trials('eriksen_flanker', 64, 0.95, 470, 60, (i) => ({condition: i % 2 ? 'congruent' : 'incongruent'}));
+  trials('go_no_go', 100, 0.92, 340, 50);
+  trials('stop_signal', 96, 0.72, 480, 70);
+  [3,3,4,4,5,5,6,6,7,7,8,8].forEach((len, i) => add('digit_span', {condition: i % 2 ? 'backward' : 'forward', response_is_correct_1yes_0no: R() < clamp(1.25 - len * 0.11) ? 1 : 0}));
+  [2,2,3,3,4,4,5,5,6,6,7,7].forEach((len) => add('corsi_block_tapping', {response_is_correct_1yes_0no: R() < clamp(1.25 - len * 0.12) ? 1 : 0}));
+  trials('n_back', 60, 0.85, 620, 120);
+  trials('card_sorting_wcst64', 64, 0.80, 1400, 400);
+  ['A', 'B'].forEach((part) => add('trail_making', {condition: part, part_completed: R() < clamp(0.95) ? 1 : 0}));
+  for (let i = 0; i < 4; i++) add('tower_of_hanoi', {problem_solved: R() < clamp(0.8 - i * 0.1) ? 1 : 0});
+  for (let i = 0; i < 12; i++) add('tower_of_london', {problem_solved: R() < clamp(0.95 - i * 0.03) ? 1 : 0});
+  for (let i = 0; i < 100; i++) { const good = R() < clamp(0.35 + 0.35 * i / 100); add('iowa_gambling_task', {condition: good ? (R() < 0.5 ? 'C' : 'D') : (R() < 0.5 ? 'A' : 'B')}); }
+  const learn = [6, 8, 10, 11, 12];
+  learn.forEach((w, i) => add('rey_avlt', {stimulus: 'list A', condition: 'learning', block: 'learning_trial_' + (i + 1), words_recalled_correctly: Math.max(0, Math.min(15, Math.round(w + skill * 5 + (R() - 0.5) * 2)))}));
+  add('rey_avlt', {stimulus: 'list A', condition: 'immediate_recall', block: 'immediate_recall_trial_6', words_recalled_correctly: Math.max(0, Math.min(15, Math.round(10 + skill * 6 + (R() - 0.5) * 3)))});
+  add('rey_avlt_delayed', {stimulus: 'list A', condition: 'delayed_recall', block: 'delayed_recall_trial_7', words_recalled_correctly: Math.max(0, Math.min(15, Math.round(9.5 + skill * 6 + (R() - 0.5) * 3)))});
+  for (let i = 0; i < 30; i++) add('rey_avlt_delayed', {block: 'recognition', response_is_correct_1yes_0no: R() < clamp(0.9) ? 1 : 0});
+  [['battery_version', 'fake data'], ['fake_data', '1'], ['quick_check_mode', '0']].forEach(([k, v]) =>
+    rows.push({participant_id: pid, session_id: sid, task: 'session_info', block: 'info', info_item: k, info_value: v}));
+  return rows;
+}
+const SESSIONS = new Map();   // key "participant · session" -> rows
+const isFake = (rows) => rows.some((r) => r.info_item === 'fake_data' && r.info_value === '1');
+// Group: all loaded sessions of the same kind (real with real, fake with fake), this one included.
+function groupScores(key) {
+  const fake = isFake(SESSIONS.get(key)), rates = {}, rts = {}, sums = [];
+  for (const [k, rows] of SESSIONS) {
+    if (isFake(rows) !== fake) continue;
+    const sc = scoreTests(rows); if (!sc.length) continue;
+    sc.forEach((r) => { (rates[r.test] = rates[r.test] || []).push(r.rate); if (r.median_rt != null) (rts[r.test] = rts[r.test] || []).push(r.median_rt); });
+    sums.push(summarize(sc, rows));
+  }
+  scoreTests(SESSIONS.get(key));   // restore LIST_A_WORDS for the shown session
+  return {n: sums.length, rates, rts, sums, fake};
+}
+const mean = (v) => v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
+function showSession(key) {
+  const errEl = document.getElementById('error');
+  try {
+    const trials = SESSIONS.get(key);
+    const scores = scoreTests(trials);
+    GROUP = groupScores(key);
+    const on = GROUP.n >= 2;
+    scores.forEach((r) => { r.groupMean = on ? mean(GROUP.rates[r.test] || []) : null; r.groupRt = on ? mean(GROUP.rts[r.test] || []) : null; });
+    if (!scores.length) throw new Error('No scorable test trials found in this file.');
+    current = scores;
+    errEl.hidden = true; document.body.classList.remove('empty');
+    const sum = summarize(scores, trials);
+    renderSummary(sum); renderGroupTiles(on);
+    renderLegend(); renderChart(scores);
+    renderTable(scores);
+    errEl.hidden = true; document.body.classList.remove('empty');
+  } catch (e) {
+    errEl.textContent = 'Could not read the data: ' + e.message;
+    errEl.hidden = false;
+  }
+}
+async function addFiles(files) {
+  const errEl = document.getElementById('error'), bad = [];
+  for (const f of files) {
+    const rows = parseCSV(await f.text());
+    if (!rows.length || !('task' in rows[0])) { bad.push(f.name); continue; }
+    if ('metric' in rows[0] && !('block' in rows[0])) { bad.push(f.name + ' (old summary file: load the trials file instead)'); continue; }
+    rows.forEach((r) => { const k = `${r.participant_id} · ${r.session_id}`; if (!SESSIONS.has(k)) SESSIONS.set(k, []); SESSIONS.get(k).push(r); });
+  }
+  refreshSessions();
+  if (bad.length) { errEl.textContent = 'Not read: ' + bad.join(', '); errEl.hidden = false; }
+}
+function refreshSessions(select) {
+  const keys = [...SESSIONS.keys()].sort(), pick = document.getElementById('pick');
+  pick.replaceChildren(...keys.map((k) => { const o = document.createElement('option'); o.textContent = k; return o; }));
+  document.getElementById('pick-wrap').hidden = keys.length < 2;
+  document.getElementById('drop').hidden = keys.length > 0;
+  if (keys.length) { pick.value = select || keys[keys.length - 1]; showSession(pick.value); }
+}
+
+renderLegend();
+document.getElementById('file-input').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
+document.getElementById('fake-btn').addEventListener('click', () => {
+  let k;
+  for (let i = 0; i < 20; i++) { const rows = makeFakeSession(); k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); }
+  refreshSessions(k);
+});
+document.getElementById('pick').addEventListener('change', (e) => showSession(e.target.value));
+const dropEl = document.getElementById('drop');
+['dragenter', 'dragover'].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); dropEl.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || e.target === dropEl) dropEl.classList.remove('over'); }));
+document.addEventListener('drop', (e) => { const fs = [...(e.dataTransfer?.files || [])].filter((f) => /\.csv$/i.test(f.name)); if (fs.length) addFiles(fs); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => current.length && renderChart(current), 120); });
+</script>
+</body>
+</html>
