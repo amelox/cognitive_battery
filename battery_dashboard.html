@@ -8,7 +8,7 @@
   :root {
     --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1b; --muted: #6b6862; --line: #e4e1db;
     --bad: #b3261e; --grid: #ecebe7; --tip-bg: #ffffff; --shadow: 0 4px 16px rgba(0,0,0,.12);
-    --c0: #2f6fdf; --c1: #d9822b; --c2: #2e9e6b; --c3: #8a5cd1; --c4: #d14d72;
+    --c0: #7a4fd6; --c1: #c98a12; --c2: #16a085; --c3: #2f6fdf; --c4: #d1495b;   /* same colours as the battery's setup tags */
     --serif: Georgia, "Times New Roman", serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -16,7 +16,7 @@
     :root {
       --bg: #1a1918; --panel: #242321; --fg: #ecebe8; --muted: #a29f98; --line: #3a3835;
       --bad: #f2867d; --grid: #302e2c; --tip-bg: #2c2b28; --shadow: 0 4px 16px rgba(0,0,0,.5);
-      --c0: #6c9cf0; --c1: #eba15a; --c2: #57c08f; --c3: #a888e3; --c4: #e57a99;
+      --c0: #9575e3; --c1: #c98a12; --c2: #16a085; --c3: #5b8ef0; --c4: #d95a6a;
     }
   }
   * { box-sizing: border-box; }
@@ -30,7 +30,7 @@
   .loader input, .loader select { font-size: 13px; }
   .drop { margin-top: 14px; border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
   .drop.over { border-color: var(--c0); }
-  body.empty .tiles, body.empty section, body.empty details, body.empty .take { display: none; }
+  body.empty .tiles, body.empty section, body.empty details, body.empty .take, body.empty h1, body.empty .sub { display: none; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
   .k { font-size: 13px; color: var(--muted); }
@@ -51,17 +51,19 @@
   .tip div { color: var(--muted); }
   .tablewrap { overflow-x: auto; }
   .legend .mtick { display: inline-block; width: 0; height: 12px; border-left: 1.5px dashed var(--fg); margin: 0 6px 0 3px; vertical-align: -2px; }
-  .vrow { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 10px; }
-  .gv { text-align: right; color: var(--muted); font-size: 12px; line-height: 1.2; }
-  .gv .gn { display: block; margin-bottom: 1px; }
-  .gv b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .gv.gw { text-align: left; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
-  .gv.gw .gn { display: inline; margin: 0; } .gv.gw .gn::after { content: ' weakest: '; }
-  .gv.gw b { font-family: inherit; font-size: 12px; font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .gcol { background: color-mix(in srgb, var(--line) 40%, transparent); border-radius: 6px; padding: 6px 12px 8px; margin: -6px 0; color: var(--muted); }   /* group half: same faint grey band as table group columns */
+  .cols:has(.gcol[hidden]) { grid-template-columns: 1fr; }
+  .ch { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .gcol .v { color: var(--muted); }
+  .v.sm { font-size: 18px; line-height: 1.25; }
+  .vs { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .tiles .card .n { margin-top: 10px; }
   .chart .gmean { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 3 2; }
   td.cmp { color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 8px; white-space: nowrap; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: bottom; }
+  td { padding: 6px 6px !important; }
   td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .num { text-align: right; }
   .low { color: var(--bad); font-weight: 600; }
@@ -70,9 +72,19 @@
   summary { cursor: pointer; color: var(--fg); }
   details ul { padding-left: 18px; margin: 8px 0 0; }
 .loader { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.fakebtn { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor: pointer; }
+.fakebtn { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor: pointer; }
 .fakebtn:hover { background: #fff3a3; }
 @media (prefers-color-scheme: dark) { .fakebtn { background: #3a3510; border-color: #8a7a20; color: #f2e48a; } .fakebtn:hover { background: #4a4414; } }
+  td.mainc { min-width: 220px; } td.mainc .ms { font-size: 12.5px; line-height: 1.4; } td.mainc .ms.first { font-weight: 600; font-size: 13px; } td.mainc .cmp { font-weight: 400; color: var(--muted); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 22px; font-size: 13px; }
+  .tbtn { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .tbtn:hover { border-color: var(--muted); }
+  .tpick { color: var(--muted); } .tpick select { font: inherit; margin-left: 4px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+  .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; } .homelnk:hover { color: var(--fg); }
+  .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  th small { display: block; font-weight: 400; font-size: .85em; color: var(--muted); }
+  td.fbc { min-width: 220px; font-size: 12.5px; } td.fbc .lbl { color: var(--muted); }
+  td.cmp, th.cmpcol { background: color-mix(in srgb, var(--line) 40%, transparent); }   /* group columns: faint grey band */
 </style>
 </head>
 <body class="empty">
@@ -84,22 +96,40 @@
      ============================================================ -->
 <div class="wrap">
   <header>
-    <h1>Cognitive test success rates · <span data-bind="participant">—</span></h1>
-    <p class="sub">Session <span data-bind="session">—</span> · <span data-bind="date">—</span> · practice trials excluded<span data-bind="flags"></span></p>
-    <p class="take">Across <b data-bind="tests">—</b> tests, the average success rate was <b data-bind="avg">—</b>.
+    <div class="toolbar">
+      <a class="homelnk" href="index.html">← Home</a>
+      <label class="tbtn">Load data files<input type="file" id="file-input" accept=".csv,text/csv" multiple hidden></label>
+      <label id="pick-wrap" class="tpick" hidden>Participant <select id="pick"></select></label>
+      <button type="button" id="fake-btn" class="fakebtn" title="Creates 20 example participants with made-up scores, to show how the dashboard works. Nothing is saved.">Example data</button>
+    </div>
+    <p class="eyebrow">Cognitive test results</p>
+    <h1 data-bind="participant">—</h1>
+    <p class="sub"><span data-bind="date">—</span><span data-bind="flags"></span></p>
+    <p class="take">Across <b data-bind="tests">—</b> tests, the participant&#39;s average success rate was <b data-bind="avg">—</b>.
       The lowest score was on <b data-bind="lowestTest">—</b> (<b data-bind="lowestRate">—</b>).</p>
-    <p class="loader"><label>Load session data files (CSV, one or more): <input type="file" id="file-input" accept=".csv,text/csv" multiple></label>
-      <label id="pick-wrap" hidden>Session: <select id="pick"></select></label>
-      <button type="button" id="fake-btn" class="fakebtn" title="Creates 20 pretend participants with random scores. Nothing is saved.">Generate fake demo data</button></p>
     <p class="err" id="error" hidden></p>
     <div id="drop" class="drop"><b>Drop the session data file(s) here</b><br>Files named like CTB_P001_20261205-2018.csv, saved by the battery. Files stay on this computer.</div>
   </header>
 
-  <section class="tiles">
-    <div class="card"><div class="k">Average success per test</div><div class="vrow"><div class="v" data-bind="avg">—</div><div class="gv" data-group="avg" hidden><span class="gn"></span><b>—</b></div></div><div class="n">Each test weighted equally</div></div>
-    <div class="card"><div class="k">All scored items pooled</div><div class="vrow"><div class="v" data-bind="pooled">—</div><div class="gv" data-group="pooled" hidden><span class="gn"></span><b>—</b></div></div><div class="n"><span data-bind="correct">—</span> of <span data-bind="total">—</span> items successful</div></div>
-    <div class="card"><div class="k">Tests at 90% or better</div><div class="vrow"><div class="v" data-bind="tests90">—</div><div class="gv" data-group="tests90" hidden><span class="gn"></span><b>—</b></div></div><div class="n">out of <span data-bind="tests">—</span> tests</div></div>
-    <div class="card"><div class="k">Weakest test</div><div class="v sm" data-bind="lowestTest">—</div><div class="n"><span data-bind="lowestRate">—</span> success</div><div class="gv gw" data-group="lowestTest" hidden><span class="gn"></span><b>—</b></div></div>
+  <section>
+    <h2>Success metrics</h2>
+    <div class="tiles">
+    <div class="card"><div class="k">Average success per test</div>
+      <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="avg">—</div></div>
+        <div class="gcol" data-group="avg" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
+      <div class="n">Each test weighted equally</div></div>
+    <div class="card"><div class="k">All scored items pooled</div>
+      <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="pooled">—</div></div>
+        <div class="gcol" data-group="pooled" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
+      <div class="n">Participant: <span data-bind="correct">—</span> of <span data-bind="total">—</span> items successful</div></div>
+    <div class="card"><div class="k">Tests at 90% or better</div>
+      <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="tests90">—</div></div>
+        <div class="gcol" data-group="tests90" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
+      <div class="n">Out of <span data-bind="tests">—</span> tests</div></div>
+    <div class="card"><div class="k">Weakest test</div>
+      <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v sm" data-bind="lowestTest">—</div><div class="vs" data-bind="lowestRate">—</div></div>
+        <div class="gcol" data-group="lowestTest" hidden><div class="ch gn"></div><div class="v sm gval">—</div><div class="vs gsub">—</div></div></div></div>
+    </div>
   </section>
 
   <section>
@@ -114,11 +144,22 @@
       <table>
         <thead><tr>
           <th>Test</th><th>Domain</th><th>Counts as success</th>
-          <th class="num">Successes</th><th class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words or puzzles)</span></th><th class="num">Success %</th><th class="num cmpcol">Group<br>success %</th><th class="num">Median RT (ms)</th><th class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
+          <th class="num">Successes</th><th class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words, puzzles)</span></th><th class="num">Success %</th><th class="num cmpcol">Group<br>success %</th><th class="num">Median RT (ms)</th><th class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
+                  <th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th>
         </tr></thead>
         <tbody id="table-body"></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="fb-section" hidden>
+    <h2>Participant feedback</h2>
+    <p class="sub">Answers given after each test. Ratings: 1 = very easy / not at all engaging, 5 = very difficult / very engaging.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Test</th><th class="num">Difficulty<br><small>(1–5)</small></th><th class="num cmpcol">Group<br><small>difficulty</small></th>
+        <th class="num">Engagement<br><small>(1–5)</small></th><th class="num cmpcol">Group<br><small>engagement</small></th>
+        <th>Done before?</th><th class="cmpcol">Group<br><small>done before</small></th><th>Comments</th></tr></thead>
+      <tbody id="fb-body"></tbody></table></div>
   </section>
 
   <details>
@@ -126,9 +167,10 @@
     <ul>
       <li>Only test trials are counted; practice trials are left out.</li>
       <li>Median RT over successful trials only.</li>
-      <li>Group: all loaded sessions of the same kind, including this participant (real with real, fake demo data with fake).</li>
-      <li>Group %: mean of the participants&#39; success rates.</li>
-      <li>Group RT: mean of the participants&#39; median RTs.</li>
+      <li>Group: all loaded sessions of the same kind, including this participant: real sessions only with real sessions of the same battery version and session type (full or quick-check); example data only with example data.</li>
+      <li>Group success %: mean of the participants&#39; success rates.</li>
+      <li>Group median RT: mean of the participants&#39; median RTs.</li>
+      <li>Main scores: the scores each test&#39;s comment in the battery names (e.g. stop-signal RT, span, learning score); the first one, in bold, is the main measure. Group values (in brackets) are means across the group.</li>
       <li>Chart: the dotted line marks the group mean.</li>
       <li>Stop signal: successful go responses and successful stops, counted together.</li>
       <li>Tower of Hanoi and Tower of London: puzzles solved.</li>
@@ -204,13 +246,13 @@ const TESTS = [
     const rec = T.filter((r) => r.stimulus === 'list A' && ['learning', 'immediate_recall', 'delayed_recall'].includes(r.condition));
     return {correct: rec.reduce((a, r) => a + (num(r.words_recalled_correctly) || 0), 0), total: rec.length * LIST_A_WORDS, median_rt: null};
   }},
-  {test: 'Word recognition', domain: 4, measure: 'Correct yes / no on studied words', pick: (r) => r.task === 'rey_avlt_delayed' && r.block === 'recognition', ok: isCorrect}
+  {test: 'Word recognition', domain: 4, measure: 'Correct yes/no answer for each word', pick: (r) => r.task === 'rey_avlt_delayed' && r.block === 'recognition', ok: isCorrect}
 ];
 
 function scoreTests(trials) {
   const info = sessionInfo(trials);
   LIST_A_WORDS = info.quick_check_mode === '1' ? 5 : 15;
-  const T = trials.filter((r) => r.block !== 'practice' && r.block !== 'info');
+  const T = trials.filter((r) => r.block !== 'practice' && r.block !== 'info' && r.block !== 'feedback');
   return TESTS.map((s) => {
     let res;
     if (s.custom) res = s.custom(T);
@@ -245,14 +287,87 @@ function summarize(scores, trials) {
     correct, total,
     tests90: scores.filter((r) => r.rate >= 90).length,
     lowestTest: low.test,
-    lowestRate: low.rate + '%',
+    lowestRate: low.rate + '% success',
     flags: (() => { const i = sessionInfo(trials), f = [];
-      if (i.fake_data === '1') f.push('FAKE DATA, for demonstration only');
+      if (i.fake_data === '1') f.push('example data (made-up scores, not a real participant)');
       if (i.quick_check_mode === '1') f.push('quick-check session (few items per test)');
       if (i.demo_session && i.demo_session !== 'no') f.push(i.demo_session + ' demo');
       if (i.battery_version && i.fake_data !== '1') f.push('battery v' + i.battery_version.split(' ')[0]);
       return f.length ? ' · ' + f.join(' · ') : ''; })()
   };
+}
+
+/* ---------- Main scores (as defined in the battery's test comments) ---------- */
+const meanF = (v) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+const rtOf = (r) => num(r.reaction_time_ms);
+const pressed = (r) => r.response_given !== undefined && r.response_given !== '' && r.response_given !== null;
+const corrRT = (rows) => meanF(rows.filter(isCorrect).map(rtOf).filter((v) => v != null));
+function invNorm(p) {   // Acklam's approximation of the inverse standard normal
+  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+  const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+  const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+  const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+  const pl = 0.02425, ph = 1 - pl; let q, r;
+  if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p > ph) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  q = p - 0.5; r = q * q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+// Each test gets a list of scores (main score first), each with a name, value and unit.
+function mainScores(trials) {
+  const T = trials.filter((r) => r.block !== 'practice' && r.block !== 'info' && r.block !== 'feedback'), by = (task) => T.filter((r) => r.task === task);
+  const out = {}, info = sessionInfo(trials);
+  const add = (test, name, value, unit = '', dec = 0) => { if (value == null || isNaN(value)) return;
+    (out[test] = out[test] || []).push({name, value: Math.round(value * 10 ** dec) / 10 ** dec, unit, dec}); };
+  const effect = (task, test) => { const rs = by(task);
+    const inc = corrRT(rs.filter((r) => r.condition === 'incongruent')), con = corrRT(rs.filter((r) => r.condition === 'congruent'));
+    if (inc != null && con != null) add(test, 'Interference', inc - con, 'ms'); };
+  effect('stroop', 'Stroop'); effect('eriksen_flanker', 'Eriksen flanker');
+  { const ng = by('go_no_go').filter((r) => r.condition === 'nogo'); if (ng.length) add('Go / No-go', 'No-go errors', 100 * ng.filter(pressed).length / ng.length, '%'); }
+  { const rs = by('stop_signal'), go = rs.filter((r) => r.condition === 'go'), st = rs.filter((r) => r.condition === 'stop');
+    if (go.length && st.length) {
+      const pResp = meanF(st.map((r) => 1 - (num(r.stopped_successfully) || 0))), ssd = meanF(st.map((r) => num(r.stop_signal_delay_ms)).filter((v) => v != null));
+      const goRT = go.map((r) => pressed(r) && rtOf(r) != null ? rtOf(r) : 1500).sort((a, b) => a - b);   // omissions replaced by the maximum RT
+      const nth = goRT[Math.min(goRT.length - 1, Math.max(0, Math.ceil(pResp * goRT.length) - 1))];
+      add('Stop signal', 'SSRT', nth - ssd, 'ms'); add('Stop signal', 'Stopped on stop trials', 100 * (1 - pResp), '%'); } }
+  { const rs = by('posner_cueing'), m = (c) => corrRT(rs.filter((r) => r.condition === c)), V = m('valid'), I = m('invalid'), N = m('neutral');
+    if (V != null && I != null && N != null) { add('Posner cueing', 'Cost', I - N, 'ms'); add('Posner cueing', 'Benefit', N - V, 'ms'); } }
+  { const rs = by('n_back'), tg = rs.filter((r) => r.condition === 'target'), nt = rs.filter((r) => r.condition === 'nontarget');
+    if (tg.length && nt.length) { const h = tg.filter(pressed).length, f = nt.filter(pressed).length;   // log-linear correction
+      add('2-back', 'd′', invNorm((h + 0.5) / (tg.length + 1)) - invNorm((f + 0.5) / (nt.length + 1)), '', 2);
+      add('2-back', 'Hits', 100 * h / tg.length, '%'); add('2-back', 'False alarms', 100 * f / nt.length, '%'); } }
+  const span = (rows) => rows.filter(isCorrect).reduce((m, r) => Math.max(m, num(r.sequence_length) || 0), 0);
+  { const rs = by('corsi_block_tapping'); if (rs.length) { const s = span(rs), tot = rs.filter(isCorrect).length;
+      add('Corsi block tapping', 'Span', s); add('Corsi block tapping', 'Total correct', tot); add('Corsi block tapping', 'Span × total', s * tot); } }
+  { const rs = by('digit_span'), f = rs.filter((r) => r.condition === 'forward'), b = rs.filter((r) => r.condition === 'backward');
+    if (f.length) add('Digit span', 'Forward span', span(f)); if (b.length) add('Digit span', 'Backward span', span(b)); }
+  { const rs = by('simple_choice_reaction_time');
+    add('Simple reaction time', 'Mean RT', corrRT(rs.filter((r) => r.condition === 'simple')), 'ms');
+    add('Choice reaction time', 'Mean RT', corrRT(rs.filter((r) => r.condition === 'choice')), 'ms'); }
+  { const rs = by('digit_symbol_substitution'); if (rs.length) add('Digit symbol substitution', info.quick_check_mode === '1' ? 'Correct in 20 s' : 'Correct in 90 s', rs.filter(isCorrect).length); }
+  { const rs = by('serial_reaction_time'), blocks = [...new Set(rs.map((r) => r.block))].sort((a, b) => (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0));
+    const Rb = blocks.map((b) => corrRT(rs.filter((r) => r.block === b)));
+    if (Rb.length >= 7) add('Serial reaction time', 'Learning score', Rb[5] - (Rb[4] + Rb[6]) / 2, 'ms');
+    else if (Rb.length === 3) add('Serial reaction time', 'Learning score', Rb[2] - Rb[1], 'ms'); }
+  { const rs = by('psychomotor_vigilance_task'); if (rs.length) { add('Psychomotor vigilance', 'Lapses', rs.filter((r) => num(r.pvt_lapse) === 1).length);
+      add('Psychomotor vigilance', 'False starts', rs.filter((r) => num(r.pvt_false_start) === 1).length); } }
+  const tower = (task, test) => { const rs = by(task); if (rs.length) {
+    add(test, `Solved in minimum moves (of ${rs.length})`, rs.filter((r) => num(r.solved_in_minimum_moves) === 1).length);
+    add(test, `Solved (of ${rs.length})`, rs.filter((r) => num(r.problem_solved) === 1).length); } };
+  tower('tower_of_hanoi', 'Tower of Hanoi'); tower('tower_of_london', 'Tower of London');
+  { const rs = by('trail_making'), t = (c) => { const r = rs.find((x) => x.condition === c); return r && num(r.part_completed) === 1 ? num(r.completion_time_ms) / 1000 : null; };
+    const A = t('A'), B = t('B'); if (A != null && B != null) add('Trail making', 'B − A', B - A, 's'); add('Trail making', 'Part A', A, 's'); add('Trail making', 'Part B', B, 's'); }
+  { const rs = by('card_sorting_wcst64'); if (rs.length) add('Card sorting (WCST)', 'Perseverative errors', rs.filter((r) => num(r.perseverative_response) === 1 && !isCorrect(r)).length); }
+  { const rs = by('iowa_gambling_task').sort((a, b) => num(a.trial_number) - num(b.trial_number)); if (rs.length) {
+      const good = (r) => r.condition === 'C' || r.condition === 'D', blocks = [];
+      for (let i = 0; i < rs.length; i += 20) { const s = rs.slice(i, i + 20); blocks.push(s.filter(good).length - s.filter((r) => !good(r)).length); }
+      add('Iowa gambling task', 'Net score', blocks.reduce((a, b) => a + b, 0)); blocks.forEach((v, i) => add('Iowa gambling task', `Block ${i + 1}`, v)); } }
+  { const rec = T.filter((r) => /^learning_trial_[1-5]$/.test(r.block)), w = (b) => { const r = T.find((x) => x.block === b); return r ? num(r.words_recalled_correctly) : null; };
+    if (rec.length) add('Word recall', 'Trials 1–5 total', rec.reduce((a, r) => a + (num(r.words_recalled_correctly) || 0), 0));
+    add('Word recall', 'Immediate recall (trial 6)', w('immediate_recall_trial_6')); add('Word recall', 'Delayed recall (trial 7)', w('delayed_recall_trial_7')); }
+  { const rs = T.filter((r) => r.task === 'rey_avlt_delayed' && r.block === 'recognition'), a = rs.filter((r) => r.condition === 'listA'), yes = (r) => r.response_given === 'y';
+    if (a.length) { add('Word recognition', `Hits (of ${a.length})`, a.filter(yes).length);
+      add('Word recognition', `False yes (of ${rs.length - a.length})`, rs.filter((r) => r.condition !== 'listA' && yes(r)).length); } }
+  return out;
 }
 </script>
 
@@ -274,16 +389,14 @@ function svgEl(tag, attrs, parent) {
 const pc = (v) => Math.round(v) + '%';
 function renderGroupTiles(on) {
   const G = GROUP.sums, m = (f) => G.reduce((a, x) => a + f(x), 0) / G.length;
-  const vals = on ? {
-    avg: pc(m((x) => parseFloat(x.avg))),
-    pooled: pc(m((x) => parseFloat(x.pooled))),
-    tests90: (Math.round(m((x) => x.tests90) * 10) / 10).toString(),
-    lowestTest: (() => { let lo = null; for (const [t, v] of Object.entries(GROUP.rates)) { const mv = mean(v); if (!lo || mv < lo[1]) lo = [t, mv]; } return lo ? `${lo[0]} (${lo[1]}%)` : '—'; })()
-  } : {};
+  let lo = null; if (on) for (const [t, v] of Object.entries(GROUP.rates)) { const mv = mean(v); if (!lo || mv < lo[1]) lo = [t, mv]; }
+  const vals = on ? { avg: pc(m((x) => parseFloat(x.avg))), pooled: pc(m((x) => parseFloat(x.pooled))),
+    tests90: (Math.round(m((x) => x.tests90) * 10) / 10).toString(), lowestTest: lo ? lo[0] : '—' } : {};
   document.querySelectorAll('[data-group]').forEach((el) => {
-    el.hidden = !on; el.querySelector('b').textContent = vals[el.dataset.group] || '—';
+    el.hidden = !on; el.querySelector('.gval').textContent = vals[el.dataset.group] || '—';
+    const sub = el.querySelector('.gsub'); if (sub) sub.textContent = lo ? `${lo[1]}% success` : '—';
   });
-  document.querySelectorAll('.gn').forEach((el) => { el.textContent = on ? `Group (${GROUP.n}${GROUP.fake ? ' fake' : ''})` : ''; });
+  document.querySelectorAll('.gn').forEach((el) => { el.textContent = on ? `Group (${GROUP.n})` : ''; el.title = on ? `${GROUP.n} participants, ${GROUP.label}` : ''; });
 }
 function renderSummary(sum) {
   document.querySelectorAll('[data-bind]').forEach((el) => {
@@ -301,7 +414,7 @@ function renderLegend() {
   }));
   if (GROUP.n >= 2) {
     const b = document.createElement('span'); b.innerHTML = '<i class="mtick"></i>';
-    b.append(`Group mean (${GROUP.n} ${GROUP.fake ? 'fake ' : ''}participants)`);
+    b.append(`Group mean (${GROUP.n} participants, ${GROUP.label})`);
     lg.append(b);
   }
 }
@@ -362,74 +475,163 @@ function renderTable(scores) {
   [...scores].sort((a, b) => order(a.domain) - order(b.domain) || b.rate - a.rate).forEach((r) => {
     const tr = tb.insertRow();
     const cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; };
-    cell(r.test); cell(r.domain); cell(r.measure);
+    cell(r.test); cell(r.domain);
+    cell(r.measure);
     cell(String(r.correct), 'num'); cell(String(r.total), 'num');
     const on = GROUP.n >= 2;
     cell(r.rate + '%', 'num' + (r.rate < 70 ? ' low' : ''));
     if (on) cell(r.groupMean == null ? '—' : r.groupMean + '%', 'num cmp');
     cell(r.median_rt == null ? '—' : String(r.median_rt), 'num');
     if (on) cell(r.groupRt == null ? '—' : String(r.groupRt), 'num cmp');
+    { const td = tr.insertCell(); td.className = 'mainc', u = (m) => m.unit === '%' ? '%' : m.unit ? ' ' + m.unit : '';
+      if (!r.main.length) td.textContent = '—';
+      r.main.forEach((m, i) => { const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
+        const a = document.createElement('span'); a.textContent = `${m.name}: ${m.value}${u(m)}`; line.append(a);
+        if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group ${m.group}${u(m)})`; line.append(g); }
+        td.append(line); }); }
   });
   document.querySelectorAll('.cmpcol').forEach((th) => { th.hidden = GROUP.n < 2; });
 }
 
 
-/* Fake data for demonstrations: rows in the same format as a battery data file. */
+/* Fake data for demonstrations: rows in the same format as a battery data file (version 1.8). */
 let fakeCount = 0;
 function makeFakeSession() {
   fakeCount++;
-  const pid = 'FAKE-' + String(fakeCount).padStart(2, '0');
+  const pid = 'Example ' + String(fakeCount).padStart(2, '0');
   const sid = 'demo' + Date.now().toString().slice(-6) + '-' + fakeCount;
   const skill = Math.random() * 0.6 - 0.3;          // participant-level ability shift
   const speed = 0.85 + Math.random() * 0.35;        // participant-level RT multiplier
-  const R = Math.random, clamp = (p) => Math.max(0.02, Math.min(0.99, p + skill * 0.15));
-  const rt = (base, sd) => Math.round(speed * (base + (R() + R() + R() - 1.5) * sd * 1.4));
+  const R = Math.random, P = (p) => R() < Math.max(0.02, Math.min(0.99, p + skill * 0.15));
+  const gauss = () => (R() + R() + R() + R() - 2) * 1.2;
+  const rt = (base, sd) => Math.max(120, Math.round(speed * (base + gauss() * sd)));
   const t0 = new Date(), rows = [];
   const add = (task, o) => rows.push({participant_id: pid, session_id: sid, task, block: 'test',
     trial_end_clock_time: new Date(t0.getTime() + rows.length * 2000).toISOString().replace('T', ' ').slice(0, 19), ...o});
-  const trials = (task, n, pOk, base, sd, extra = () => ({})) => { for (let i = 0; i < n; i++) {
-    const ok = R() < clamp(pOk); add(task, {response_is_correct_1yes_0no: ok ? 1 : 0, reaction_time_ms: rt(base, sd), ...extra(i)}); } };
-  trials('simple_choice_reaction_time', 20, 0.99, 290, 40, () => ({condition: 'simple'}));
-  trials('simple_choice_reaction_time', 40, 0.96, 480, 70, () => ({condition: 'choice'}));
-  for (let i = 0; i < 40; i++) { const fs = R() < 0.03, lapse = !fs && R() < clamp(0.06) * 0 + Math.max(0, 0.05 - skill * 0.05);
-    add('psychomotor_vigilance_task', {condition: 'stimulus', pvt_false_start: fs ? 1 : 0, pvt_lapse: lapse ? 1 : 0, reaction_time_ms: fs ? rt(60, 20) : lapse ? rt(480, 80) : rt(285, 35)}); }
-  trials('digit_symbol_substitution', 55 + Math.round(skill * 25), 0.97, 1500, 300);
-  trials('serial_reaction_time', 96, 0.95, 430, 60);
-  trials('stroop', 48, 0.94, 680, 110, (i) => ({condition: i % 3 ? 'congruent' : 'incongruent'}));
-  trials('posner_cueing', 64, 0.96, 360, 50);
-  trials('eriksen_flanker', 64, 0.95, 470, 60, (i) => ({condition: i % 2 ? 'congruent' : 'incongruent'}));
-  trials('go_no_go', 100, 0.92, 340, 50);
-  trials('stop_signal', 96, 0.72, 480, 70);
-  [3,3,4,4,5,5,6,6,7,7,8,8].forEach((len, i) => add('digit_span', {condition: i % 2 ? 'backward' : 'forward', response_is_correct_1yes_0no: R() < clamp(1.25 - len * 0.11) ? 1 : 0}));
-  [2,2,3,3,4,4,5,5,6,6,7,7].forEach((len) => add('corsi_block_tapping', {response_is_correct_1yes_0no: R() < clamp(1.25 - len * 0.12) ? 1 : 0}));
-  trials('n_back', 60, 0.85, 620, 120);
-  trials('card_sorting_wcst64', 64, 0.80, 1400, 400);
-  ['A', 'B'].forEach((part) => add('trail_making', {condition: part, part_completed: R() < clamp(0.95) ? 1 : 0}));
-  for (let i = 0; i < 4; i++) add('tower_of_hanoi', {problem_solved: R() < clamp(0.8 - i * 0.1) ? 1 : 0});
-  for (let i = 0; i < 12; i++) add('tower_of_london', {problem_solved: R() < clamp(0.95 - i * 0.03) ? 1 : 0});
-  for (let i = 0; i < 100; i++) { const good = R() < clamp(0.35 + 0.35 * i / 100); add('iowa_gambling_task', {condition: good ? (R() < 0.5 ? 'C' : 'D') : (R() < 0.5 ? 'A' : 'B')}); }
-  const learn = [6, 8, 10, 11, 12];
-  learn.forEach((w, i) => add('rey_avlt', {stimulus: 'list A', condition: 'learning', block: 'learning_trial_' + (i + 1), words_recalled_correctly: Math.max(0, Math.min(15, Math.round(w + skill * 5 + (R() - 0.5) * 2)))}));
-  add('rey_avlt', {stimulus: 'list A', condition: 'immediate_recall', block: 'immediate_recall_trial_6', words_recalled_correctly: Math.max(0, Math.min(15, Math.round(10 + skill * 6 + (R() - 0.5) * 3)))});
-  add('rey_avlt_delayed', {stimulus: 'list A', condition: 'delayed_recall', block: 'delayed_recall_trial_7', words_recalled_correctly: Math.max(0, Math.min(15, Math.round(9.5 + skill * 6 + (R() - 0.5) * 3)))});
-  for (let i = 0; i < 30; i++) add('rey_avlt_delayed', {block: 'recognition', response_is_correct_1yes_0no: R() < clamp(0.9) ? 1 : 0});
-  [['battery_version', 'fake data'], ['fake_data', '1'], ['quick_check_mode', '0']].forEach(([k, v]) =>
+  const trial = (task, o, ok, ms) => add(task, {response_is_correct_1yes_0no: ok ? 1 : 0, reaction_time_ms: ms, ...o});
+  const shuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Simple & choice RT
+  for (let i = 0; i < 20; i++) trial('simple_choice_reaction_time', {condition: 'simple'}, P(0.99), rt(290, 40));
+  for (let i = 0; i < 40; i++) trial('simple_choice_reaction_time', {condition: 'choice'}, P(0.96), rt(480, 70));
+  // PVT: lapse = RT >= 355 ms
+  for (let i = 0; i < 40; i++) { const fs = R() < 0.03, ms = fs ? rt(60, 20) : Math.round(rt(255, 30) / speed * 1.0) + (R() < 0.05 - skill * 0.08 ? 250 : 0);
+    add('psychomotor_vigilance_task', {condition: 'stimulus', pvt_false_start: fs ? 1 : 0, pvt_lapse: !fs && ms >= 355 ? 1 : 0, reaction_time_ms: ms}); }
+  // DSST: as many as possible in 90 s
+  for (let i = 0, n = 55 + Math.round(skill * 25); i < n; i++) trial('digit_symbol_substitution', {condition: 'symbol'}, P(0.97), rt(1500, 300));
+  // SRTT: 7 blocks of 50; faster on sequence blocks once learned
+  const learnGain = Math.max(0, 40 + skill * 80 + gauss() * 20);
+  ['random', 'sequence', 'sequence', 'sequence', 'sequence', 'random', 'sequence'].forEach((c, b) => {
+    const base = 470 - b * 8 - (c === 'sequence' ? learnGain * Math.min(1, b / 4) : 0);
+    for (let i = 0; i < 50; i++) trial('serial_reaction_time', {block: 'block' + (b + 1), condition: c}, P(0.95), rt(base, 60)); });
+  // Stroop and Flanker: congruency effects
+  const sInt = 90 + gauss() * 35 - skill * 40;
+  shuf([...Array(16).fill('congruent'), ...Array(16).fill('incongruent'), ...Array(16).fill('neutral')]).forEach((c) =>
+    trial('stroop', {condition: c}, P(c === 'incongruent' ? 0.9 : 0.97), rt(c === 'incongruent' ? 640 + sInt : c === 'neutral' ? 655 : 640, 90)));
+  const fInt = 60 + gauss() * 20 - skill * 25;
+  shuf([...Array(24).fill('congruent'), ...Array(24).fill('incongruent')]).forEach((c) =>
+    trial('eriksen_flanker', {condition: c}, P(c === 'incongruent' ? 0.93 : 0.98), rt(c === 'incongruent' ? 450 + fInt : 450, 60)));
+  // Posner: 56 valid, 14 invalid, 20 neutral, 10 catch
+  shuf([...Array(56).fill('valid'), ...Array(14).fill('invalid'), ...Array(20).fill('neutral'), ...Array(10).fill('catch')]).forEach((c) => {
+    if (c === 'catch') { const press = R() < 0.08; add('posner_cueing', {condition: c, response_given: press ? 'space' : '', response_is_correct_1yes_0no: press ? 0 : 1}); return; }
+    trial('posner_cueing', {condition: c, response_given: 'space'}, P(0.98), rt(c === 'valid' ? 330 : c === 'neutral' ? 350 : 395, 45)); });
+  // Go/No-go: 60 go, 20 no-go
+  const fa = Math.max(0.02, 0.12 - skill * 0.12);
+  shuf([...Array(60).fill('go'), ...Array(20).fill('nogo')]).forEach((c) => { if (c === 'go') trial('go_no_go', {condition: c, response_given: 'space'}, P(0.98), rt(340, 50));
+    else { const press = R() < fa; add('go_no_go', {condition: c, response_given: press ? 'space' : '', response_is_correct_1yes_0no: press ? 0 : 1, reaction_time_ms: press ? rt(320, 40) : ''}); } });
+  // Stop-signal: 4 blocks of 39 go + 13 stop, SSD staircase from 250 ms (±50)
+  const ssrt = 220 - skill * 60 + gauss() * 20; let ssd = 250;
+  for (let b = 1; b <= 4; b++) shuf([...Array(39).fill('go'), ...Array(13).fill('stop')]).forEach((c) => {
+    const go = rt(480, 80);
+    if (c === 'go') trial('stop_signal', {block: 'test' + b, condition: c, response_given: 'f'}, P(0.98), go);
+    else { const respond = go < ssd + ssrt; add('stop_signal', {block: 'test' + b, condition: c, stop_signal_delay_ms: ssd, stopped_successfully: respond ? 0 : 1,
+      response_given: respond ? 'f' : '', reaction_time_ms: respond ? go : '', response_is_correct_1yes_0no: respond ? 0 : 1});
+      ssd = Math.max(50, Math.min(900, ssd + (respond ? -50 : 50))); } });
+  // Digit span (forward 3–9, backward 2–8) and Corsi (2–9): 2 sequences per length, stop when both wrong
+  const spanTask = (task, cond, from, to, cap) => { for (let len = from; len <= to; len++) { let ok = 0;
+    for (let k = 0; k < 2; k++) { const c = P(1.3 - (len - from) * 0.16 - (cap || 0)); ok += c; add(task, {condition: cond, sequence_length: len, response_is_correct_1yes_0no: c ? 1 : 0}); }
+    if (!ok) break; } };
+  spanTask('digit_span', 'forward', 3, 9); spanTask('digit_span', 'backward', 2, 8, 0.1); spanTask('corsi_block_tapping', 'forward', 2, 9, 0.05);
+  // 2-back: 2 blocks of 22 letters, 7 targets
+  for (let b = 1; b <= 2; b++) shuf([...Array(7).fill('target'), ...Array(15).fill('nontarget')]).forEach((c) => {
+    const press = c === 'target' ? P(0.8) : R() < Math.max(0.02, 0.1 - skill * 0.1);
+    add('n_back', {block: 'test' + b, condition: c, response_given: press ? 'space' : '', reaction_time_ms: press ? rt(620, 120) : '', response_is_correct_1yes_0no: (press === (c === 'target')) ? 1 : 0}); });
+  // WCST-64
+  const nPers = Math.max(0, Math.round(9 - skill * 12 + gauss() * 3));
+  for (let i = 0; i < 64; i++) { const pers = i < nPers; trial('card_sorting_wcst64', {perseverative_response: pers ? 1 : 0}, pers ? false : P(0.85), rt(1400, 400)); }
+  // Trail making
+  const tA = Math.round((30 - skill * 12 + gauss() * 5) * 1000 / speed * 0.9), tB = Math.round(tA * (2.1 - skill * 0.5 + gauss() * 0.2));
+  add('trail_making', {condition: 'A', part_completed: 1, completion_time_ms: tA}); add('trail_making', {condition: 'B', part_completed: 1, completion_time_ms: tB});
+  // Towers: Hanoi 2 test problems (3 and 4 disks); London 12 problems
+  [[3, 7], [4, 15]].forEach(([d, min]) => { const solved = P(0.92), extra = solved ? (P(0.55) ? 0 : 2 + Math.round(R() * 8)) : 4 * min - min;
+    add('tower_of_hanoi', {condition: d + ' disks', minimum_moves_needed: min, moves_made: min + extra, problem_solved: solved ? 1 : 0, solved_in_minimum_moves: solved && extra === 0 ? 1 : 0}); });
+  [2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5].forEach((min) => { const solved = P(1.05 - min * 0.05), extra = solved ? (P(1.15 - min * 0.15) ? 0 : 2) : 3 * min;
+    add('tower_of_london', {condition: min + '-move', minimum_moves_needed: min, moves_made: min + extra, problem_solved: solved ? 1 : 0, solved_in_minimum_moves: solved && extra === 0 ? 1 : 0}); });
+  // Iowa gambling: 100 choices, shifting towards the good decks
+  for (let i = 0; i < 100; i++) { const good = P(0.35 + 0.35 * i / 100); add('iowa_gambling_task', {trial_number: i + 1, condition: good ? (R() < 0.5 ? 'C' : 'D') : (R() < 0.5 ? 'A' : 'B')}); }
+  // Rey AVLT
+  const w = (base) => Math.max(0, Math.min(15, Math.round(base + skill * 5 + gauss())));
+  [6, 8, 10, 11, 12].forEach((b, i) => add('rey_avlt', {stimulus: 'list A', condition: 'learning', block: 'learning_trial_' + (i + 1), words_recalled_correctly: w(b)}));
+  add('rey_avlt', {stimulus: 'list A', condition: 'immediate_recall', block: 'immediate_recall_trial_6', words_recalled_correctly: w(10)});
+  add('rey_avlt_delayed', {stimulus: 'list A', condition: 'delayed_recall', block: 'delayed_recall_trial_7', words_recalled_correctly: w(9.5)});
+  shuf([...Array(15).fill('listA'), ...Array(15).fill('listB'), ...Array(20).fill('new')]).forEach((c) => {
+    const yes = c === 'listA' ? P(0.9) : R() < (c === 'listB' ? 0.12 : 0.05);
+    add('rey_avlt_delayed', {block: 'recognition', condition: c, response_given: yes ? 'y' : 'n', response_is_correct_1yes_0no: (yes === (c === 'listA')) ? 1 : 0}); });
+  // Feedback after each test (Rey asked once, after its delayed part)
+  const TIPS = ['', '', '', 'Instructions were clear.', 'Took a moment to get the keys right.', 'Hard to stay focused near the end.', 'Fun!'];
+  [['simple_choice_reaction_time', 2, 3], ['psychomotor_vigilance_task', 2, 2], ['digit_symbol_substitution', 3, 3], ['serial_reaction_time', 2, 2], ['stroop', 3, 3],
+   ['posner_cueing', 2, 2], ['eriksen_flanker', 2, 3], ['go_no_go', 2, 3], ['stop_signal', 4, 3], ['digit_span', 3, 3], ['n_back', 4, 3], ['corsi_block_tapping', 3, 4],
+   ['card_sorting_wcst64', 4, 4], ['trail_making', 3, 4], ['tower_of_hanoi', 3, 4], ['tower_of_london', 3, 4], ['iowa_gambling_task', 3, 4], ['rey_avlt_delayed', 4, 3]]
+    .forEach(([task, d, e]) => { const before = R() < (task === 'stroop' || task === 'trail_making' ? 0.3 : 0.08), cl = (v) => Math.max(1, Math.min(5, Math.round(v + gauss() * 0.8)));
+      add(task, {block: 'feedback', condition: 'feedback', feedback_difficulty_1to5: cl(d), feedback_engagement_1to5: cl(e), feedback_done_before: before ? 'yes' : 'no',
+        feedback_done_before_details: before ? 'In a psychology class' : '', feedback_comments: TIPS[Math.floor(R() * TIPS.length)]}); });
+  [['battery_version', 'example data'], ['fake_data', '1'], ['quick_check_mode', '0']].forEach(([k, v]) =>
     rows.push({participant_id: pid, session_id: sid, task: 'session_info', block: 'info', info_item: k, info_value: v}));
   return rows;
 }
+
+/* ---------- Participant feedback (rows with block = feedback, one per test) ---------- */
+const TASK_TITLE = { simple_choice_reaction_time: 'Simple & choice reaction time', psychomotor_vigilance_task: 'Psychomotor vigilance', digit_symbol_substitution: 'Digit symbol substitution',
+  serial_reaction_time: 'Serial reaction time', stroop: 'Stroop', posner_cueing: 'Posner cueing', eriksen_flanker: 'Eriksen flanker', go_no_go: 'Go / No-go', stop_signal: 'Stop signal',
+  digit_span: 'Digit span', n_back: '2-back', corsi_block_tapping: 'Corsi block tapping', card_sorting_wcst64: 'Card sorting (WCST)', trail_making: 'Trail making',
+  tower_of_hanoi: 'Tower of Hanoi', tower_of_london: 'Tower of London', iowa_gambling_task: 'Iowa gambling task', rey_avlt_delayed: 'Rey word list', rey_avlt: 'Rey word list' };
+const feedbackOf = (trials) => trials.filter((r) => r.block === 'feedback').map((r) => ({
+  task: r.task, test: TASK_TITLE[r.task] || r.task, difficulty: num(r.feedback_difficulty_1to5), engagement: num(r.feedback_engagement_1to5),
+  before: r.feedback_done_before || '', details: r.feedback_done_before_details || '', comments: r.feedback_comments || '' }));
+function renderFeedback(trials) {
+  const fb = feedbackOf(trials), sec = document.getElementById('fb-section'), tb = document.getElementById('fb-body');
+  sec.hidden = !fb.length; tb.replaceChildren(); if (!fb.length) return;
+  const on = GROUP.n >= 2, G = GROUP.feedback || {}, avg = (v) => v.length ? (Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10).toFixed(1) : '—';
+  fb.forEach((f) => {
+    const tr = tb.insertRow(), cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; return td; }, g = G[f.task] || {d: [], e: [], b: []};
+    cell(f.test); cell(f.difficulty ?? '—', 'num'); if (on) cell(avg(g.d), 'num cmp');
+    cell(f.engagement ?? '—', 'num'); if (on) cell(avg(g.e), 'num cmp');
+    cell(f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—'); if (on) cell(g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '% yes' : '—', 'cmp');
+    const td = cell('', 'fbc'), line = (lbl, txt) => { if (!txt) return; const d = document.createElement('div'), l = document.createElement('span');
+      l.className = 'lbl'; l.textContent = lbl + ': '; d.append(l, document.createTextNode(txt)); td.append(d); };
+    line('Done before', f.details); line('Thoughts', f.comments); if (!f.details && !f.comments) td.textContent = '—';
+  });
+  sec.querySelectorAll('.cmpcol').forEach((th) => { th.hidden = !on; });
+}
 const SESSIONS = new Map();   // key "participant · session" -> rows
 const isFake = (rows) => rows.some((r) => r.info_item === 'fake_data' && r.info_value === '1');
-// Group: all loaded sessions of the same kind (real with real, fake with fake), this one included.
+// Group: all loaded sessions of the same kind, this one included: real with real (same battery version and
+// session type, full or quick-check), fake demo data with fake.
+const kindOf = (rows) => { if (isFake(rows)) return {key: 'fake', label: 'example data'};
+  const i = sessionInfo(rows), v = (i.battery_version || '').split(' ')[0] || '?', q = i.quick_check_mode === '1';
+  return {key: v + '|' + q, label: `v${v}${q ? ', quick-check' : ''}`}; };
 function groupScores(key) {
-  const fake = isFake(SESSIONS.get(key)), rates = {}, rts = {}, sums = [];
+  const kind = kindOf(SESSIONS.get(key)), rates = {}, rts = {}, mains = {}, sums = [], fbG = {};
   for (const [k, rows] of SESSIONS) {
-    if (isFake(rows) !== fake) continue;
+    if (kindOf(rows).key !== kind.key) continue;
     const sc = scoreTests(rows); if (!sc.length) continue;
     sc.forEach((r) => { (rates[r.test] = rates[r.test] || []).push(r.rate); if (r.median_rt != null) (rts[r.test] = rts[r.test] || []).push(r.median_rt); });
+    Object.entries(mainScores(rows)).forEach(([t, list]) => list.forEach((m) => { const k = t + '|' + m.name; (mains[k] = mains[k] || []).push(m.value); }));
+    feedbackOf(rows).forEach((f) => { const g = fbG[f.task] = fbG[f.task] || {d: [], e: [], b: []};
+      if (f.difficulty != null) g.d.push(f.difficulty); if (f.engagement != null) g.e.push(f.engagement); if (f.before) g.b.push(f.before); });
     sums.push(summarize(sc, rows));
   }
   scoreTests(SESSIONS.get(key));   // restore LIST_A_WORDS for the shown session
-  return {n: sums.length, rates, rts, sums, fake};
+  return {n: sums.length, rates, rts, mains, sums, feedback: fbG, fake: kind.key === 'fake', label: kind.label};
 }
 const mean = (v) => v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
 function showSession(key) {
@@ -439,17 +641,22 @@ function showSession(key) {
     const scores = scoreTests(trials);
     GROUP = groupScores(key);
     const on = GROUP.n >= 2;
-    scores.forEach((r) => { r.groupMean = on ? mean(GROUP.rates[r.test] || []) : null; r.groupRt = on ? mean(GROUP.rts[r.test] || []) : null; });
-    if (!scores.length) throw new Error('No scorable test trials found in this file.');
+    const M = mainScores(trials);
+    scores.forEach((r) => { r.groupMean = on ? mean(GROUP.rates[r.test] || []) : null; r.groupRt = on ? mean(GROUP.rts[r.test] || []) : null;
+      r.main = (M[r.test] || []).map((m) => { const g = GROUP.mains[r.test + '|' + m.name] || [], d = m.dec || (m.unit === '' ? 1 : 0);
+        return {...m, group: on && g.length ? Math.round(10 ** d * g.reduce((a, b) => a + b, 0) / g.length) / 10 ** d : null}; }); });
+    if (!scores.length) {
+      const out = trials.some((r) => r.task === 'eligibility' && r.info_item === 'eligible' && r.info_value === 'no');
+      throw new Error(out ? `Participant ${trials[0].participant_id} was screened out at the eligibility screen (not eligible), so there are no test results.` : 'No scorable test trials found in this file.'); }
     current = scores;
     errEl.hidden = true; document.body.classList.remove('empty');
     const sum = summarize(scores, trials);
     renderSummary(sum); renderGroupTiles(on);
     renderLegend(); renderChart(scores);
-    renderTable(scores);
+    renderTable(scores); renderFeedback(trials);
     errEl.hidden = true; document.body.classList.remove('empty');
   } catch (e) {
-    errEl.textContent = 'Could not read the data: ' + e.message;
+    errEl.textContent = (/^Participant /.test(e.message) ? '' : 'Could not read the data: ') + e.message;
     errEl.hidden = false;
   }
 }
@@ -466,18 +673,21 @@ async function addFiles(files) {
 }
 function refreshSessions(select) {
   const keys = [...SESSIONS.keys()].sort(), pick = document.getElementById('pick');
-  pick.replaceChildren(...keys.map((k) => { const o = document.createElement('option'); o.textContent = k; return o; }));
+  const pidOf = (k) => k.split(' · ')[0], dup = (k) => keys.filter((x) => pidOf(x) === pidOf(k)).length > 1;
+  pick.replaceChildren(...keys.map((k) => { const o = document.createElement('option'); o.value = k;
+    o.textContent = dup(k) ? `${pidOf(k)} (${k.split(' · ')[1]})` : pidOf(k); return o; }));
   document.getElementById('pick-wrap').hidden = keys.length < 2;
   document.getElementById('drop').hidden = keys.length > 0;
   if (keys.length) { pick.value = select || keys[keys.length - 1]; showSession(pick.value); }
 }
 
 renderLegend();
+if (/[?#&]demo\b/.test(location.search + location.hash)) setTimeout(() => document.getElementById('fake-btn').click(), 0);
 document.getElementById('file-input').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
 document.getElementById('fake-btn').addEventListener('click', () => {
-  let k;
-  for (let i = 0; i < 20; i++) { const rows = makeFakeSession(); k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); }
-  refreshSessions(k);
+  let first;
+  for (let i = 0; i < 20; i++) { const rows = makeFakeSession(), k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); first = first || k; }
+  refreshSessions(first);   // show the first example participant
 });
 document.getElementById('pick').addEventListener('change', (e) => showSession(e.target.value));
 const dropEl = document.getElementById('drop');
