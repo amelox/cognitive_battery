@@ -24,8 +24,11 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-direction: column; gap: 32px; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0; }
   h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+  .fbd > summary h2 { display: inline; }
+  .fbd > summary { margin-bottom: 6px; }
   .sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
-  .take { margin: 14px 0 0; }
+  .take { margin: 14px 0 0; color: var(--muted); }
+  .take b { font-weight: 600; color: color-mix(in srgb, var(--fg) 70%, var(--muted)); }
   .gnote { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .loader { margin-top: 12px; font-size: 13px; color: var(--muted); }
   .loader input, .loader select { font-size: 13px; }
@@ -43,14 +46,18 @@
   .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .chart { position: relative; }
   .chart svg { display: block; }
-  .chart .lab { font-size: 12px; fill: var(--fg); }
+  .chart .lab { font-size: 12px; fill: var(--muted); }
   .chart .tick { font-size: 12px; fill: var(--muted); }
-  .chart .val { font-size: 12px; fill: var(--fg); font-variant-numeric: tabular-nums; }
+  .chart .val { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .chart .val .gval { fill: var(--muted); }
+  .chart .val { font-size: 12px; fill: color-mix(in srgb, var(--fg) 70%, var(--muted)); font-variant-numeric: tabular-nums; }
   .tip { position: absolute; pointer-events: none; background: var(--tip-bg); border: 1px solid var(--line); box-shadow: var(--shadow);
          border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 250px; z-index: 2; }
   .tip b { display: block; margin-bottom: 2px; }
   .tip div { color: var(--muted); }
   .tablewrap { overflow-x: auto; }
+  .tablewrap.wide { width: min(1500px, calc(100vw - 40px)); position: relative; left: 50%; transform: translateX(-50%); }
+  td.fbcol.mainc { min-width: 190px; } td.fbc.fbcol { min-width: 180px; max-width: 260px; }
   .legend .mtick { display: inline-block; width: 0; height: 12px; border-left: 1.5px dashed var(--fg); margin: 0 6px 0 3px; vertical-align: -2px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
   .gcol { background: color-mix(in srgb, var(--line) 40%, transparent); border-radius: 6px; padding: 6px 12px 8px; margin: -6px 0; color: var(--muted); }   /* group half: same faint grey band as table group columns */
@@ -74,14 +81,14 @@
   details ul { padding-left: 18px; margin: 8px 0 0; }
 .loader { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .fakebtn { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor: pointer; }
-.fakebtn:hover { background: #fff3a3; }
-@media (prefers-color-scheme: dark) { .fakebtn { background: #3a3510; border-color: #8a7a20; color: #f2e48a; } .fakebtn:hover { background: #4a4414; } }
-  td.mainc { min-width: 220px; } td.mainc .ms { font-size: 12.5px; line-height: 1.4; } td.mainc .ms.first { font-weight: 600; font-size: 13px; } td.mainc .cmp { font-weight: 400; color: var(--muted); }
+
+@media (prefers-color-scheme: dark) { .fakebtn { background: #3a3510; border-color: #8a7a20; color: #f2e48a; }  }
+  td.mainc { min-width: 220px; } td.mainc .ms { font-size: 12.5px; line-height: 1.4; } td.mainc .ms.first { font-weight: 600; } td.mainc .cmp { font-weight: 400; color: var(--muted); }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 22px; font-size: 13px; }
   .tbtn { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
-  .tbtn:hover { border-color: var(--muted); }
+  
   .tpick { color: var(--muted); } .tpick select { font: inherit; margin-left: 4px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
-  .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; } .homelnk:hover { color: var(--fg); }
+  .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; } 
   .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   th small { display: block; font-weight: 400; font-size: .85em; color: var(--muted); }
   td.fbc { min-width: 220px; font-size: 12.5px; } td.fbc .lbl { color: var(--muted); }
@@ -101,7 +108,7 @@
       <a class="homelnk" href="index.html">← Home</a>
       <label class="tbtn">Load data files<input type="file" id="file-input" accept=".csv,text/csv" multiple hidden></label>
       <label id="pick-wrap" class="tpick" hidden>Participant <select id="pick"></select></label>
-      <button type="button" id="fake-btn" class="fakebtn" title="Creates 20 example participants with made-up scores, to show how the dashboard works. Nothing is saved.">Example data</button>
+      <button type="button" id="fake-btn" class="fakebtn" title="Creates 4 example participants with made-up scores, to show how the dashboard works. Nothing is saved.">Example data</button>
     </div>
     <p class="eyebrow">Cognitive test results</p>
     <h1 data-bind="participant">—</h1>
@@ -142,27 +149,19 @@
 
   <section>
     <h2>Detail by test</h2>
-    <div class="tablewrap">
+    <div class="tablewrap wide">
       <table>
         <thead><tr>
           <th>Test</th><th>Domain</th><th>Counts as success</th>
           <th class="num">Successes</th><th class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words, puzzles)</span></th><th class="num">Success %</th><th class="num cmpcol">Group<br>success %</th><th class="num">Median RT (ms)</th><th class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
                   <th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th>
+                  <th class="fbcol">Participant feedback<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(ratings 1–5)</span></th><th class="fbcol">Feedback comments</th>
         </tr></thead>
         <tbody id="table-body"></tbody>
       </table>
     </div>
   </section>
 
-  <section id="fb-section" hidden>
-    <h2>Participant feedback</h2>
-    <p class="sub">Answers given after each test. Ratings: 1 = very easy / not at all engaging, 5 = very difficult / very engaging.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Test</th><th class="num">Difficulty<br><small>(1–5)</small></th><th class="num cmpcol">Group<br><small>difficulty</small></th>
-        <th class="num">Engagement<br><small>(1–5)</small></th><th class="num cmpcol">Group<br><small>engagement</small></th>
-        <th>Done before?</th><th class="cmpcol">Group<br><small>done before</small></th><th>Comments</th></tr></thead>
-      <tbody id="fb-body"></tbody></table></div>
-  </section>
 
   <details>
     <summary>How success is defined for each test</summary>
@@ -173,7 +172,8 @@
       <li>Group success %: mean of the participants&#39; success rates.</li>
       <li>Group median RT: mean of the participants&#39; median RTs.</li>
       <li>Main scores: the scores each test&#39;s comment in the battery names (e.g. stop-signal RT, span, learning score); the first one, in bold, is the main measure. Group values (in brackets) are means across the group.</li>
-      <li>Chart: the dotted line marks the group mean.</li>
+      <li>Participant feedback: answers given after each test (1 = very easy / not at all engaging / not at all enjoyable, 5 = very difficult / very engaging / very enjoyable), with the group mean in brackets; for “Done before”, the bracket shows the % of the group who said yes. Simple and choice reaction time share one answer, as do word recall and word recognition.</li>
+      <li>Chart: the number at the end of each bar is the participant’s success %; the dotted line and the grey “group” number show the group mean.</li>
       <li>Stop signal: successful go responses and successful stops, counted together.</li>
       <li>Tower of Hanoi and Tower of London: puzzles solved.</li>
       <li>Trail making: parts A and B completed.</li>
@@ -432,7 +432,8 @@ function renderChart(scores) {
   let maxL = 0;
   rows.forEach((r) => { const t = svgEl('text', {class: 'lab'}, svg); t.textContent = r.test; maxL = Math.max(maxL, t.getComputedTextLength()); t.remove(); });
   // Narrow screens: test name sits above its bar, so the bar can use the full width.
-  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = 42;
+  const hasG = rows.some((r) => r.groupMean != null);
+  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = hasG ? 118 : 42;
   const x = (v) => left + (W - right - left) * v / 100;
   const band = narrow ? 18 : rowH * 0.78, yOf = (i) => top + i * rowH + (narrow ? rowH - band - 3 : (rowH - band) / 2);
 
@@ -443,8 +444,6 @@ function renderChart(scores) {
     tx.textContent = t + '%';
   });
 
-  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
-
   rows.forEach((r, i) => {
     const yc = yOf(i) + band / 2;
     const lab = narrow ? svgEl('text', {class: 'lab', x: 0, y: yOf(i) - 4}, svg)
@@ -452,26 +451,16 @@ function renderChart(scores) {
     lab.textContent = r.test;
     svgEl('rect', {x: x(0), y: yOf(i), width: Math.max(1, x(r.rate) - x(0)), height: band, rx: 2, style: `fill:${colorOf(r.domain)}`}, svg);
     if (r.groupMean != null) svgEl('line', {class: 'gmean', x1: x(r.groupMean), x2: x(r.groupMean), y1: yOf(i) - 3, y2: yOf(i) + band + 3}, svg);
-    const val = svgEl('text', {class: 'val', x: x(Math.max(r.rate, r.groupMean ?? 0)) + 5, y: yc, dy: '0.35em'}, svg); val.textContent = r.rate + '%';
-    const hit = svgEl('rect', {x: 0, y: top + i * rowH, width: W, height: rowH, fill: 'transparent'}, svg);
-    hit.addEventListener('pointermove', (ev) => {
-      tip.replaceChildren();
-      const b = document.createElement('b'); b.textContent = `${r.test} · ${r.rate}%`;
-      const l1 = document.createElement('div'); l1.textContent = `${r.correct} of ${r.total} · ${r.domain}`;
-      const l2 = document.createElement('div'); l2.textContent = r.measure + (r.median_rt != null ? ` · median ${r.median_rt} ms` : '');
-      tip.append(b, l1, l2);
-      if (r.groupMean != null) { const l3 = document.createElement('div');
-        l3.textContent = `Group mean ${r.groupMean}%` + (r.groupRt != null ? ` · group median RT ${r.groupRt} ms` : ''); tip.append(l3); } tip.hidden = false;
-      const box = el.getBoundingClientRect(), mx = ev.clientX - box.left, my = ev.clientY - box.top;
-      tip.style.left = Math.max(0, Math.min(mx + 12, el.clientWidth - tip.offsetWidth)) + 'px';
-      tip.style.top = Math.max(0, my - tip.offsetHeight - 8) + 'px';
-    });
-    hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+    // Participant value right at the end of the bar; group value (if any) after it, muted. A halo keeps text readable over the dashed line.
+    const val = svgEl('text', {class: 'val', x: x(r.rate) + 5, y: yc, dy: '0.35em'}, svg);
+    const pv = svgEl('tspan', {}, val); pv.textContent = r.rate + '%';
+    if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `group ${r.groupMean}%`; }
   });
 }
 
-function renderTable(scores) {
+function renderTable(scores, trials) {
   const tb = document.getElementById('table-body');
+  const fbBy = Object.fromEntries(feedbackOf(trials || []).map((f) => [f.task, f]));
   tb.replaceChildren();
   const order = (d) => DOMAINS.indexOf(d);
   [...scores].sort((a, b) => order(a.domain) - order(b.domain) || b.rate - a.rate).forEach((r) => {
@@ -491,8 +480,25 @@ function renderTable(scores) {
         const a = document.createElement('span'); a.textContent = `${m.name}: ${m.value}${u(m)}`; line.append(a);
         if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group ${m.group}${u(m)})`; line.append(g); }
         td.append(line); }); }
+    feedbackCells(tr, r, fbBy);
   });
   document.getElementById('gnote').hidden = GROUP.n >= 2;
+}
+// Participant feedback per test (asked once per test: Simple + Choice RT share one answer, so do Word recall + Word recognition)
+const FB_TASK = {'Simple reaction time': 'simple_choice_reaction_time', 'Choice reaction time': 'simple_choice_reaction_time', 'Word recall': 'rey_avlt_delayed', 'Word recognition': 'rey_avlt_delayed'};
+const fbTaskOf = (test) => FB_TASK[test] || Object.keys(TASK_TITLE).find((k) => TASK_TITLE[k] === test);
+function feedbackCells(tr, r, fbBy) {
+  const f = fbBy[fbTaskOf(r.test)], on = GROUP.n >= 2, g = (GROUP.feedback || {})[fbTaskOf(r.test)] || {d: [], e: [], j: [], b: []};
+  const avg = (v) => v.length ? (Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10).toFixed(1) : '—';
+  const td = tr.insertCell(); td.className = 'mainc fbcol';
+  if (!f) td.textContent = '—';
+  else [['Difficulty', f.difficulty, avg(g.d)], ['Engagement', f.engagement, avg(g.e)], ['Enjoyment', f.enjoyment, avg(g.j)],
+        ['Done before', f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—', g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '%' : '—']]
+    .forEach(([name, v, gv]) => { const line = document.createElement('div'); line.className = 'ms';
+      const a = document.createElement('span'); a.textContent = `${name}: ${v ?? '—'}`; line.append(a);
+      if (on) { const s2 = document.createElement('span'); s2.className = 'cmp'; s2.textContent = ` (group ${gv})`; line.append(s2); }
+      td.append(line); });
+  const tc = tr.insertCell(); tc.className = 'fbc fbcol'; tc.textContent = f && f.comments ? f.comments : '—';
 }
 
 
@@ -500,7 +506,7 @@ function renderTable(scores) {
 let fakeCount = 0;
 function makeFakeSession() {
   fakeCount++;
-  const pid = 'Example ' + String(fakeCount).padStart(2, '0');
+  const pid = String(fakeCount).padStart(2, '0');
   const sid = 'demo' + Date.now().toString().slice(-6) + '-' + fakeCount;
   const skill = Math.random() * 0.6 - 0.3;          // participant-level ability shift
   const speed = 0.85 + Math.random() * 0.35;        // participant-level RT multiplier
@@ -584,8 +590,8 @@ function makeFakeSession() {
    ['posner_cueing', 2, 2], ['eriksen_flanker', 2, 3], ['go_no_go', 2, 3], ['stop_signal', 4, 3], ['digit_span', 3, 3], ['n_back', 4, 3], ['corsi_block_tapping', 3, 4],
    ['card_sorting_wcst64', 4, 4], ['trail_making', 3, 4], ['tower_of_hanoi', 3, 4], ['tower_of_london', 3, 4], ['iowa_gambling_task', 3, 4], ['rey_avlt_delayed', 4, 3]]
     .forEach(([task, d, e]) => { const before = R() < (task === 'stroop' || task === 'trail_making' ? 0.3 : 0.08), cl = (v) => Math.max(1, Math.min(5, Math.round(v + gauss() * 0.8)));
-      add(task, {block: 'feedback', condition: 'feedback', feedback_difficulty_1to5: cl(d), feedback_engagement_1to5: cl(e), feedback_done_before: before ? 'yes' : 'no',
-        feedback_done_before_details: before ? 'In a psychology class' : '', feedback_comments: TIPS[Math.floor(R() * TIPS.length)]}); });
+      add(task, {block: 'feedback', condition: 'feedback', feedback_difficulty_1to5: cl(d), feedback_engagement_1to5: cl(e), feedback_enjoyment_1to5: cl(e - 0.3), feedback_done_before: before ? 'yes' : 'no',
+        feedback_comments: before ? 'Did it before in a psychology class.' : TIPS[Math.floor(R() * TIPS.length)]}); });
   [['battery_version', 'example data'], ['fake_data', '1'], ['quick_check_mode', '0']].forEach(([k, v]) =>
     rows.push({participant_id: pid, session_id: sid, task: 'session_info', block: 'info', info_item: k, info_value: v}));
   return rows;
@@ -597,22 +603,8 @@ const TASK_TITLE = { simple_choice_reaction_time: 'Simple & choice reaction time
   digit_span: 'Digit span', n_back: '2-back', corsi_block_tapping: 'Corsi block tapping', card_sorting_wcst64: 'Card sorting (WCST)', trail_making: 'Trail making',
   tower_of_hanoi: 'Tower of Hanoi', tower_of_london: 'Tower of London', iowa_gambling_task: 'Iowa gambling task', rey_avlt_delayed: 'Rey word list', rey_avlt: 'Rey word list' };
 const feedbackOf = (trials) => trials.filter((r) => r.block === 'feedback').map((r) => ({
-  task: r.task, test: TASK_TITLE[r.task] || r.task, difficulty: num(r.feedback_difficulty_1to5), engagement: num(r.feedback_engagement_1to5),
+  task: r.task, test: TASK_TITLE[r.task] || r.task, difficulty: num(r.feedback_difficulty_1to5), engagement: num(r.feedback_engagement_1to5), enjoyment: num(r.feedback_enjoyment_1to5),
   before: r.feedback_done_before || '', details: r.feedback_done_before_details || '', comments: r.feedback_comments || '' }));
-function renderFeedback(trials) {
-  const fb = feedbackOf(trials), sec = document.getElementById('fb-section'), tb = document.getElementById('fb-body');
-  sec.hidden = !fb.length; tb.replaceChildren(); if (!fb.length) return;
-  const on = GROUP.n >= 2, G = GROUP.feedback || {}, avg = (v) => v.length ? (Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10).toFixed(1) : '—';
-  fb.forEach((f) => {
-    const tr = tb.insertRow(), cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; return td; }, g = G[f.task] || {d: [], e: [], b: []};
-    cell(f.test); cell(f.difficulty ?? '—', 'num'); cell(on ? avg(g.d) : '—', 'num cmp');
-    cell(f.engagement ?? '—', 'num'); cell(on ? avg(g.e) : '—', 'num cmp');
-    cell(f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—'); cell(!on ? '—' : g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '% yes' : '—', 'cmp');
-    const td = cell('', 'fbc'), line = (lbl, txt) => { if (!txt) return; const d = document.createElement('div'), l = document.createElement('span');
-      l.className = 'lbl'; l.textContent = lbl + ': '; d.append(l, document.createTextNode(txt)); td.append(d); };
-    line('Done before', f.details); line('Thoughts', f.comments); if (!f.details && !f.comments) td.textContent = '—';
-  });
-}
 const SESSIONS = new Map();   // key "participant · session" -> rows
 const isFake = (rows) => rows.some((r) => r.info_item === 'fake_data' && r.info_value === '1');
 // Group: all loaded sessions of the same kind, this one included: real with real (same battery version and
@@ -627,8 +619,8 @@ function groupScores(key) {
     const sc = scoreTests(rows); if (!sc.length) continue;
     sc.forEach((r) => { (rates[r.test] = rates[r.test] || []).push(r.rate); if (r.median_rt != null) (rts[r.test] = rts[r.test] || []).push(r.median_rt); });
     Object.entries(mainScores(rows)).forEach(([t, list]) => list.forEach((m) => { const k = t + '|' + m.name; (mains[k] = mains[k] || []).push(m.value); }));
-    feedbackOf(rows).forEach((f) => { const g = fbG[f.task] = fbG[f.task] || {d: [], e: [], b: []};
-      if (f.difficulty != null) g.d.push(f.difficulty); if (f.engagement != null) g.e.push(f.engagement); if (f.before) g.b.push(f.before); });
+    feedbackOf(rows).forEach((f) => { const g = fbG[f.task] = fbG[f.task] || {d: [], e: [], j: [], b: []};
+      if (f.difficulty != null) g.d.push(f.difficulty); if (f.engagement != null) g.e.push(f.engagement); if (f.enjoyment != null) g.j.push(f.enjoyment); if (f.before) g.b.push(f.before); });
     sums.push(summarize(sc, rows));
   }
   scoreTests(SESSIONS.get(key));   // restore LIST_A_WORDS for the shown session
@@ -654,7 +646,7 @@ function showSession(key) {
     const sum = summarize(scores, trials);
     renderSummary(sum); renderGroupTiles(on);
     renderLegend(); renderChart(scores);
-    renderTable(scores); renderFeedback(trials);
+    renderTable(scores, trials);
     errEl.hidden = true; document.body.classList.remove('empty');
   } catch (e) {
     errEl.textContent = (/^Participant /.test(e.message) ? '' : 'Could not read the data: ') + e.message;
@@ -708,7 +700,7 @@ if (/[?#&]demo\b/.test(location.search + location.hash)) setTimeout(() => docume
 document.getElementById('file-input').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
 document.getElementById('fake-btn').addEventListener('click', () => {
   let first;
-  for (let i = 0; i < 20; i++) { const rows = makeFakeSession(), k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); first = first || k; }
+  for (let i = 0; i < 4; i++) { const rows = makeFakeSession(), k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); first = first || k; }
   refreshSessions(first);   // show the first example participant
 });
 document.getElementById('pick').addEventListener('change', (e) => showSession(e.target.value));
