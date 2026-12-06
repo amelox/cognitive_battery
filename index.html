@@ -39,15 +39,14 @@ h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:bala
 .htitle{margin:0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:clamp(44px,6vw,64px);line-height:1.05;letter-spacing:-.01em}
 .hintro{font-size:15.5px;color:var(--mute);max-width:480px;margin:18px 0 0;line-height:1.6}
 .homebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:480px}
-.hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
 .hb b{font-size:17px;font-weight:600}.hb .hd{font-size:13px;font-style:italic;line-height:1.4;margin-top:6px;max-width:26ch;text-wrap:pretty}.hb span{font-size:14px;color:var(--mute)}
-.hb:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 4px 14px light-dark(#0b6e6914,#0006)}
 .hb.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}.hb.pri span{color:var(--accink);opacity:.85}
 .hb:focus-visible,.hadv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hadv{margin-top:16px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
 .hvtag{margin:-6px 0 12px;font-size:12px;color:var(--mute)}
-.hadv:hover{color:var(--ink)}
-.hex{display:block;text-decoration:none;margin-top:2px}.hadv span{display:inline-block;transition:transform .15s}.hadv:hover span{transform:translateX(3px)}
+
+.hex{display:block;text-decoration:none;margin-top:2px}.hadv span{display:inline-block;transition:transform .15s}
 .hlogo{justify-self:center;width:min(100%,240px);aspect-ratio:1;color:light-dark(#6b7076,#9aa0a6)}
 .hlogo svg{display:block;width:100%;height:100%}
 .hlogo img{max-width:100%;max-height:100%;object-fit:contain}
@@ -64,6 +63,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);borde
 .rs{background:#fff3a3;color:#15171a;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px}
 .chk .rs{min-width:8.5em;text-wrap:balance}
 .field input[type=radio]{flex-shrink:0}
+.ivf{grid-column:1/-1}.ivf label{white-space:nowrap}
 .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;padding:20px 0;border-block:2px solid var(--ink)}
 .field>span,.field legend{display:block;font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
 fieldset{border:0;margin:0;padding:0}
@@ -72,12 +72,12 @@ input[type=text],input:not([type]),input[type=number]{font:inherit;font-size:16p
 #pid{width:100%;max-width:260px}
 #ivs{width:84px;min-height:36px;padding:4px 8px}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--acc);margin:0}
-.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);grid-column:1/-1}.chk>input{flex-shrink:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}.tools-end{margin:20px 0 4px}.tools{gap:6px}.tools button{padding:0 11px}
 .tools button.on{background:light-dark(#dcf1ee,#11403c);border-color:var(--acc);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
 button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--mute)}
+
 .primary{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
 .primary:disabled{opacity:.45;cursor:not-allowed}
 .row,.colhead{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:16px;align-items:start}
@@ -118,7 +118,30 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{display:flex;align-items:center;gap:8px;border:1px solid #45484c;border-radius:8px;padding:8px 12px;min-height:44px;background:#26282b;cursor:pointer}
 .opts label:has(input:checked){border-color:#3cc3b8;background:#123b38}
-.fbscale label{min-width:56px;justify-content:center}.fbsub{margin-top:12px;font-weight:400}.qf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;resize:vertical}
+.fbf{max-width:640px;padding-top:56px}.fbf h1{margin-bottom:22px}
+.fbeye{margin:0 0 6px;color:#a7abb0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fbq{margin:0 0 18px}.fbq .ql{margin-bottom:10px}.fbq.miss .ql{color:#ff6b60}.fbq.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
+.lk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,480px);row-gap:2px}
+.lkline{position:absolute;left:10%;right:10%;top:15px;height:2px;background:#45484c}
+.lk label{display:grid;justify-items:center;gap:6px;cursor:pointer;position:relative;padding-bottom:2px}
+.lk input{position:absolute;opacity:0;pointer-events:none}
+.lk .dot{width:28px;height:28px;border-radius:50%;border:2px solid #8a8f94;background:#1f2124;box-sizing:border-box}
+.lk label span{font-size:15px;color:#a7abb0}
+.lk label:has(input:checked) .dot{background:#3cc3b8;border-color:#3cc3b8;box-shadow:inset 0 0 0 4px #1f2124}
+.lk label:has(input:checked) span{color:#eee;font-weight:700}
+.lk label:has(input:focus-visible) .dot{outline:2px solid #3cc3b8;outline-offset:3px}
+.lk em{font-style:normal;font-size:14px;color:#a7abb0;text-align:center;line-height:1.25;white-space:nowrap}.lklo{grid-column:1}.lkhi{grid-column:5}
+.fbrow{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;gap:12px}.fba{font-size:14px;color:#a7abb0;line-height:1.25}.fbrow .fba:first-child{text-align:right;min-width:5.5em}
+.fbseg{display:inline-flex;border:1px solid #45484c;border-radius:10px;overflow:hidden;background:#26282b}
+.fbseg label{cursor:pointer;position:relative}.fbseg label+label{border-left:1px solid #45484c}
+.fbseg input{position:absolute;opacity:0;pointer-events:none}
+.fbseg span{display:flex;align-items:center;justify-content:center;min-width:52px;height:46px;font-size:17px;font-weight:600;color:#d7dadd}
+.fbyn span{min-width:84px}
+.fbseg label:has(input:checked){background:#3cc3b8}.fbseg label:has(input:checked) span{color:#062a28}
+.fbseg label:has(input:focus-visible){outline:2px solid #3cc3b8;outline-offset:-4px}
+.fbf textarea{margin-top:0}.fbf textarea::placeholder{color:#6f7479}
+.fbend{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}.fbend .qerr{margin:0}.fbend .qgo{margin:0 0 0 auto}
+.qf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;resize:vertical}
 .kss{display:grid}.kss b{display:inline-block;width:1.4em}
 .qf input[type=number],.qf input[type=text],.qf select{background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;min-height:44px}
 .qf input[type=number]{width:120px}.qf input[type=text]{width:min(100%,360px)}
@@ -143,17 +166,17 @@ body.running.mouse{cursor:default}
 .corsi{position:relative;width:min(90vw,calc(78vh*1.3));aspect-ratio:1.3;background:#2a2c30;border-radius:10px}
 .cb{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);background:#3a6bd1;border-radius:6px}
 .cb.lit{background:#ffd60a}
-.cmsg{text-align:center;margin-top:14px;font-size:20px;color:#c9ccd0;min-height:30px}
+.cmsg{text-align:center;margin-top:14px;font-size:20px;color:#c9ccd0;height:48px;display:flex;align-items:center;justify-content:center}
 .tmt{width:min(96vw,calc(88vh*1.47));height:auto;display:block}
 .tmt circle{fill:#2b2d30;stroke:#e6e6e6;stroke-width:3}.tmt .done circle{fill:#1f6f43;stroke:#30d158}.tmt .err circle{fill:#9b1c1c;stroke:#ff453a}
 .tmt text{fill:#fff;font:600 24px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .tmt text.lab{font-size:16px;fill:#a7abb0}
 .pegwrap{display:grid;justify-items:center;width:min(94vw,900px)}
 .pg{width:100%;height:auto;display:block}.pg.small{width:46%}
-.glabel{font-size:16px;color:#a7abb0;margin-top:6px}
+.glabel{font-size:16px;color:#a7abb0;margin-top:6px}.glabel.g2{margin-top:min(5vh,40px);padding-top:min(3vh,22px);border-top:1px solid #3a3d41;width:min(60%,420px);text-align:center}
 .pinfo{font-size:20px;margin-top:10px;color:#e6e6e6}.pmsg{color:#ffcc00;margin-left:16px}
 .wrow{display:flex;gap:min(3vw,28px);justify-content:center}
-.wkey{border-radius:10px;padding:4px}.wkey:hover{outline:3px solid #9aa0a6}
+.wkey{border-radius:10px;padding:4px}
 .wrow svg,.wresp svg{width:min(16vw,125px);height:auto;display:block}
 .wresp{margin-top:min(7vh,56px);display:flex;justify-content:center}
 .money{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:22px;margin-bottom:34px;justify-content:center;font-variant-numeric:tabular-nums}
@@ -216,10 +239,13 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 #results td{padding:6px 8px;border-bottom:1px solid var(--dline);vertical-align:top}
 #results .num{text-align:right}#results .low{color:var(--dbad);font-weight:600}#results th small{display:block;font-weight:400;font-size:.85em}
 #results details{font-size:13px;color:var(--dmut)}#results summary{cursor:pointer;color:var(--dfg)}
+.fsbox{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;text-align:center;background:#2b2410;border:1px solid #e8a33d;border-radius:12px;padding:16px 22px;color:#f1e3c4;font:15px system-ui,sans-serif;max-width:min(92vw,560px);z-index:5}
+.fsbox b{font-size:18px;color:#ffd38a}.fsbox div{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.fsbox button{font:inherit;min-height:40px;padding:0 16px;border-radius:8px;cursor:pointer}.fsgo{background:#e8a33d;color:#2b2410;border:0;font-weight:700}.fsno{background:none;color:#c9b48a;border:1px solid #6b5a33}
 .homex{position:fixed;left:18px;top:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;cursor:pointer;min-height:32px;padding:0 6px}
-.homex:hover{color:#c9ccd0}.homex.sure{color:#e8a33d}
+.homex.sure{color:#e8a33d}
 .rlink{position:fixed;right:18px;bottom:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;text-decoration:underline dotted;cursor:pointer;min-height:32px;padding:0 6px}
-.rlink:hover,.rlink:focus-visible{color:#c9ccd0}
+.rlink:focus-visible{color:#c9ccd0}
 .rpanel{max-width:760px;width:100%;padding:40px 20px 60px;text-align:left;cursor:auto;font-size:16px}
 .rpanel h1{font-size:32px;margin:0 0 4px}.rpanel h2{font-size:19px;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid #45484c}
 .rsub{color:#a7abb0;margin:0}.rhint{display:block;color:#a7abb0;font-size:14px;margin:0 0 10px}
@@ -265,16 +291,17 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 
   <section class="panel">
     <label class="field"><span>Participant ID</span><input id="pid" autocomplete="off" spellcheck="false" placeholder="e.g. P001"></label>
-    <fieldset class="field"><legend>Interval between tests</legend>
+    <fieldset class="field ivf"><legend>Interval between tests</legend>
       <label><input type="radio" name="iv" value="self" checked><span>Self-paced: participant presses the spacebar to start next test</span></label>
       <label><input type="radio" name="iv" value="timed"><span>Timed: next test starts after <input id="ivs" type="number" value="30" min="3" max="600"> s</span></label>
     </fieldset>
     <label class="chk"><input type="checkbox" id="quick"> <mark class="rs">Quick check mode</mark> shortened tasks, for trying out the setup (not for real data)</label>
-    <label class="chk"><input type="checkbox" id="elOn" checked> <mark class="rs">Eligibility screen</mark> 5 yes/no questions which match the eligibility criteria in the ethics application; ends the session if the participant is not eligible</label>
-    <label class="chk"><input type="checkbox" id="qOn"> <mark class="rs">Pre-session questionnaire</mark> filled in by the participant after the eligibility screen, before the tests</label>
+    <label class="chk"><input type="checkbox" id="elOn" checked> <mark class="rs">Eligibility screen</mark> matches the eligibility criteria in the ethics application; ends the session if the participant is not eligible</label>
+    <label class="chk"><input type="checkbox" id="preDone" checked> <mark class="rs">Pre-session questionnaire already completed</mark> age, education, handedness, language, health…; if unticked, the participant fills it in here, before the tests</label>
+    <label class="chk"><input type="checkbox" id="qOn" checked> <mark class="rs">Questions about today</mark> sleep, caffeine, alertness…; answered by the participant after the eligibility screen, before the tests</label>
     <fieldset class="chk qver"><legend>Questionnaire version</legend>
-      <label><input type="radio" name="qv" value="adult" disabled checked><span>Adult (18+)</span></label>
-      <label><input type="radio" name="qv" value="teen" disabled><span>Adolescent (13–17)</span></label>
+      <label><input type="radio" name="qv" value="adult" checked><span>Adult (18+)</span></label>
+      <label><input type="radio" name="qv" value="teen"><span>Adolescent (13–17)</span></label>
     </fieldset>
     <label class="chk"><input type="checkbox" id="fbOn" checked> <mark class="rs">Ask for feedback after each test</mark> difficulty, engagement, done before, comments</label>
     <label class="chk"><input type="checkbox" id="ravltVis"> Rey word list: shows the words on screen instead of reading them aloud (if computer has no speakers or if no English voice is installed)</label>
@@ -333,6 +360,12 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
                       optional eligibility screen (5 yes/no criteria from the ethics application; only eligible yes/no is saved);
                       "Home" link on the main instructions screen (real sessions: click twice, data so far is saved);
                       results after a session open in the dashboard (same layout; group columns fill in when several files are loaded);
+                      pre-session questionnaire can be done beforehand (researcher ticks it; the battery then asks only questions about today);
+                      towers: clearer gap between Goal and Your board, 0.8 s between problems (message if not solved);
+                      IGT: 1.2 s after every card (was 2 s after a loss); WCST: layout no longer jumps when Right/Wrong appears;
+                      full-screen check on every instruction screen (go full screen, or continue without: recorded);
+                      feedback page redesigned (one row per rating, "how enjoyable" added, one comment box);
+                      gender "prefer to self-describe" removed; "which video games" text box added;
                       adult questionnaire age limited to 18–40; questionnaire: "tests done before" removed (asked after each test),
                       health list keeps only conditions compatible with eligibility; long demo includes eligibility + questionnaire; both demos run the tests in a random order; saves through Claude's downloads when run as a Claude artifact; wording of descriptions, comments and instructions.
    v1.5 (5 Dec 2026): home page with short demo, long demo and advanced (researcher setup); demo sessions labelled in the data.
@@ -413,7 +446,7 @@ const TASKS = [
    introduced:[{label:'Wechsler (1939)', q:'Wechsler 1939 the measurement of adult intelligence'}],
    mostCited:[{label:'Wechsler (1997)', q:'Wechsler 1997 WAIS-III administration and scoring manual'},{label:'Wechsler (2008)', q:'Wechsler 2008 WAIS-IV technical and interpretive manual'}],
    comments:'Original study (WAIS, in Wechsler, 1955): need to draw the matching symbol in an empty box under each digit. Here, computerised version: press the number key (1–9, top row or number pad) that goes with the symbol shown. 6 practice items (with feedback) + variable number of test items. Goal: identify as many symbols as possible in 90 s (test stops after 90 s; score = number of symbols correctly matched). Digit–symbol key and order of test items fixed and the same for all participants, while practice item order is random.',
-   instructions:'<p>At the top of the screen is a key that pairs each number <b>1–9</b> with a symbol. It stays on screen throughout.</p><p>A symbol will appear in the middle. Press the <b>number key</b> that goes with it, as fast and accurately as you can. A new symbol appears straight away.</p><p>After a short practice, the test lasts 90 seconds.</p>',
+   instructions:'<p>The key at the top of the screen pairs each number <b>1–9</b> with a symbol.</p><p>When a symbol appears in the middle, press its <b>number key</b> as fast and accurately as you can.</p><p>There first will be a short practice. Then the test will last 90 s.</p>',
    run: runDSST },
  { id:'srtt', title:'Serial Reaction Time Task (SRTT)', category:'Processing speed', minutes:7,
    desc:'Press the key under whichever of four boxes lights up. Unbeknown to participants, the positions mostly follow a repeating sequence. Measures implicit motor sequence learning.',
@@ -592,7 +625,12 @@ document.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
 });
 $('#pid').addEventListener('input', updateFoot);
 $('#lsHelpBtn').addEventListener('click', () => { const h = $('#lsHelp'), open = h.hidden; h.hidden = !open; $('#lsHelpBtn').setAttribute('aria-expanded', open ? 'true' : 'false'); });
-$('#qOn').addEventListener('change', () => document.querySelectorAll('input[name=qv]').forEach(r => r.disabled = !$('#qOn').checked));
+function syncQ(){                  // not completed beforehand -> full questionnaire here (it includes the "today" questions)
+  const pre = $('#preDone').checked;
+  if (!pre) $('#qOn').checked = true; $('#qOn').disabled = !pre;
+  document.querySelectorAll('input[name=qv]').forEach(r => r.disabled = pre && !$('#qOn').checked);
+}
+$('#qOn').addEventListener('change', syncQ); $('#preDone').addEventListener('change', syncQ);
 
 function sequence(){
   return rows.map((r,i)=>({r,i})).filter(x=>x.r.on)
@@ -797,8 +835,23 @@ async function screen(title, html, nav = KEYNOTE, home = false){
     S.leaveHome = true; S.aborted = true; [...cancels].forEach(c => c());
   };
   await sleep(400);                    // ignore presses carried over from the previous screen
-  await waitKey([' ']);
+  fsBox();
+  for (;;) { await waitKey([' ']); if (fsOK()) break; fsBox(); }   // instructions only go on in full screen (or if declined)
 }
+/* Full-screen check on every instruction screen. Skipped where the browser cannot go full screen (e.g. some embedded views). */
+function fsOK(){ return !document.fullscreenEnabled || !!document.fullscreenElement || !!(S && S.fsSkip); }
+function fsBox(){
+  if (fsOK() || disp.querySelector('.fsbox')) return;
+  const b = document.createElement('div'); b.className = 'fsbox';
+  b.innerHTML = `<b>Please switch to full screen</b><span>The tests are designed to use the whole screen.</span>
+    <div><button type="button" class="fsgo">Go full screen</button><button type="button" class="fsno">Continue without full screen</button></div>`;
+  disp.append(b);
+  b.querySelector('.fsgo').onclick = () => { try { document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} };
+  b.querySelector('.fsno').onclick = () => { if (S) { S.fsSkip = true;
+    S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'session', task_position:0, started:localISO(new Date()), metric:'full_screen_declined_at', value:localISO(new Date())}); }
+    b.remove(); };
+}
+document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) disp.querySelector('.fsbox')?.remove(); });
 
 async function choiceTrial(o){
   await show('<div class="fix">+</div>'); await sleep(o.fix);
@@ -1349,7 +1402,7 @@ function pegSVG(state, caps, kind, sel, small){
 async function pegProblem(o){
   const st = o.start.map(a => [...a]), goalStr = JSON.stringify(o.goal);
   let sel = null, moves = 0, viol = 0, firstMove = null, solved = false, timedOut = false;
-  const render = (msg='') => { disp.innerHTML = `<div class="pegwrap"><div class="glabel">Goal</div>${pegSVG(o.goal,o.caps,o.kind,null,true)}<div class="glabel">Your board</div>${pegSVG(st,o.caps,o.kind,sel,false)}<div class="pinfo">Moves: ${moves} &nbsp;·&nbsp; solve in ${o.minMoves} moves<span class="pmsg">${msg}</span></div></div>`; };
+  const render = (msg='') => { disp.innerHTML = `<div class="pegwrap"><div class="glabel">Goal</div>${pegSVG(o.goal,o.caps,o.kind,null,true)}<div class="glabel g2">Your board</div>${pegSVG(st,o.caps,o.kind,sel,false)}<div class="pinfo">Moves: ${moves} &nbsp;·&nbsp; solve in ${o.minMoves} moves<span class="pmsg">${msg}</span></div></div>`; };
   render(); await new Promise(r => requestAnimationFrame(r)); const t0 = performance.now();
   for (;;) {
     const left = o.timeLimit - (performance.now()-t0); if (left <= 0) { timedOut = true; break; }
@@ -1368,8 +1421,8 @@ async function pegProblem(o){
     if (JSON.stringify(st) === goalStr) { solved = true; break; }
     if (moves >= o.maxMoves) break;
   }
-  if (solved) { disp.querySelector('.pinfo').innerHTML = `<span style="color:#30d158">Solved in ${moves} moves</span>`; }
-  await sleep(solved ? 1200 : 600);
+  disp.querySelector('.pinfo').innerHTML = solved ? `<span style="color:#30d158">Solved in ${moves} moves</span>` : `<span style="color:#a7abb0">${timedOut ? 'Time is up' : 'Out of moves'}: next problem</span>`;
+  await sleep(800);
   return { solved: solved?1:0, moves, perfect: solved && moves === o.minMoves ? 1 : 0, violations: viol, planning_ms: firstMove ?? '', total_ms: Math.round(performance.now()-t0), timed_out: timedOut?1:0 };
 }
 function pegSummary(rows){
@@ -1514,7 +1567,7 @@ async function runIGT(ctx){
       draw(`<span style="color:#5ee08a">You won $${win}</span>${loss?`<br><span style="color:#ff6b60">but you lost $${loss.toLocaleString('en-US')}</span>`:''}`, d);
       const row = {block:'test', trial:i, condition:d, stimulus:`card ${used[d]} of deck ${d}`, gain:win, loss, net:win-loss, total_money:money, rt_ms:Math.round(c.t-on)};
       ctx.record(row); rows.push(row);
-      await sleep(loss ? 2000 : 1400);
+      await sleep(1200);                                   // same pause after wins and losses
     }
     const out = { final_money: money, net_gain: money-2000 };
     for (const d of 'ABCD') out[`deck_${d}_choices`] = rows.filter(r=>r.condition===d).length;
@@ -1640,12 +1693,11 @@ async function runRAVLTDelayed(ctx){
 /* ============ PRE-SESSION QUESTIONNAIRE ============ */
 const SCALE5 = ['Always right','Usually right','Both equally','Usually left','Always left'];
 const KSS = ['Extremely alert','Very alert','Alert','Rather alert','Neither alert nor sleepy','Some signs of sleepiness','Sleepy, but no effort to keep awake','Sleepy, some effort to keep awake','Very sleepy, great effort to keep awake, fighting sleep'];
-function questions(seq, soundCheck, teen){
+function questions(seq, soundCheck, teen, todayOnly){
   const Q = [
     {h:'About you'},
     {id:'age', label:'Age (years)', type:'number', min: teen?13:18, max: teen?17:40, req:true},
-    {id:'gender', label:'Gender', type:'radio', opts: teen ? ['Girl','Boy','Non-binary','Prefer to self-describe','Prefer not to say'] : ['Woman','Man','Non-binary','Prefer to self-describe','Prefer not to say'], req:true},
-    {id:'gender_self_described', label:'If you prefer to self-describe, please do so here', type:'text'},
+    {id:'gender', label:'Gender', type:'radio', opts: teen ? ['Girl','Boy','Non-binary','Prefer not to say'] : ['Woman','Man','Non-binary','Prefer not to say'], req:true},
     ...(teen ? [
       {id:'school_year', label:'Which school year are you in?', type:'select', opts:['Year 8','Year 9','Year 10','Year 11','Year 12','Year 13','College / sixth form (other)','Not in school','Other'], req:true},
       {id:'school_support', label:'Do you get extra support at school with learning (for example for dyslexia)?', type:'radio', opts:['No','Yes','Not sure','Prefer not to say']}
@@ -1676,8 +1728,13 @@ function questions(seq, soundCheck, teen){
     ...(teen ? [] : [{id:'recreational_drugs_24h', label:'Have you used recreational drugs in the last 24 hours?', type:'radio', opts:['No','Yes','Prefer not to say']}]),
     {h:'Experience'},
     {id:'typing_skill', label:'How would you describe your typing on a computer keyboard?', type:'radio', opts:['Slow','Average','Fast'], req:true},
-    {id:'video_games_h_week', label:'How many hours a week do you play video games?', type:'radio', opts:['None','Less than 1','1–5','5–10','More than 10'], req:true}
+    {id:'video_games_h_week', label:'How many hours a week do you play video games?', type:'radio', opts:['None','Less than 1','1–5','5–10','More than 10'], req:true},
+    {id:'video_games_which', label:'If you play, which video games do you play?', type:'text'}
   ];
+  if (todayOnly) {                  // pre-session questionnaire done beforehand: keep only today's state (and the sound check)
+    const a = Q.findIndex(q => q.h === 'Today'), b = Q.findIndex(q => q.h && q.h.startsWith('Health'));
+    return [...Q.slice(a, b), ...Q.filter(q => q.id === 'recreational_drugs_24h'), ...Q.filter(q => q.type === 'sound')];
+  }
   return Q;
 }
 function qHTML(q){
@@ -1695,29 +1752,34 @@ function qHTML(q){
 /* Short feedback form after each test (difficulty, engagement, done before, comments). Saved as one row per test, block = feedback. */
 function testFeedback(T, ctx){
   const title = T.id === 'ravlt_delayed' ? 'Rey Auditory Verbal Learning Test' : T.title;
-  const scale = (name, lo, hi) => `<div class="opts fbscale">${[1,2,3,4,5].map(v => `<label><input type="radio" name="${name}" value="${v}"> ${v}</label>`).join('')}</div>
-    <span class="qhint">1 = ${lo} · 5 = ${hi}</span>`;
+  // One row per rating: question, then "low anchor [1][2][3][4][5] high anchor"
+  const scale = (q, name, label, lo, hi) => `<div class="fbq" data-q="${q}"><span class="ql">${label}</span>
+    <div class="lk"><i class="lkline"></i>${[1,2,3,4,5].map(v => `<label><input type="radio" name="${name}" value="${v}"><b class="dot"></b><span>${v}</span></label>`).join('')}
+      <em class="lklo">${lo}</em><em class="lkhi">${hi}</em></div></div>`;
   S.running = false; document.body.classList.remove('running'); legend('');
   $('#stage').classList.add('form');
-  disp.innerHTML = `<form class="qf" novalidate><h1>Thank you!</h1><p class="qnote">A few quick questions about the test you just did: <b>${esc(title)}</b>.</p>
-    <div class="q" data-q="d"><span class="ql">How difficult did you find this test?</span>${scale('fb_d', 'very easy', 'very difficult')}</div>
-    <div class="q" data-q="e"><span class="ql">How engaging did you find this test?</span>${scale('fb_e', 'not at all engaging', 'very engaging')}</div>
-    <div class="q" data-q="b"><span class="ql">Have you done this test before?</span><div class="opts"><label><input type="radio" name="fb_b" value="yes"> Yes</label><label><input type="radio" name="fb_b" value="no"> No</label></div>
-      <label class="ql fbsub">More information <i>(optional)</i><textarea name="fb_bi" rows="2"></textarea></label></div>
-    <div class="q"><label class="ql">Any other thoughts? <i>(optional)</i><textarea name="fb_c" rows="3"></textarea></label></div>
-    <p id="qerr" class="qerr"></p><button type="submit" class="qgo">Continue</button></form>`;
+  disp.innerHTML = `<form class="qf fbf" novalidate>
+    <p class="fbeye">Test complete · ${esc(title)}</p><h1>How was it?</h1>
+    ${scale('d', 'fb_d', 'How difficult was this test?', 'Very easy', 'Very difficult')}
+    ${scale('e', 'fb_e', 'How engaging was this test?', 'Not at all', 'Very engaging')}
+    ${scale('j', 'fb_j', 'How enjoyable was this test?', 'Not at all', 'Very enjoyable')}
+    <div class="fbq" data-q="b"><span class="ql">Have you done this test before?</span>
+      <div class="fbseg fbyn"><label><input type="radio" name="fb_b" value="yes"><span>Yes</span></label><label><input type="radio" name="fb_b" value="no"><span>No</span></label></div></div>
+    <div class="fbq"><label class="ql" for="fb_c">Anything else? <i>(optional)</i></label>
+      <textarea id="fb_c" name="fb_c" rows="2"></textarea></div>
+    <div class="fbend"><p id="qerr" class="qerr"></p><button type="submit" class="qgo">Continue</button></div></form>`;
   $('#stage').scrollTop = 0;
   const form = disp.querySelector('form');
   return new Promise(res => form.addEventListener('submit', e => {
     e.preventDefault();
     const val = n => form.querySelector(`[name="${n}"]:checked`)?.value ?? '';
     let firstMiss = null;
-    [['d','fb_d'],['e','fb_e'],['b','fb_b']].forEach(([q, n]) => { const box = form.querySelector(`[data-q="${q}"]`), miss = val(n) === '';
+    [['d','fb_d'],['e','fb_e'],['j','fb_j'],['b','fb_b']].forEach(([q, n]) => { const box = form.querySelector(`[data-q="${q}"]`), miss = val(n) === '';
       box.classList.toggle('miss', miss); if (miss && !firstMiss) firstMiss = box; });
     if (firstMiss) { $('#qerr').textContent = 'Some questions still need an answer (marked in red).'; firstMiss.scrollIntoView({block:'center'}); return; }
     const txt = n => form.querySelector(`[name="${n}"]`).value.trim().replace(/\s+/g, ' ');
-    ctx.record({ block:'feedback', trial:1, condition:'feedback', feedback_difficulty_1to5: +val('fb_d'), feedback_engagement_1to5: +val('fb_e'),
-                 feedback_done_before: val('fb_b'), feedback_done_before_details: txt('fb_bi'), feedback_comments: txt('fb_c') });
+    ctx.record({ block:'feedback', trial:1, condition:'feedback', feedback_difficulty_1to5: +val('fb_d'), feedback_engagement_1to5: +val('fb_e'), feedback_enjoyment_1to5: +val('fb_j'),
+                 feedback_done_before: val('fb_b'), feedback_comments: txt('fb_c') });
     backup();
     $('#stage').classList.remove('form'); disp.innerHTML = '';
     S.running = true; document.body.classList.add('running');
@@ -1757,17 +1819,18 @@ function eligibility(){
 function questionnaire(){
   const soundCheck = S.seq.some(t=>t.id==='ravlt') && !S.ravltVisual && !!VOICE;
   const teen = S.qVersion === 'teen';
-  const Q = questions(S.seq, soundCheck, teen);
+  const todayOnly = S.qMode === 'today';
+  const Q = questions(S.seq, soundCheck, teen, todayOnly);
   S.running = false; document.body.classList.remove('running'); legend('');
   $('#stage').classList.add('form');
-  disp.innerHTML = `<form class="qf" novalidate><h1>Before we start</h1><p class="qnote">Please answer these questions. If anything is unclear, ask the researcher.</p>${Q.map(qHTML).join('')}
+  disp.innerHTML = `<form class="qf" novalidate><h1>Before we start</h1><p class="qnote">${todayOnly ? 'A few questions about how you are today.' : 'Please answer these questions.'} If anything is unclear, ask the researcher.</p>${Q.map(qHTML).join('')}
     <p id="qerr" class="qerr"></p><button type="submit" class="qgo">Continue</button></form>`;
   $('#stage').scrollTop = 0;
   const form = disp.querySelector('form');
   form.querySelector('.sndbtn')?.addEventListener('click', () => speak('This is a sound check. Can you hear me clearly?'));
   return new Promise(res => form.addEventListener('submit', e => {
     e.preventDefault();
-    const ans = { questionnaire_version: teen ? 'adolescent 13-17' : 'adult 18+' }; let firstMiss = null;
+    const ans = { questionnaire_version: (teen ? 'adolescent 13-17' : 'adult 18+') + (todayOnly ? ', questions about today only' : '') }; let firstMiss = null;
     Q.filter(q=>q.id).forEach(q => {
       const name = `q_${q.id}`, box = form.querySelector(`[data-q="${q.id}"]`);
       let v = q.type==='check' ? [...form.querySelectorAll(`[name="${name}"]:checked`)].map(x=>x.value).join('; ')
@@ -1781,8 +1844,8 @@ function questionnaire(){
     if (firstMiss) { $('#qerr').textContent = 'Some questions still need an answer (marked in red).'; firstMiss.scrollIntoView({block:'center'}); return; }
     const pts = {'Always right':100,'Usually right':50,'Both equally':0,'Usually left':-50,'Always left':-100};
     const lq = mean(['writing','throwing','toothbrush','spoon'].map(k => pts[ans['ehi_'+k]]));
-    ans.ehi_laterality_quotient = Math.round(lq);
-    ans.ehi_handedness = lq >= 61 ? 'right' : lq <= -61 ? 'left' : 'mixed';
+    if (!todayOnly) { ans.ehi_laterality_quotient = Math.round(lq);
+    ans.ehi_handedness = lq >= 61 ? 'right' : lq <= -61 ? 'left' : 'mixed'; }
     Object.entries(ans).forEach(([metric, value]) => S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'questionnaire', task_position:0, started:localISO(new Date()), metric, value}));
     backup();
     $('#stage').classList.remove('form'); disp.innerHTML = '';
@@ -1797,7 +1860,7 @@ function sessionInfo(hz){
   const info = { battery_version: `${BATTERY_VERSION} (${BATTERY_DATE})`, demo_session: S.demo || 'no', researcher_notes_setup: S.notes,
     test_order: S.seq.map(t=>dn(t.id)).join(' > '),
     order_method: om.method,
-    ...(om.method === 'latin' ? { latin_square_participant_no: om.k, latin_square_order: `${om.row} of ${om.rows}`, latin_square_test_set: om.tests } : {}), interval: S.interval.mode==='timed' ? `timed ${S.interval.secs}s` : 'participant-paced', mouse_or_trackpad: S.pointer, feedback_after_each_test: S.feedback ? 'yes' : 'no', eligibility_screen: S.eligibility ? 'yes' : 'no',
+    ...(om.method === 'latin' ? { latin_square_participant_no: om.k, latin_square_order: `${om.row} of ${om.rows}`, latin_square_test_set: om.tests } : {}), interval: S.interval.mode==='timed' ? `timed ${S.interval.secs}s` : 'participant-paced', mouse_or_trackpad: S.pointer, feedback_after_each_test: S.feedback ? 'yes' : 'no', eligibility_screen: S.eligibility ? 'yes' : 'no', pre_session_questionnaire_completed_beforehand: S.demo ? 'not applicable (demo)' : S.preDone ? 'yes' : 'no (full questionnaire done in the battery)', questionnaire_in_battery: !S.questionnaire ? 'none' : S.qMode === 'today' ? 'questions about today only' : 'full',
     quick_mode: S.quick?1:0, rey_presentation: S.ravltVisual || !VOICE ? 'visual' : 'audio', rey_voice: VOICE ? `${VOICE.name} (${VOICE.lang})` : 'none',
     browser: navigator.userAgent, screen_px: `${window.screen.width}x${window.screen.height}`, window_px: `${innerWidth}x${innerHeight}`,
     device_pixel_ratio: devicePixelRatio, refresh_rate_hz: hz, started_local: S.started };
@@ -1956,7 +2019,7 @@ function showResultsInline(mode){                 // mode: 'researcher' or 'demo
 $('#go').onclick = () => {
   const pid = $('#pid').value.trim(); const seq = sequence();
   if (!pid || !seq.length) return;
-  startSession({ pid, seq, quick: $('#quick').checked, ravltVisual: $('#ravltVis').checked, eligibility: $('#elOn').checked, questionnaire: $('#qOn').checked, feedback: $('#fbOn').checked, notes: $('#sNotes').value.trim(),
+  startSession({ pid, seq, quick: $('#quick').checked, ravltVisual: $('#ravltVis').checked, eligibility: $('#elOn').checked, preDone: $('#preDone').checked, questionnaire: !$('#preDone').checked || $('#qOn').checked, qMode: $('#preDone').checked ? 'today' : 'full', feedback: $('#fbOn').checked, notes: $('#sNotes').value.trim(),
     orderMethod: {...orderMethod}, qVersion: document.querySelector('input[name=qv]:checked').value,
     pointer: document.querySelector('input[name=pd]:checked').value,
     interval: document.querySelector('input[name=iv]:checked').value === 'timed' ? {mode:'timed', secs: Math.max(3, +$('#ivs').value || 30)} : {mode:'self'} });
@@ -1968,7 +2031,7 @@ function startSession(o){
   if (iR >= 0) { let cum = 0, at = seq.length; for (let j = iR+1; j < seq.length; j++) { cum += seq[j].minutes; if (cum >= 18) { at = j+1; break; } } seq.splice(at, 0, RAVLT_DELAYED); }
   const now = new Date();
   S = { t0: performance.now(), pid, seq, sessionId: stamp(now), started: localISO(now), rows:[], summary:[], done:[], saved:false, running:true, aborted:false,
-        quick: o.quick, ravltVisual: o.ravltVisual, eligibility: !!o.eligibility, questionnaire: o.questionnaire, feedback: o.feedback !== false, notes: o.notes, orderMethod: o.orderMethod, qVersion: o.qVersion, hz: measureHz(),
+        quick: o.quick, ravltVisual: o.ravltVisual, eligibility: !!o.eligibility, preDone: o.preDone, qMode: o.qMode || 'full', questionnaire: o.questionnaire, feedback: o.feedback !== false, notes: o.notes, orderMethod: o.orderMethod, qVersion: o.qVersion, hz: measureHz(),
         interval: o.interval, demo: o.demo || '', pointer: o.pointer || 'not recorded (demo)' };
   try { document.documentElement.requestFullscreen?.().catch(()=>{}); } catch(e){}
   $('#home').hidden = true; $('#setup').hidden = true; $('#bar').hidden = true; $('#stage').hidden = false; document.body.classList.add('running');
@@ -1979,7 +2042,7 @@ const QUICK_MIN = { rt:2, pvt:1, dsst:1, srtt:1.5, stroop:1, posner:1, flanker:1
 const aboutTime = m => { m = Math.round(m / 5) * 5; return m < 60 ? `About ${m} min.` : `About ${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}.`; };
 const breaksMin = 0.5 * (TASKS.length - 1) + 2;                       // short self-paced breaks + overall instructions
 const demo = kind => startSession({ pid: kind === 'short' ? 'DEMO-SHORT' : 'DEMO-LONG', seq: shuffle([...TASKS]), quick: kind === 'short', ravltVisual: false,
-  eligibility: kind === 'long', questionnaire: kind === 'long', feedback: true, notes: '', orderMethod: {method:'random'}, qVersion: 'adult', interval: {mode:'self'}, demo: kind });
+  eligibility: kind === 'long', preDone: true, qMode: 'today', questionnaire: kind === 'long', feedback: true, notes: '', orderMethod: {method:'random'}, qVersion: 'adult', interval: {mode:'self'}, demo: kind });
 $('#hShort').onclick = () => demo('short');
 $('#hFull').onclick = () => demo('long');
 const goHome = () => { $('#setup').hidden = true; $('#bar').hidden = true; $('#stage').hidden = true; $('#home').hidden = false; showRecover(); window.scrollTo(0,0); };
