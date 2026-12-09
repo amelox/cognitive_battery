@@ -44,7 +44,7 @@ h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:bala
 .hb.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}.hb.pri span{color:var(--accink);opacity:.85}
 .hb:focus-visible,.hadv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hadv{margin-top:16px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
-.hvtag{margin:-6px 0 12px;font-size:12px;color:var(--mute)}
+.hvtag{margin:-6px 0 12px;font-size:12px;color:var(--mute)}.hvtag.hvend{margin:28px 0 0}
 
 .hex{display:block;text-decoration:none;margin-top:2px}.hadv span{display:inline-block;transition:transform .15s}
 .hlogo{justify-self:center;width:min(100%,240px);aspect-ratio:1;color:light-dark(#6b7076,#9aa0a6)}
@@ -259,6 +259,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 .scr .demonote{display:inline-block;margin-top:6px;font-size:13px;color:#9aa0a6}
 .scr .vr{font:inherit;font-size:16px;min-height:44px;padding:0 22px;border-radius:6px;border:1px solid;cursor:pointer}
 .rpanel .vr,.end .vr,.scr .vr{background:#2b5f9e!important;border-color:#2b5f9e!important;color:#fff!important;font-weight:600}
+.scr .dlmsg{font-size:16px;color:#a7abb0}.scr .dlmsg b{color:#d7dadd;font-weight:600}
 @media print{body.showres>*:not(#results){display:none!important}#results{position:static;overflow:visible;background:#fff}#results .ra{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -268,16 +269,16 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
   <div class="hgrid">
     <div class="hmain">
       <p class="heyebrow">Cognitive test battery</p>
-      <p class="hvtag" id="hVer"></p>
       <h1 class="htitle">Welcome!</h1>
-      <p class="hintro">A computerised battery of 18 classic cognitive tests (reaction time, memory, attention, planning and decision-making). Run on a laptop or desktop computer with a keyboard (and a mouse if possible). Do not run on a tablet or phone. Responses will be saved only on this computer.</p>
+      <p class="hintro">A computerised battery of 18 classic cognitive tests (reaction time, memory, attention, planning and decision-making). To be run on a laptop or desktop computer with a keyboard (and a mouse if possible), not on a tablet or phone. Responses will only be saved on this local computer.</p>
       <div id="recoverHome" class="recover"></div>
       <div class="homebtns">
         <button type="button" class="hb pri" id="hShort"><b>Short demo</b><span>about 30 min</span><span class="hd">All 18 tests in a shortened version, to get a feel for the battery.</span></button>
-        <button type="button" class="hb" id="hFull"><b>Long demo</b><span>about 110 min</span><span class="hd">The full session as a participant would do it: eligibility questions, questionnaire and all 18 tests at full length.</span></button>
+        <button type="button" class="hb" id="hFull"><b>Long demo</b><span>about 110 min</span><span class="hd">Full session as a participant would do it.</span></button>
       </div>
-      <button type="button" class="hadv" id="hAdv">Advanced – researcher settings <span aria-hidden="true">→</span></button>
-      <a class="hadv hex" href="battery_dashboard.html?demo" target="_blank" rel="noopener">Example results <span aria-hidden="true">→</span></a>
+      <button type="button" class="hadv" id="hAdv">Researcher settings <span aria-hidden="true">→</span></button>
+      <a class="hadv hex" href="battery_dashboard.html?demo" target="_blank" rel="noopener">Mock results <span aria-hidden="true">→</span></a>
+      <p class="hvtag hvend" id="hVer"></p>
     </div>
     <div class="hlogo" role="img" aria-label="Logo placeholder"><!-- Replace this div's content with <img src="logo.png" alt="Lab name"> --><svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="16" fill="currentColor" opacity=".10"/><circle cx="160" cy="80" r="22" fill="currentColor" opacity=".30"/><path d="M30 190 L95 110 L135 160 L160 130 L210 190 Z" fill="currentColor" opacity=".38"/></svg></div>
   </div>
@@ -292,18 +293,18 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
   <section class="panel">
     <label class="field"><span>Participant ID</span><input id="pid" autocomplete="off" spellcheck="false" placeholder="e.g. P001"></label>
     <fieldset class="field ivf"><legend>Interval between tests</legend>
-      <label><input type="radio" name="iv" value="self" checked><span>Self-paced: participant presses the spacebar to start next test</span></label>
+      <label><input type="radio" name="iv" value="self" checked><span>Self-paced (participant presses the spacebar to start next test)</span></label>
       <label><input type="radio" name="iv" value="timed"><span>Timed: next test starts after <input id="ivs" type="number" value="30" min="3" max="600"> s</span></label>
     </fieldset>
     <label class="chk"><input type="checkbox" id="quick"> <mark class="rs">Quick check mode</mark> shortened tasks, for trying out the setup (not for real data)</label>
-    <label class="chk"><input type="checkbox" id="elOn" checked> <mark class="rs">Eligibility screen</mark> matches the eligibility criteria in the ethics application; ends the session if the participant is not eligible</label>
+    <label class="chk"><input type="checkbox" id="elOn" checked> <mark class="rs">Eligibility criteria</mark> matches the eligibility criteria in the ethics application</label>
     <label class="chk"><input type="checkbox" id="preDone" checked> <mark class="rs">Pre-session questionnaire already completed</mark> age, education, handedness, language, health…; if unticked, the participant fills it in here, before the tests</label>
     <label class="chk"><input type="checkbox" id="qOn" checked> <mark class="rs">Questions about today</mark> sleep, caffeine, alertness…; answered by the participant after the eligibility screen, before the tests</label>
     <fieldset class="chk qver"><legend>Questionnaire version</legend>
       <label><input type="radio" name="qv" value="adult" checked><span>Adult (18+)</span></label>
       <label><input type="radio" name="qv" value="teen"><span>Adolescent (13–17)</span></label>
     </fieldset>
-    <label class="chk"><input type="checkbox" id="fbOn" checked> <mark class="rs">Ask for feedback after each test</mark> difficulty, engagement, done before, comments</label>
+    <label class="chk"><input type="checkbox" id="fbOn" checked> <mark class="rs">Ask for feedback after each test</mark> difficulty, engagement, enjoyment, whether done before, comments</label>
     <label class="chk"><input type="checkbox" id="ravltVis"> Rey word list: shows the words on screen instead of reading them aloud (if computer has no speakers or if no English voice is installed)</label>
     <fieldset class="chk qver pdev"><legend>Participant uses:</legend>
       <label><input type="radio" name="pd" value="mouse"><span>Mouse</span></label>
@@ -364,6 +365,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
                       towers: clearer gap between Goal and Your board, 0.8 s between problems (message if not solved);
                       IGT: 1.2 s after every card (was 2 s after a loss); WCST: layout no longer jumps when Right/Wrong appears;
                       full-screen check on every instruction screen (go full screen, or continue without: recorded);
+                      homepage: version moved to the end, links renamed "Researcher settings" and "Mock results"; test comments revised;
                       feedback page redesigned (one row per rating, "how enjoyable" added, one comment box);
                       gender "prefer to self-describe" removed; "which video games" text box added;
                       adult questionnaire age limited to 18–40; questionnaire: "tests done before" removed (asked after each test),
@@ -391,7 +393,7 @@ const TASKS = [
    introduced:[{label:'Dinges & Powell (1985)', q:'Dinges Powell 1985 microcomputer analyses of performance on a portable simple visual RT task'}],
    mostCited:[{label:'Basner & Dinges (2011)', q:'Basner Dinges 2011 maximizing sensitivity of the PVT to sleep loss'},
               {label:'Basner et al. (2011)', q:'Basner Mollicone Dinges 2011 validity and sensitivity of a brief psychomotor vigilance test PVT-B'}],
-   comments:'Short 3 min version (PVT-B) validated by Basner et al. (2011), used on the International Space Station. Random 2–5 s wait before the counter starts. Lapse = response ≥ 355 ms. False start = pressing before the counter starts or under 100 ms (too fast to be a real reaction). Standard PVT (e.g. Basner & Dinges, 2011) = 10 min, random wait = 2–10 s, lapse ≥ 500 ms.',
+   comments:'Short 3 min version (PVT-B ; validated by Basner et al. (2011) and used on the International Space Station). Random 2–5 s wait before the counter starts. Lapse = response ≥ 355 ms. False start = pressing before the counter starts or under 100 ms (too fast to be a real reaction). Note : Standard version = 10 min, 2–10 s, lapse ≥ 500 ms.',
    instructions:'<p>A box will appear in the middle of the screen. At random moments a red counter will start running inside it.</p><p>As soon as you see the counter start, press the <kbd>SPACEBAR</kbd> as fast as you can. Do not press before the counter appears.</p><p>The test lasts about 3 minutes.</p>',
    run: runPVT },
  { id:'stroop', title:'Stroop Task', category:'Attention & inhibition', minutes:3,
@@ -399,14 +401,14 @@ const TASKS = [
    introduced:[{label:'Stroop (1935)', q:'Stroop 1935 studies of interference in serial verbal reactions'}],
    mostCited:[{label:'MacLeod (1991)', q:'MacLeod 1991 half a century of research on the Stroop effect'},
               {label:'Golden (1978)', q:'Golden 1978 Stroop color and word test manual'}],
-   comments:'Original study (Stroop, 1935): naming the ink colours aloud from printed cards. Here, computerised version: one word per screen (≤ 2 s) and one key per colour (D F J K). 12 practice (with feedback) + 16 congruent (RED in red), 16 incongruent (RED in blue) and 16 neutral (XXXX) trials. Trial order shuffled for each participant (standard).',
+   comments:'Original study (Stroop, 1935): naming ink colour on printed cards. Here, computerised version: one word per screen (≤ 2 s), one key per colour (D F J K). 12 practice (with feedback) + 16 congruent (RED in red), 16 incongruent (RED in blue) and 16 neutral (XXXX) trials. Trial order shuffled for each participant (standard).',
    instructions:'<p>Colour words (like <b>RED</b> or <b>BLUE</b>) will appear one at a time, printed in different ink colours.</p><p>Respond to the <b>ink colour</b>, not to the word:</p><p><kbd>D</kbd> red &nbsp; <kbd>F</kbd> green &nbsp; <kbd>J</kbd> blue &nbsp; <kbd>K</kbd> yellow</p><p>Be as fast and accurate as you can. You will start with a short practice.</p>',
    run: runStroop },
  { id:'flanker', title:'Eriksen Flanker Task', category:'Attention & inhibition', minutes:3,
    desc:'Indicate which way the centre arrow points while ignoring the arrows on either side. Measures selective attention and inhibitory control.',
    introduced:[{label:'Eriksen & Eriksen (1974)', q:'Eriksen Eriksen 1974 effects of noise letters upon the identification of a target letter'}],
    mostCited:[{label:'Fan et al. (2002)', q:'Fan McCandliss Sommer Raz Posner 2002 testing the efficiency and independence of attentional networks'}],
-   comments:'Original study (Eriksen & Eriksen, 1974): row of letters, respond to middle one. Here: taken from the Attention Network Test (Fan et al., 2002), without the warning-cue part (covered by other tests in the battery, e.g. PVT and Posner Cueing Task). 5 arrows are shown on the same line (≤ 1.5 s). 12 practice (with feedback) + 24 congruent (all arrows point the same way) and 24 incongruent (middle arrow points the opposite way) trials. Trial order shuffled for each participant (standard, e.g. Fan et al., 2002).',
+   comments:'Original study (Eriksen & Eriksen, 1974): row of letters. Here, arrow version: taken from the Attention Network Test (Fan et al., 2002, without the warning-cue part, covered by other tests in the battery). 5 arrows (≤ 1.5 s). 12 practice (with feedback) + 24 congruent trials (all arrows point the same way) and 24 incongruent trials (middle arrow points the opposite way). Trial order shuffled for each participant (standard).',
    instructions:'<p>A row of five arrows will appear. Look only at the <b>middle arrow</b>.</p><p>Press <kbd>F</kbd> if the middle arrow points <b>left</b> and <kbd>J</kbd> if it points <b>right</b>. Ignore the other arrows.</p><p>Be as fast and accurate as you can. You will start with a short practice.</p>',
    run: runFlanker },
  { id:'gonogo', title:'Go/No-Go Task', category:'Attention & inhibition', minutes:4,
@@ -414,7 +416,7 @@ const TASKS = [
    introduced:[{label:'Donders (1868)', q:'Donders 1868 on the speed of mental processes'}],
    mostCited:[{label:'Simmonds et al. (2008)', q:'Simmonds Pekar Mostofsky 2008 meta-analysis of Go/No-go tasks'},
               {label:'Rubia et al. (2001)', q:'Rubia 2001 mapping motor inhibition conjunctive brain activations go/no-go and stop tasks'}],
-   comments:'Based on the original study (Donders, 1868’s c-reaction). One of two shapes (green circle or red square) appears on screen for 500 ms. 12 practice + 80 trials. Go trials (75%) = green circle, press. No-go trials (25%) = red square, don’t press. Trial order shuffled for each participant (standard). Responses counted if ≤ 1 s.',
+   comments:'Original study (Donders, 1868): c-reaction. Here: green circle or red square appears on screen (500 ms). 12 practice + 80 trials. Green circle = go trials (75%, press). Red square = no-go trials (25%, don’t press). Trial order shuffled for each participant (standard). Responses counted ≤ 1 s.',
    instructions:'<p>Shapes will appear one at a time in the middle of the screen.</p><p>When you see a <b style="color:#30d158">green circle</b>, press the <kbd>SPACEBAR</kbd> as fast as you can.</p><p>When you see a <b style="color:#ff453a">red square</b>, do <b>not</b> press anything.</p><p>You will start with a short practice.</p>',
    run: runGoNoGo },
  { id:'digitspan', title:'Digit Span (forward & backward)', category:'Working memory', minutes:6,
@@ -423,7 +425,7 @@ const TASKS = [
    mostCited:[{label:'Miller (1956)', q:'Miller 1956 the magical number seven plus or minus two'},
               {label:'Wechsler (1997)', q:'Wechsler 1997 WAIS-III administration and scoring manual'},
               {label:'Wechsler (2008)', q:'Wechsler 2008 WAIS-IV technical and interpretive manual'}],
-   comments:'Original study (WAIS, in Wechsler, 1955): examiner read digits aloud and participant repeated them. Here, computerised version: digits appear one at a time on screen (0.8 s each, 0.2 s gap), and participant needs to type them back. Forward (Part 1): sequences of 3-9 digits, 2 sequences per length (number of digits). Backward (Part 2): sequences of 2-8 digits, 2 sequences per length. Sequences fixed and the same for all participants (practice is random). Test stops when both sequences of a length are wrong. Main score: Span = longest sequence recalled correctly at least once.',
+   comments:'Original study (Wechsler, 1955): digits read aloud by experimenter, repeated by participant. Here, computerised version: digits appear one at a time on screen (0.8 s each, 0.2 s gap), and participant types them back. Forward (Part 1): 3-9 digits, 2 sequences per number of digits. Backward (Part 2): 2-8 digits, 2 sequences per number of digits. Sequences fixed and the same for all participants, while practice is random. Test stops when both sequences of a length (number of digits) are wrong. Main score: Span = longest sequence recalled correctly at least once.',
    instructions:'<p>Digits will appear one at a time on the screen.</p><p>When they have finished, type them back using the number keys and press <kbd>ENTER</kbd>.</p><p>First you will type them in the <b>same order</b>. Later you will type them in <b>reverse order</b>.</p><p>The sequences get longer as you go. There is one practice trial.</p>',
    run: runDigitSpan },
  { id:'nback', title:'N-Back (2-back)', category:'Working memory', minutes:5,
@@ -431,7 +433,7 @@ const TASKS = [
    introduced:[{label:'Kirchner (1958)', q:'Kirchner 1958 age differences in short-term retention of rapidly changing information'}],
    mostCited:[{label:'Jaeggi et al. (2010)', q:'Jaeggi Buschkuehl Perrig Meier 2010 the concurrent validity of the N-back task as a working memory measure'},
               {label:'Owen et al. (2005)', q:'Owen McMillan Laird Bullmore 2005 N-back working memory paradigm meta-analysis'}],
-   comments:'Letter version. Each letter is shown for 500 ms, followed by a 2 s blank (time to respond). 1 practice block (with feedback) + 2 testing blocks. Each block: 22 letters with 7 targets (letter same as the one shown 2 letters before, press) and 2 lures (letter same as the one shown 1 or 3 letters before, don’t press). Letter sequences fixed and the same for all participants (practice is random).',
+   comments:'Original version (Kirchner, 1958): a row of lights switching on one at a time (spatial version). Here, computerised letter version. Each letter is shown for 500 ms, followed by a 2 s blank (time to respond). 1 practice block (with feedback) + 2 testing blocks. Each block: 22 letters, with 7 targets (press) and 2 lures (letter same as letter shown 1 or 3 letters before, don’t press). Letter sequences fixed and the same for all participants, while practice is random.',
    instructions:'<p>Letters will appear one at a time.</p><p>Press the <kbd>SPACEBAR</kbd> whenever the letter is the <b>same as the one two letters before</b>.</p><p>For example, in <b>B &nbsp;K &nbsp;B</b> you would press on the second <b>B</b>. Do not press for other letters.</p><p>You will start with a short practice.</p>',
    run: runNBack },
  { id:'rt', title:'Simple & Choice Reaction Time', category:'Processing speed', minutes:4,
@@ -445,36 +447,36 @@ const TASKS = [
    desc:'Each digit 1–9 is paired with a symbol. For each symbol shown, press the matching digit as fast as possible. Measures processing speed and associative learning.',
    introduced:[{label:'Wechsler (1939)', q:'Wechsler 1939 the measurement of adult intelligence'}],
    mostCited:[{label:'Wechsler (1997)', q:'Wechsler 1997 WAIS-III administration and scoring manual'},{label:'Wechsler (2008)', q:'Wechsler 2008 WAIS-IV technical and interpretive manual'}],
-   comments:'Original study (WAIS, in Wechsler, 1955): need to draw the matching symbol in an empty box under each digit. Here, computerised version: press the number key (1–9, top row or number pad) that goes with the symbol shown. 6 practice items (with feedback) + variable number of test items. Goal: identify as many symbols as possible in 90 s (test stops after 90 s; score = number of symbols correctly matched). Digit–symbol key and order of test items fixed and the same for all participants, while practice item order is random.',
+   comments:'Original study (Wechsler, 1955): drew symbol under each digit. Here, computerised version: press the matching number key. 6 practice items (with feedback) + variable number of test items. Goal: identify as many symbols as possible in 90 s (test stops after 90 s). Main score : number of symbols correctly matched. Key and order of test items fixed and the same for all participants, while practice item order is random.',
    instructions:'<p>The key at the top of the screen pairs each number <b>1–9</b> with a symbol.</p><p>When a symbol appears in the middle, press its <b>number key</b> as fast and accurately as you can.</p><p>There first will be a short practice. Then the test will last 90 s.</p>',
    run: runDSST },
  { id:'srtt', title:'Serial Reaction Time Task (SRTT)', category:'Processing speed', minutes:7,
    desc:'Press the key under whichever of four boxes lights up. Unbeknown to participants, the positions mostly follow a repeating sequence. Measures implicit motor sequence learning.',
    introduced:[{label:'Nissen & Bullemer (1987)', q:'Nissen Bullemer 1987 attentional requirements of learning evidence from performance measures'}],
    mostCited:[{label:'Nissen & Bullemer (1987)', q:'Nissen Bullemer 1987 attentional requirements of learning evidence from performance measures'}],
-   comments:'Each trial: one of the 4 boxes lights up and the participant presses the key under it. 7 blocks of 50 trials each. Unbeknown to participants, the order of the boxes lighting up differs across blocks. Block 1 (familiarisation): random order; Blocks 2–5: the same 10-step sequence is repeated (taken from Nissen & Bullemer, 1987); Block 6: random order again; Block 7: the same 10-step sequence again. Expectation: if participants have (consciously or not) learned the sequence, they will be slow during Block 1, faster during Blocks 2–5, slower again during Block 6 and faster again during Block 7. Main score: Learning score = RT Block 6 − mean RT of Blocks 5 and 7. In other words, measures how much slower we are when the sequence is removed (the higher the number, the more the sequence has been learned).',
+   comments:'Each trial : one of 4 boxes lights up and participant needs to press key under it. 7 blocks, 50 trials each. Unbeknown to participants, order differs across blocks. Block 1 (familiarisation): random order. Blocks 2–5: same 10-step sequence repeated (taken from Nissen & Bullemer, 1987). Block 6: random order again. Block 7: same 10-step sequence again. Expectation: if participants have (consciously or not) learned the sequence, they will be slow during Block 1, faster during Blocks 2–5, slower again during Block 6 and faster again during Block 7. Main score: Learning score = RT Block 6 − mean RT of Blocks 5 and 7. In other words, how much slower we are when the sequence is removed (the higher the number, the more the sequence has been learned).',
    instructions:'<p>Four boxes will appear, with a key under each one: <kbd>Z</kbd> <kbd>X</kbd> <kbd>,</kbd> <kbd>.</kbd></p><p>When a box lights up, press the key under it as fast and accurately as you can. Use your middle and index fingers of both hands.</p><p>There are 7 short blocks with a rest between each.</p>',
    run: runSRTT },
  { id:'posner', title:'Posner Cueing Task', category:'Attention & inhibition', minutes:6,
-   desc:'An arrow cue points left or right, then a dot appears in one of two boxes; press the spacebar as soon as it appears. Measures how a cue guides attention in space.',
+   desc:'An arrow cue points left or right, then a dot appears in one of two boxes; press the spacebar as soon as the dot appears. Measures how a cue guides attention in space.',
    introduced:[{label:'Posner (1980)', q:'Posner 1980 orienting of attention'}],
    mostCited:[{label:'Posner (1980)', q:'Posner 1980 orienting of attention'}],
-   comments:'See 2 boxes with a cross between them. 1 s: the cross turns into a cue, an arrow pointing towards one of the boxes (or both). 500 ms after the cue: a dot appears in one of the boxes. Participant needs to press the spacebar as soon as the dot appears (whichever box it is in). 10 practice + 100 test trials. Test trials: 56 valid (arrow points towards the dot), 14 invalid (arrow points away from the dot), 20 neutral (↔, arrow points to both boxes) and 10 catch trials (cue appears but no dot), so that 80% of arrow-cued trials are valid and 20% invalid. Trial order shuffled for each participant (standard, e.g. Posner, 1980). Main scores: Benefit (time gained from a correct hint) = mean RT neutral trials − mean RT valid trials; Cost (time lost from a wrong hint) = mean RT invalid trials − mean RT neutral trials. Also scored: % correct (dot detected; no press on catch trials).',
+   comments:'Participant sees 2 boxes with a cross between them. After 1 s, the cross turns into a cue : an arrow pointing towards either one of the boxes, or both. 500 ms after the cue: a dot appears in one of the boxes. 10 practice + 100 test trials. 56 valid trials (arrow points towards the dot), 14 invalid trials (arrow points away from the dot), 20 neutral trials (↔, arrow points to both boxes) and 10 catch trials (cue appears but no dot). In all, 80% of arrow-cued trials are valid and 20% invalid. Trial order shuffled for each participant (standard). Main scores: Benefit (time gained from a correct hint) = mean RT on neutral trials − mean RT on valid trials; Cost (time lost from a wrong hint) = mean RT on invalid trials − mean RT on neutral trials. Also scored: % correct (dot detected; no press on catch trials).',
    instructions:'<p>You will see a cross between two boxes. The cross will change into an arrow, then a white dot will appear in one of the boxes.</p><p>Press the <kbd>SPACEBAR</kbd> as soon as you see the dot, wherever it appears. The arrow usually points to the right box, but not always.</p><p><b>Keep your eyes on the centre of the screen the whole time</b>, even when the arrow appears. Do not look at the boxes: you will still see the dot out of the corner of your eye.</p><p>Sometimes no dot appears: then do not press.</p><p>You will start with a short practice.</p>',
    run: runPosner },
  { id:'stopsignal', title:'Stop-Signal Task', category:'Attention & inhibition', minutes:9,
-   desc:'Respond to the direction of an arrow, but stop the response if the arrow turns red. Measures response inhibition: cancelling a response already started (stop-signal reaction time).',
+   desc:'Respond to the direction of an arrow, but stop the response if the arrow turns red. Measures response inhibition: cancelling a response already started.',
    introduced:[{label:'Lappin & Eriksen (1966)', q:'Lappin Eriksen 1966 use of a delayed signal to stop a visual reaction-time response'}],
    mostCited:[{label:'Logan & Cowan (1984)', q:'Logan Cowan 1984 on the ability to inhibit thought and action theory of an act of control'},
               {label:'Verbruggen et al. (2019)', q:'Verbruggen 2019 consensus guide to capturing the ability to inhibit actions stop-signal task'}],
-   comments:'Follows consensus guide by Verbruggen et al. (2019). 20 practice + 4 blocks of 52 trials each. Go trial (75%) = arrow does not turn red, press in direction of arrow. Stop trial (25%) = arrow turns red shortly after appearing, don’t press. Stop delay (time before arrow turns red) starts at 250 ms and adapts to each participant: if successful = next delay 50 ms longer (becomes harder to stop); if fail = next delay 50 ms shorter (becomes easier to stop). Trial order shuffled for each participant. Participants get feedback on speed between blocks, reminding them to respond fast rather than wait to see if the arrow turns red before responding. Main score: SSRT (stop-signal RT = how fast an action already started can be cancelled), estimated with the integration method recommended by Verbruggen et al. (2019).',
+   comments:'Based on Verbruggen et al. (2019) : consensus guide to run experiment. 20 practice + 4 trial blocks. Each block = 52 trials. Go trial (75%) = arrow does not turn red, press in direction of arrow. Stop trial (25%) = arrow turns red shortly after appearing, don’t press. Stop delay (time before arrow turns red) = starts at 250 ms and then adapts to each participant: if successful = next delay 50 ms longer (harder to stop), if fail = next delay 50 ms shorter (easier to stop). Trial order shuffled for each participant. Participants get feedback on speed between blocks, reminding them to respond fast rather than wait to see if the arrow turns red before responding. Main score: stop-signal reaction time, SSRT = how fast an action already started can be cancelled. Estimated with the integration method recommended by Verbruggen et al. (2019).',
    instructions:'<p>An arrow will appear. Press <kbd>F</kbd> if it points <b>left</b> and <kbd>J</kbd> if it points <b>right</b>, as fast as you can.</p><p>Sometimes the arrow will first appear <b>white</b> and then, after a short delay, turn <b style="color:#ff453a">red</b>. When it turns red, try to <b>stop</b> and not press anything.</p><p>The delay changes from trial to trial, so the arrow may turn red very quickly or a little later. Stopping will not always be possible; that is normal. Do <b>not</b> wait for the red arrow: always respond as fast as you can.</p><p>You will start with a short practice.</p>',
    run: runStopSignal },
  { id:'corsi', title:'Corsi Block-Tapping', category:'Working memory', minutes:5,
    desc:'Blocks light up one at a time; click them in the same order. Measures visuospatial short-term memory.',
    introduced:[{label:'Corsi (1972)', q:'Corsi 1972 human memory and the medial temporal region of the brain'}],
    mostCited:[{label:'Kessels et al. (2000)', q:'Kessels van Zandvoort Postma Kappelle de Haan 2000 the Corsi block-tapping task standardization and normative data'}],
-   comments:'Original study (Corsi, 1972): the examiner tapped wooden blocks on a board and the participant tapped them back. Here, computerised version: layout of 9 boxes (similar to the original study). Boxes light up one at a time (0.7 s each, 0.3 s gap). Sequences get longer, from 2 up to 9 boxes, with 2 different sequences for each length. Sequences are fixed and the same for all participants (practice is random). Test stops when both sequences of a length are wrong. Main scores (Kessels et al., 2000): Span = longest sequence recalled correctly at least once; Total correct = number of sequences recalled correctly; Span × total correct.',
+   comments:'Original study (Corsi, 1972): examiner tapped wooden blocks on a board. Here, computerised version: 9 boxes (layout similar to original study). Boxes light up one at a time (0.7 s each, 0.3 s gap). Sequences get longer, from 2-9 boxes, with 2 different sequences for each length. Test stops when both sequences of a length are wrong. Sequences are fixed and the same for all participants, while practice is random. Main scores: Span = longest sequence recalled correctly at least once; Total correct = number of sequences recalled correctly; Span × total correct.',
    instructions:'<p>You will see nine blue blocks. Some of them will light up yellow, one at a time.</p><p>When they have finished, <b>click the blocks in the same order</b> with the mouse.</p><p>The sequences get longer as you go. There is one practice trial.</p>',
    run: runCorsi, mouse:true },
  { id:'tmt', title:'Trail-Making Test (A & B)', category:'Planning & flexibility', minutes:5,
@@ -482,21 +484,21 @@ const TASKS = [
    introduced:[{label:'Partington & Leiter (1949)', q:'Partington Leiter 1949 Partington pathways test'}],
    mostCited:[{label:'Reitan (1958)', q:'Reitan 1958 validity of the trail making test as an indicator of organic brain damage'},
               {label:'Tombaugh (2004)', q:'Tombaugh 2004 trail making test A and B normative data stratified by age and education'}],
-   comments:'Original study (Partington & Leiter, 1949): join circles on paper with a pencil. Here, computerised version: click circles. Part A: 1 → 25. Part B: 1-A-2-B … → 13. Positions of the circles placed once and same for all participants. Wrong circle = red and is counted as error. Time limits: Part A 150 s, Part B 300 s.',
+   comments:'Original study (Partington & Leiter, 1949): pen and paper. Here, computerised version: click circles. Positions of the circles placed once and same for all participants. Part A: 1 → 25. Part B: 1-A-2-B … → 13. Wrong circle = shown as red and counted as error. Time limits: Part A at 150 s, Part B at 300 s.',
    instructions:'<p>Circles with numbers will appear on the screen.</p><p>Using the mouse, <b>click the circles in order</b>, starting at 1 and going up, as fast as you can. A line will join the circles you have clicked.</p><p>If you click the wrong circle it flashes red; just click the right one.</p><p>You will start with a short practice.</p>',
    run: runTMT, mouse:true },
  { id:'hanoi', title:'Tower of Hanoi', category:'Planning & flexibility', minutes:6,
    desc:'Move a stack of disks from the left peg to the right peg, one at a time, never placing a larger disk on a smaller one. Measures planning.',
    introduced:[{label:'Lucas (1883)', q:'Lucas 1883 tour d\'Hanoi'},{label:'Simon (1975)', q:'Simon 1975 the functional equivalence of problem solving skills'}],
    mostCited:[{label:'Goel & Grafman (1995)', q:'Goel Grafman 1995 are the frontal lobes implicated in planning functions interpreting data from the Tower of Hanoi'}],
-   comments:'Original puzzle (Lucas, 1883): physical wooden puzzle. Here, computerised version: click a peg to lift its top disk, click another to place it. 1 practice problem (2 disks) + 2 test problems: 3 disks (min. 7 moves) and 4 disks (min. 15 moves). Illegal moves are blocked and counted. Problem ends if not solved after 3 min or 4 × the minimum number of moves (arbitrary number to avoid getting stuck; same rule as Tower of London).',
+   comments:'Original puzzle (Lucas, 1883). Here, computerised version: click a peg to lift its top disk, click another to place it. 1 practice problem (2 disks) + 2 test problems. 2 test problems = 3 disks (min. 7 moves) and 4 disks (min. 15 moves). Illegal moves are blocked and counted. Problem ends if not solved after 3 min, or 4 × the minimum number of moves (arbitrary number to avoid getting stuck; same rule as Tower of London).',
    instructions:'<p>You will see three pegs with a stack of disks on the left peg.</p><p>Move the whole stack to the <b>right peg</b>. Click a peg to pick up its top disk, then click another peg to put it there.</p><p>Rules: move one disk at a time, and never put a larger disk on a smaller one.</p><p><b>Speed does not matter: what counts is solving it in as few moves as possible.</b> Take your time to plan before you start.</p><p>There is one practice problem.</p>',
    run: runHanoi, mouse:true },
  { id:'tol', title:'Tower of London', category:'Planning & flexibility', minutes:8,
    desc:'Rearrange three coloured balls on pegs of different heights to match a goal picture, in as few moves as possible (the minimum is shown). Measures planning.',
    introduced:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'}],
    mostCited:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'},{label:'Culbertson & Zillmer (2001)', q:'Culbertson Zillmer 2001 Tower of London Drexel University TOL-DX'}],
-   comments:'Original study (Shallice, 1982): physical board and balls. Here, computerised version: 3 balls on screen, moved by clicking the pegs. 12 problems as in Shallice (1982): two 2-move, two 3-move, four 4-move and four 5-move problems. The 12 problems are fixed: same for all participants, same order, same start position and minimum moves shown. Problem ends if not solved after 3 min or 4 × the minimum number of moves (a cut-off to avoid getting stuck; same rule as Tower of Hanoi).',
+   comments:'Original study (Shallice, 1982): physical board and balls. Here, computerised version: 3 balls, moved by clicking the pegs. 12 problems as in Shallice (1982): two 2-move, two 3-move, four 4-move and four 5-move problems. The 12 problems are the same for all participants and in the same order. Problem ends if not solved after 3 min or 4 × the minimum number of moves (arbitrary number to avoid getting stuck; same rule as Tower of Hanoi).',
    instructions:'<p>You will see three pegs of different heights with red, green and blue balls. The tall peg holds 3 balls, the middle peg 2 and the short peg 1.</p><p>Make your board look like the <b>goal</b> picture shown above it. Click a peg to pick up its top ball, then click another peg to put it there.</p><p>Each problem tells you the smallest number of moves needed. Try to solve it in that number. <b>Speed does not matter: what counts is the number of moves.</b> Take your time to plan before you start.</p><p>There is one practice problem.</p>',
    run: runTOL, mouse:true },
  { id:'wcst', title:'Card Sorting Test (WCST-64)', category:'Planning & flexibility', minutes:8,
@@ -510,14 +512,14 @@ const TASKS = [
    desc:'Choose cards from four decks to win as much money as possible. Unbeknown to participants: two decks give big wins but bigger losses; two give small wins and smaller losses. Measures decision-making under uncertainty.',
    introduced:[{label:'Bechara et al. (1994)', q:'Bechara Damasio Damasio Anderson 1994 insensitivity to future consequences following damage to human prefrontal cortex'}],
    mostCited:[{label:'Bechara et al. (1994)', q:'Bechara Damasio Damasio Anderson 1994 insensitivity to future consequences following damage to human prefrontal cortex'}],
-   comments:'Original study (Bechara et al., 1994): real card decks and play money (facsimile bank notes). Here, computerised version: click one of 4 decks (A, B, C, D); each card shows the money won and, on some cards, the money lost. As in the original study, participants start with a $2,000 loan, each deck holds 40 cards and the task ends after 100 card choices in total (participants are not told how many). Bad decks A and B: win $100 per card but lose more overall (−$250 per 10 cards), with A = frequent losses ($150–350, on 5 of every 10 cards) and B = one big $1,250 loss per 10 cards. Good decks C and D: win $50 per card with smaller losses (+$250 per 10 cards), with C = frequent small losses ($25–75, on 5 of every 10 cards) and D = one $250 loss per 10 cards. All 40 cards of each deck follow the card-by-card order of the original study, the same for every participant (Mueller & Piper, 2014). Main score: Net score = good-deck choices (C + D) − bad-deck choices (A + B), calculated for each block of 20 choices (to show how choices change over the task: a rising score indicates that participant is learning to prefer the good decks).',
+   comments:'Original study (Bechara et al., 1994): real card decks and fake bank notes. Here, computerised version: click one of 4 decks (A, B, C, D), each card shows the money won or money lost. As in the original study, participants start with a $2,000 loan, each deck holds 40 cards and task ends after 100 card choices in total (participants are not told how many). Bad decks : A and B: win $100 per card but lose more overall (−$250 over 10 cards). A = frequent losses ($150–350, on 5 of every 10 cards). B = one big $1,250 loss per 10 cards. Good decks : C and D: win $50 per card and smaller losses (+$250 over 10 cards). C = frequent small losses ($25–75, on 5 of every 10 cards). D = one $250 loss per 10 cards. Follows the card-by-card order of the original study for each participant (replicated in Mueller & Piper, 2014). Main score: Net score = good-deck choices (C + D) − bad-deck choices (A + B), calculated for each block of 20 choices. This shows how choices change over the task: a rising score indicates that participant is learning to prefer the good decks.',
    instructions:'<p>You will see four decks of cards: <b>A, B, C and D</b>. Click a deck to pick a card from it.</p><p>Each card wins you some money, but some cards also make you lose money. Your goal is to <b>win as much money as possible</b>.</p><p>Some decks are worse than others. You can switch between decks as often as you like.</p><p>You start with a loan of <b>$2,000</b>. The money is not real, but play as if it were.</p>',
    run: runIGT, mouse:true },
  { id:'ravlt', title:'Rey Auditory Verbal Learning Test (RAVLT)', category:'Verbal memory', minutes:12,
-   desc:'Learn a list of 15 words (List A) over five readings, then hear and recall a second list (List B) before recalling List A straight away and again after about 20 minutes (immediately followed by a recognition test of List A). Measures verbal learning and memory.',
+   desc:'Learn a list of 15 words (List A) over five readings. Then hear and recall a second list (List B). Then recall List A straight away. Then recall List A again after 20 minutes, followed by an immediate recognition test of List A. Measures verbal learning and memory.',
    introduced:[{label:'Rey (1941)', q:'Rey 1941 L\'examen psychologique dans les cas d\'encéphalopathie traumatique'}],
    mostCited:[{label:'Schmidt (1996)', q:'Schmidt 1996 Rey Auditory Verbal Learning Test a handbook'}],
-   comments:'Original study (Rey, 1941): examiner read the words aloud and wrote down what the person said. Here, computerised version: Lists A and B are read by the computer voice, 1 word per second (or shown on screen, depending on set-up). Steps: (1 - Learning): participant hears List A (15 words) and types every word they can remember; this is repeated 5 times with the same list (trials 1–5). (2 - Interference): participant hears a different list, List B (15 words), once, and types every word they can remember (this interferes with the memory of List A). (3 - Immediate recall): immediately after Step 2, participant recalls List A again without hearing it (trial 6). (4 - Delayed recall): at least 20 min after Step 3 (placed automatically in the session; the participant waits if needed), participant recalls List A once more (trial 7). (5 - Recognition): immediately after Step 4, 50 words shown on screen one at a time, in random order for each participant (15 List A + 15 List B + 20 new words); participant presses Y or N for whether each word was in List A. All typed recalls are scored automatically (small misspellings and plurals accepted). The 20 new words were created for this battery, might need to double-check with existing studies.',
+   comments:'Original study (Rey, 1941): examiner read the words aloud and wrote down what the person said. Here, computerised version: Lists A and B are read by the computer, 1 word per second. Steps: (1 - Learning): participant hears List A (15 words) and types every word they can remember; repeated 5 times (trials 1–5). (2 - Interference): participant hears a different list, List B (15 words), once, and types every word they can remember (this interferes with the memory of List A). (3 - Immediate recall): immediately after Step 2, participant recalls List A again without hearing it (trial 6). (4 - Delayed recall): at least 20 min after Step 3 (placed automatically in the testing session), participant recalls List A once more (trial 7). (5 - Recognition): immediately after Step 4, 50 words are shown on screen, one at a time, in random order for each participant (15 List A + 15 List B + 20 new words) and participant presses Y or N for whether each word was in List A. All typed recalls are scored automatically (small misspellings and plurals accepted). Note: 20 new words created for this battery, might need to double-check with existing studies.',
    instructions:'<p>You will hear a list of words. Listen carefully: when it ends, <b>type as many of the words as you can remember</b>, in any order.</p><p>Type one word, then press <kbd>ENTER</kbd>. When you cannot remember any more, press <kbd>ENTER</kbd> on an empty line.</p><p>The same list will be read several times.</p>',
    run: runRAVLT }
 ];
@@ -1951,10 +1953,11 @@ const DASH = (() => {
    cannot be opened (popup blocked), the built-in summary below is shown instead. */
 function showResults(mode){
   const csv = toCSV(exportRaw(S.rows, S.summary));
-  try { localStorage.setItem('ctb_handoff', JSON.stringify({csv, t: Date.now()})); } catch(e){}
+  const name = fname(S);
+  try { localStorage.setItem('ctb_handoff', JSON.stringify({csv, name, t: Date.now()})); } catch(e){}
   let w = null; try { w = window.open('battery_dashboard.html?session', '_blank'); } catch(e){}
   if (!w) return showResultsInline(mode);
-  const onMsg = e => { if (e.source === w && e.data && e.data.type === 'ctb-ready') { w.postMessage({type:'ctb-session', csv}, '*'); window.removeEventListener('message', onMsg); } };
+  const onMsg = e => { if (e.source === w && e.data && e.data.type === 'ctb-ready') { w.postMessage({type:'ctb-session', csv, name}, '*'); window.removeEventListener('message', onMsg); } };
   window.addEventListener('message', onMsg);
 }
 function showResultsInline(mode){                 // mode: 'researcher' or 'demo'
@@ -2118,7 +2121,7 @@ function showThanks(){
     : S.aborted
     ? `<div class="scr"><h1>Session stopped</h1><div class="txt"><p>Thank you for your time.</p><p>Please let the researcher know.</p></div></div>`
     : S.demo
-      ? `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for trying the demo!</p><p><button type="button" id="seeRes" class="vr">See your results</button><br><small class="demonote">(only in demo mode)</small></p></div></div>`
+      ? `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for trying the demo!</p><p class="dlmsg">Your data has been downloaded to this computer: <b>${esc(fname(S))}</b></p><p><button type="button" id="seeRes" class="vr">See your results</button><br><small class="demonote">(only in demo mode)</small></p></div></div>`
       : `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for taking part!</p><p>Please let the researcher know that you have finished.</p></div></div>`;
   legendEl.innerHTML = '<button type="button" class="rlink" id="rLink">Researcher</button>';
   $('#rLink').onclick = showResearcher;
