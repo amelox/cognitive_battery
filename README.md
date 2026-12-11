@@ -1,6 +1,6 @@
 # Cognitive test battery
 
-A browser-based battery of 18 classic cognitive tests (attention, memory, reaction time, planning and decision-making), with a data dashboard.
+A browser-based battery of 19 classic cognitive tests (attention, memory, reaction time, reasoning, planning and decision-making), with a data dashboard.
 
 ## Files
 
@@ -9,7 +9,7 @@ A browser-based battery of 18 classic cognitive tests (attention, memory, reacti
 
 ## Data
 
-Nothing is uploaded. Each session saves one data file (`CTB_<participant>_<session>.csv`) to the computer's Downloads folder. The file holds every trial plus session details, eligibility result (eligible yes/no only), questionnaire answers and researcher notes.
+Nothing is uploaded. Each session saves one data file (`CTB_<participant>_<date-time>.csv`, e.g. `CTB_P001_2026-12-11-1238.csv`) to the computer's Downloads folder. The file holds every trial plus session details, eligibility result (eligible yes/no only), questionnaire answers and researcher notes.
 
 Do not add participant data files to this repository.
 
@@ -19,3 +19,7 @@ Do not add participant data files to this repository.
 - **Advanced** opens the researcher setup: participant ID, tests and their order (including Latin square counterbalancing), breaks, eligibility screen (on by default), questionnaire and pointing device. A participant who is not eligible sees a polite thank-you screen and the session ends.
 
 Press Shift+Esc during a session to stop it early; the data collected so far is still saved. Esc on its own only leaves full screen: the session carries on.
+
+## Credits
+
+The Matrix Reasoning test uses the open-access puzzles of the Matrix Reasoning Item Bank (MaRs-IB; Chierchia et al., 2019, *Royal Society Open Science*), in the 12-item short form validated by Zorowitz et al. (2023, *Behavior Research Methods*). The images are free for non-commercial research use with attribution.

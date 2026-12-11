@@ -92,7 +92,7 @@
   .tbtn { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
   
   .tpick { color: var(--muted); } .tpick select { font: inherit; margin-left: 4px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
-  .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; } 
+  .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; cursor: default; } 
   .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   th small { display: block; font-weight: 400; font-size: .85em; color: var(--muted); }
   td.fbc { min-width: 220px; font-size: 12.5px; } td.fbc .lbl { color: var(--muted); }
@@ -117,11 +117,10 @@
     <p class="eyebrow">Cognitive test results</p>
     <h1 data-bind="participant">—</h1>
     <p class="sub"><span data-bind="date">—</span><span data-bind="flags"></span></p>
-    <p class="take">Across <b data-bind="tests">—</b> tests, the participant&#39;s average success rate was <b data-bind="avg">—</b>.
-      The lowest score was on <b data-bind="lowestTest">—</b> (<b data-bind="lowestRate">—</b>).</p>
+    <p class="gnote" id="savednote" hidden></p>
     <p class="gnote" id="gnote" hidden>Grey columns show group values. They fill in when data files from 2 or more participants are loaded (use <b>Load data files</b>).</p>
     <p class="err" id="error" hidden></p>
-    <div id="drop" class="drop"><b>Drop the session data file(s) here</b><br>Files named like CTB_P001_20261205-2018.csv, saved by the battery. Files stay on this computer.</div>
+    <div id="drop" class="drop"><b>Drop the session data file(s) here</b><br>Files named like CTB_P001_2026-12-05-2018.csv. Files stay on this computer.</div>
   </header>
 
   <section>
@@ -158,7 +157,7 @@
         <thead><tr>
           <th data-sort="test">Test</th><th data-sort="domain">Domain</th><th data-sort="measure">Counts as success</th>
           <th data-sort="correct" class="num">Successes</th><th data-sort="total" class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words, puzzles)</span></th><th data-sort="rate" class="num">Success %</th><th data-sort="groupMean" class="num cmpcol">Group<br>success %</th><th data-sort="median_rt" class="num">Median RT (ms)</th><th data-sort="groupRt" class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
-                  <th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th><th class="cmpcol">Group main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th>
+                  <th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th>
                   <th data-sort="fbd" class="fbcol">Participant feedback<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(ratings 1–5)</span></th><th data-sort="comments" class="fbcol">Feedback comments</th>
         </tr></thead>
         <tbody id="table-body"></tbody>
@@ -171,19 +170,19 @@
     <summary>How success is defined for each test</summary>
     <ul>
       <li>Only test trials are counted; practice trials are left out.</li>
-      <li>Median RT over successful trials only.</li>
-      <li>Group: all loaded sessions of the same kind, including this participant: real sessions only with real sessions of the same battery version and session type (full or quick-check); example data only with example data.</li>
-      <li>Group success %: mean of the participants&#39; success rates.</li>
-      <li>Group median RT: mean of the participants&#39; median RTs.</li>
-      <li>Main scores: the scores each test&#39;s comment in the battery names (e.g. stop-signal RT, span, learning score); the first one, in bold, is the main measure. Group main scores (grey column next to it) are the same scores averaged across the group.</li>
-      <li>Participant feedback: answers given after each test (1 = very easy / not at all engaging / not at all enjoyable, 5 = very difficult / very engaging / very enjoyable), with the group mean in brackets; for “Done before”, the bracket shows the % of the group who said yes. Simple and choice reaction time share one answer, as do word recall and word recognition.</li>
+      <li>Median RT only counted over successful trials.</li>
+      <li>Group: all loaded sessions of the same kind, including this participant.</li>
+      <li>Group success %: mean of all loaded participants&#39; success rates.</li>
+      <li>Group median RT: mean of all loaded participants&#39; median RTs.</li>
+      <li>Main scores: the scores defined in each test&#39;s comment (see Researcher settings); the first one, in bold, is the main measure. Group values (in brackets) are the same scores averaged across the group.</li>
+      <li>Participant feedback: answers given after each test (1 = very easy / not at all engaging / not at all enjoyable, 5 = very difficult / very engaging / very enjoyable), with the group mean in brackets; for “Done before”, the bracket shows the % of the group who said yes.</li>
       <li>Chart: the number at the end of each bar is the participant’s success %; the dotted line and the grey “group” number show the group mean.</li>
-      <li>Stop signal: successful go responses and successful stops, counted together.</li>
-      <li>Tower of Hanoi and Tower of London: puzzles solved.</li>
+      <li>Stop signal: successful go responses and successful stops are counted together.</li>
+      <li>Tower of Hanoi, Tower of London and Matrix reasoning: puzzles solved, out of 12 each (3, 3 and 4 respectively in quick-check sessions).</li>
       <li>Trail making: parts A and B completed.</li>
       <li>Psychomotor vigilance: responses, excluding lapses (355 ms or slower) and false starts.</li>
       <li>Iowa gambling: share of picks from the advantageous decks C and D.</li>
-      <li>Word recall: list A words recalled across learning, immediate and delayed recall, out of 15 per trial (5 in quick-check sessions).</li>
+      <li>Word recall: list A words recalled across different phases (learning, immediate and delayed recall), out of 15 per trial (5 in quick-check sessions).</li>
       <li>Word recognition: correct yes/no answers.</li>
     </ul>
   </details>
@@ -194,7 +193,7 @@
    3. LOGIC — parse CSV → score each test → summary.
    Pure functions, no DOM access.
    ============================================================ */
-const DOMAINS = ['Attention & inhibition', 'Working memory', 'Processing speed', 'Planning & flexibility', 'Verbal memory'];
+const DOMAINS = ['Attention & inhibition', 'Working memory', 'Processing speed', 'Planning, reasoning & flexibility', 'Verbal memory'];
 let LIST_A_WORDS = 15;   // set per session: 15 words, or 5 in quick-check sessions
 
 function parseCSV(text) {
@@ -240,6 +239,7 @@ const TESTS = [
   {test: 'Simple reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'simple_choice_reaction_time' && r.condition === 'simple', ok: isCorrect, rt: true},
   {test: 'Choice reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'simple_choice_reaction_time' && r.condition === 'choice', ok: isCorrect, rt: true},
   {test: 'Digit symbol substitution', domain: 2, measure: 'Correct digit for symbol', pick: (r) => r.task === 'digit_symbol_substitution', ok: isCorrect, rt: true},
+  {test: 'Matrix reasoning', domain: 3, measure: 'Puzzle solved (right piece chosen)', pick: (r) => r.task === 'matrix_reasoning', ok: isCorrect, rt: true},
   {test: 'Serial reaction time', domain: 2, measure: 'Correct key pressed', pick: (r) => r.task === 'serial_reaction_time', ok: isCorrect, rt: true},
   {test: 'Psychomotor vigilance', domain: 2, measure: 'Response with no lapse or false start', pick: (r) => r.task === 'psychomotor_vigilance_task',
     ok: (r) => r.condition === 'stimulus' && num(r.pvt_lapse) === 0 && num(r.pvt_false_start) === 0, rt: true},
@@ -349,6 +349,7 @@ function mainScores(trials) {
   { const rs = by('simple_choice_reaction_time');
     add('Simple reaction time', 'Mean RT', corrRT(rs.filter((r) => r.condition === 'simple')), 'ms');
     add('Choice reaction time', 'Mean RT', corrRT(rs.filter((r) => r.condition === 'choice')), 'ms'); }
+  { const rs = by('matrix_reasoning'); if (rs.length) add('Matrix reasoning', `Puzzles solved (of ${rs.length})`, rs.filter(isCorrect).length); }
   { const rs = by('digit_symbol_substitution'); if (rs.length) add('Digit symbol substitution', info.quick_check_mode === '1' ? 'Correct in 20 s' : 'Correct in 90 s', rs.filter(isCorrect).length); }
   { const rs = by('serial_reaction_time'), blocks = [...new Set(rs.map((r) => r.block))].sort((a, b) => (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0));
     const Rb = blocks.map((b) => corrRT(rs.filter((r) => r.block === b)));
@@ -437,7 +438,7 @@ function renderChart(scores) {
   rows.forEach((r) => { const t = svgEl('text', {class: 'lab'}, svg); t.textContent = r.test; maxL = Math.max(maxL, t.getComputedTextLength()); t.remove(); });
   // Narrow screens: test name sits above its bar, so the bar can use the full width.
   const hasG = rows.some((r) => r.groupMean != null);
-  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = hasG ? 118 : 42;
+  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = hasG ? 138 : 42;
   const x = (v) => left + (W - right - left) * v / 100;
   const band = narrow ? 18 : rowH * 0.78, yOf = (i) => top + i * rowH + (narrow ? rowH - band - 3 : (rowH - band) / 2);
 
@@ -458,7 +459,7 @@ function renderChart(scores) {
     // Participant value right at the end of the bar; group value (if any) after it, muted. A halo keeps text readable over the dashed line.
     const val = svgEl('text', {class: 'val', x: x(r.rate) + 5, y: yc, dy: '0.35em'}, svg);
     const pv = svgEl('tspan', {}, val); pv.textContent = r.rate + '%';
-    if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `group ${r.groupMean}%`; }
+    if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `(group: ${r.groupMean}%)`; }
   });
 }
 
@@ -496,12 +497,8 @@ function renderTable(scores, trials) {
       if (!r.main.length) td.textContent = '—';
       r.main.forEach((m, i) => { const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
         const a = document.createElement('span'); a.textContent = `${m.name}: ${m.value}${u(m)}`; line.append(a);
-        td.append(line); });
-      // Group main scores: same lines, same order, in their own grey column
-      const tg = tr.insertCell(); tg.className = 'mainc cmp';
-      if (!r.main.length) tg.textContent = '—';
-      r.main.forEach((m, i) => { const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
-        line.textContent = m.group != null ? `${m.name}: ${m.group}${u(m)}` : '—'; tg.append(line); }); }
+        if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group: ${m.group}${u(m)})`; line.append(g); }
+        td.append(line); }); }
     feedbackCells(tr, r, fbBy);
   });
   document.getElementById('gnote').hidden = GROUP.n >= 2;
@@ -525,7 +522,7 @@ function feedbackCells(tr, r, fbBy) {
         ['Done before', f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—', g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '%' : '—']]
     .forEach(([name, v, gv]) => { const line = document.createElement('div'); line.className = 'ms';
       const a = document.createElement('span'); a.textContent = `${name}: ${v ?? '—'}`; line.append(a);
-      if (on) { const s2 = document.createElement('span'); s2.className = 'cmp'; s2.textContent = ` (group ${gv})`; line.append(s2); }
+      if (on) { const s2 = document.createElement('span'); s2.className = 'cmp'; s2.textContent = ` (group: ${gv})`; line.append(s2); }
       td.append(line); });
   const tc = tr.insertCell(); tc.className = 'fbc fbcol'; tc.textContent = f && f.comments ? f.comments : '—';
 }
@@ -587,6 +584,9 @@ function makeFakeSession() {
   const spanTask = (task, cond, from, to, cap) => { for (let len = from; len <= to; len++) { let ok = 0;
     for (let k = 0; k < 2; k++) { const c = P(1.3 - (len - from) * 0.16 - (cap || 0)); ok += c; add(task, {condition: cond, sequence_length: len, response_is_correct_1yes_0no: c ? 1 : 0}); }
     if (!ok) break; } };
+  // Matrix reasoning: 12 puzzles, 30 s each, from easier to harder
+  for (let i = 0; i < 12; i++) { const to = R() < 0.03, ok = !to && R() < Math.min(0.97, Math.max(0.15, 0.95 - i * 0.055 + skill * 0.2));
+    add('matrix_reasoning', {block: 'test', condition: i < 4 ? 'easier' : i < 8 ? 'medium' : 'harder', response_is_correct_1yes_0no: ok ? 1 : 0, no_response_before_timeout: to ? 1 : 0, reaction_time_ms: to ? '' : rt(9000 + i * 1200, 3500)}); }
   spanTask('digit_span', 'forward', 3, 9); spanTask('digit_span', 'backward', 2, 8, 0.1); spanTask('corsi_block_tapping', 'forward', 2, 9, 0.05);
   // 2-back: 2 blocks of 22 letters, 7 targets
   for (let b = 1; b <= 2; b++) shuf([...Array(7).fill('target'), ...Array(15).fill('nontarget')]).forEach((c) => {
@@ -598,9 +598,10 @@ function makeFakeSession() {
   // Trail making
   const tA = Math.round((30 - skill * 12 + gauss() * 5) * 1000 / speed * 0.9), tB = Math.round(tA * (2.1 - skill * 0.5 + gauss() * 0.2));
   add('trail_making', {condition: 'A', part_completed: 1, completion_time_ms: tA}); add('trail_making', {condition: 'B', part_completed: 1, completion_time_ms: tB});
-  // Towers: Hanoi 2 test problems (3 and 4 disks); London 12 problems
-  [[3, 7], [4, 15]].forEach(([d, min]) => { const solved = P(0.92), extra = solved ? (P(0.55) ? 0 : 2 + Math.round(R() * 8)) : 4 * min - min;
-    add('tower_of_hanoi', {condition: d + ' disks', minimum_moves_needed: min, moves_made: min + extra, problem_solved: solved ? 1 : 0, solved_in_minimum_moves: solved && extra === 0 ? 1 : 0}); });
+  // Towers: Hanoi 12 problems (3 then 4 disks, 5–15 moves); London 12 problems
+  [[3, 5], [3, 5], [3, 6], [3, 6], [3, 7], [3, 7], [4, 9], [4, 10], [4, 11], [4, 12], [4, 13], [4, 15]].forEach(([d, min], i) => {
+    const solved = P(1.02 - min * 0.025), extra = solved ? (P(1.1 - min * 0.05) ? 0 : 2 + Math.round(R() * 6)) : 4 * min - min;
+    add('tower_of_hanoi', {condition: `${d} disks, ${i % 2 ? 'flat' : 'tower'} goal`, minimum_moves_needed: min, moves_made: min + extra, problem_solved: solved ? 1 : 0, solved_in_minimum_moves: solved && extra === 0 ? 1 : 0}); });
   [2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5].forEach((min) => { const solved = P(1.05 - min * 0.05), extra = solved ? (P(1.15 - min * 0.15) ? 0 : 2) : 3 * min;
     add('tower_of_london', {condition: min + '-move', minimum_moves_needed: min, moves_made: min + extra, problem_solved: solved ? 1 : 0, solved_in_minimum_moves: solved && extra === 0 ? 1 : 0}); });
   // Iowa gambling: 100 choices, shifting towards the good decks
@@ -616,7 +617,7 @@ function makeFakeSession() {
   // Feedback after each test (Rey asked once, after its delayed part)
   const TIPS = ['', '', '', 'Instructions were clear.', 'Took a moment to get the keys right.', 'Hard to stay focused near the end.', 'Fun!'];
   [['simple_choice_reaction_time', 2, 3], ['psychomotor_vigilance_task', 2, 2], ['digit_symbol_substitution', 3, 3], ['serial_reaction_time', 2, 2], ['stroop', 3, 3],
-   ['posner_cueing', 2, 2], ['eriksen_flanker', 2, 3], ['go_no_go', 2, 3], ['stop_signal', 4, 3], ['digit_span', 3, 3], ['n_back', 4, 3], ['corsi_block_tapping', 3, 4],
+   ['posner_cueing', 2, 2], ['eriksen_flanker', 2, 3], ['go_no_go', 2, 3], ['stop_signal', 4, 3], ['digit_span', 3, 3], ['n_back', 4, 3], ['corsi_block_tapping', 3, 4], ['matrix_reasoning', 4, 4],
    ['card_sorting_wcst64', 4, 4], ['trail_making', 3, 4], ['tower_of_hanoi', 3, 4], ['tower_of_london', 3, 4], ['iowa_gambling_task', 3, 4], ['rey_avlt_delayed', 4, 3]]
     .forEach(([task, d, e]) => { const before = R() < (task === 'stroop' || task === 'trail_making' ? 0.3 : 0.08), cl = (v) => Math.max(1, Math.min(5, Math.round(v + gauss() * 0.8)));
       add(task, {block: 'feedback', condition: 'feedback', feedback_difficulty_1to5: cl(d), feedback_engagement_1to5: cl(e), feedback_enjoyment_1to5: cl(e - 0.3), feedback_done_before: before ? 'yes' : 'no',
@@ -630,7 +631,7 @@ function makeFakeSession() {
 const TASK_TITLE = { simple_choice_reaction_time: 'Simple & choice reaction time', psychomotor_vigilance_task: 'Psychomotor vigilance', digit_symbol_substitution: 'Digit symbol substitution',
   serial_reaction_time: 'Serial reaction time', stroop: 'Stroop', posner_cueing: 'Posner cueing', eriksen_flanker: 'Eriksen flanker', go_no_go: 'Go / No-go', stop_signal: 'Stop signal',
   digit_span: 'Digit span', n_back: '2-back', corsi_block_tapping: 'Corsi block tapping', card_sorting_wcst64: 'Card sorting (WCST)', trail_making: 'Trail making',
-  tower_of_hanoi: 'Tower of Hanoi', tower_of_london: 'Tower of London', iowa_gambling_task: 'Iowa gambling task', rey_avlt_delayed: 'Rey word list', rey_avlt: 'Rey word list' };
+  matrix_reasoning: 'Matrix reasoning', tower_of_hanoi: 'Tower of Hanoi', tower_of_london: 'Tower of London', iowa_gambling_task: 'Iowa gambling task', rey_avlt_delayed: 'Rey word list', rey_avlt: 'Rey word list' };
 const feedbackOf = (trials) => trials.filter((r) => r.block === 'feedback').map((r) => ({
   task: r.task, test: TASK_TITLE[r.task] || r.task, difficulty: num(r.feedback_difficulty_1to5), engagement: num(r.feedback_engagement_1to5), enjoyment: num(r.feedback_enjoyment_1to5),
   before: r.feedback_done_before || '', details: r.feedback_done_before_details || '', comments: r.feedback_comments || '' }));
@@ -712,16 +713,20 @@ function addText(text) {
   rows.forEach((r) => { const k = `${r.participant_id} · ${r.session_id}`; if (!SESSIONS.has(k)) SESSIONS.set(k, []); SESSIONS.get(k).push(r); });
   refreshSessions(`${rows[0].participant_id} · ${rows[0].session_id}`); return true;
 }
+function savedNote(name) {           // reminder that the battery already downloaded this session's data file
+  const el = document.getElementById('savednote'); if (!el) return;
+  el.textContent = `Reminder: this session's data has already been downloaded to this computer${name ? ` (${name})` : ''}.`; el.hidden = false;
+}
 if (/[?&]session\b/.test(location.search)) {
   let got = false;
   window.addEventListener('message', (e) => {
     if (got || !e.data || e.data.type !== 'ctb-session' || typeof e.data.csv !== 'string') return;
-    got = addText(e.data.csv);
+    got = addText(e.data.csv); if (got) savedNote(e.data.name);
   });
   try { window.opener && window.opener.postMessage({type: 'ctb-ready'}, '*'); } catch (e) {}
   setTimeout(() => {
     if (got) return;
-    try { const h = JSON.parse(localStorage.getItem('ctb_handoff') || 'null'); if (h && Date.now() - h.t < 10 * 60000) got = addText(h.csv); } catch (e) {}
+    try { const h = JSON.parse(localStorage.getItem('ctb_handoff') || 'null'); if (h && Date.now() - h.t < 10 * 60000) { got = addText(h.csv); if (got) savedNote(h.name); } } catch (e) {}
     if (!got) { const el = document.getElementById('error'); el.textContent = 'The session data did not arrive from the battery. Use Load data files to open the data file it downloaded.'; el.hidden = false; }
   }, 1500);
 }
