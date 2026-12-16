@@ -1,11 +1,11 @@
 # Cognitive test battery
 
-A browser-based battery of 19 classic cognitive tests (attention, memory, reaction time, reasoning, planning and decision-making), with a data dashboard.
+A browser-based battery of 19 classic cognitive tests (attention, memory, reaction time, reasoning, planning and decision-making), with a results viewer.
 
 ## Files
 
 - `cognitive_battery.html`: the battery. Open it in Chrome, Edge, Firefox or Safari on a laptop or desktop computer with a keyboard (and a mouse if possible). It works offline.
-- `battery_dashboard.html`: the results dashboard. Open it and load one or more data files saved by the battery.
+- `battery_dashboard.html`: the results viewer (linked from the homepage as "Results viewer"). Open it and load one or more data files saved by the battery.
 
 ## Data
 

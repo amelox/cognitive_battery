@@ -39,11 +39,12 @@ h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:bala
 .htitle{margin:0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:clamp(44px,6vw,64px);line-height:1.05;letter-spacing:-.01em}
 .hintro{font-size:15.5px;color:var(--mute);max-width:480px;margin:18px 0 0;line-height:1.6}
 .homebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:480px}
-.hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);cursor:default;font:inherit}
 .hb b{font-size:17px;font-weight:600}.hb .hd b{font-size:inherit;font-weight:600}.hb .hd{font-size:13px;font-style:italic;line-height:1.4;margin-top:6px;max-width:26ch;text-wrap:pretty}.hb span{font-size:14px;color:var(--mute)}
 .hb.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}.hb.pri span{color:var(--accink);opacity:.85}
 .hb:focus-visible,.hadv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.hadv{margin-top:16px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
+.hlinks{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:16px}.hlinks .hadv{margin-top:0;line-height:1.4}.hlinks a.hadv{padding:0;color:color-mix(in srgb,var(--mute) 65%,var(--bg))}.hlinks button.hadv{padding-bottom:1px}a.hadv{text-decoration:none;display:inline-block}
+.hadv{margin-top:16px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);cursor:default}
 .hvtag{margin:8px 0 14px;font-size:12px;color:var(--mute)}.hvtag.hvend{margin:28px 0 0}
 
 .hex{display:block;text-decoration:none;margin-top:2px}.hadv span{display:inline-block}
@@ -76,7 +77,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}.tools-end{margin:20px 0 4px}.tools{gap:6px}.tools button{padding:0 11px}
 .tools button.on{background:light-dark(#dcf1ee,#11403c);border-color:var(--acc);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:default}
 
 .primary{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
 .primary:disabled{opacity:.45;cursor:not-allowed}
@@ -116,7 +117,7 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .q{margin:20px 0}.ql{display:block;font-weight:600;margin-bottom:8px}.ql i{font-weight:400;color:#a7abb0}
 .q.miss .ql{color:#ff6b60}.q.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:flex;align-items:center;gap:8px;border:1px solid #45484c;border-radius:8px;padding:8px 12px;min-height:44px;background:#26282b;cursor:pointer}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid #45484c;border-radius:8px;padding:8px 12px;min-height:44px;background:#26282b;cursor:default}
 .opts label:has(input:checked){border-color:#3cc3b8;background:#123b38}
 .fbf{max-width:660px;padding-top:20px;padding-bottom:40px}
 .fbhead{margin:0 0 14px}.fbhead h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:32px;margin:0 0 6px;letter-spacing:-.01em}
@@ -124,7 +125,7 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .fbcard{background:#26282b;border:1px solid #33363a;border-radius:16px;padding:16px 28px 4px}
 .fbq{margin:0 0 8px}.fbq .ql{font-weight:500;margin-bottom:16px;color:#e6e6e6}.fbq.miss .ql{color:#ff8a80}.fbq.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
 .lk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,520px);row-gap:2px;align-items:start}
-.lk label{display:grid;justify-items:center;gap:6px;cursor:pointer;position:relative;padding-bottom:2px}
+.lk label{display:grid;justify-items:center;gap:6px;cursor:default;position:relative;padding-bottom:2px}
 .lk input{position:absolute;opacity:0;pointer-events:none}
 .lk .dot{width:34px;height:34px;border-radius:50%;border:2px solid #6b7075;background:#26282b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#9a9ea3}
 .lk label:has(input:checked) .dot{background:#3cc3b8;border-color:#3cc3b8;color:#062a28;font-weight:700;box-shadow:0 0 0 5px rgba(60,195,184,.18)}
@@ -132,7 +133,7 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .lk label span{font-size:11.5px;color:#9a9ea3;text-align:center;line-height:1.25;max-width:84px}
 .lk label:has(input:checked) span{color:#e6e6e6}
 .fbseg{display:inline-flex;gap:10px}
-.fbseg label{cursor:pointer;position:relative}
+.fbseg label{cursor:default;position:relative}
 .fbseg input{position:absolute;opacity:0;pointer-events:none}
 .fbseg span{display:flex;align-items:center;justify-content:center;min-width:88px;height:42px;padding:0 18px;border:2px solid #6b7075;border-radius:999px;font-size:16px;font-weight:500;color:#d7dadd;box-sizing:border-box}
 .fbseg label:has(input:checked) span{background:#3cc3b8;border-color:#3cc3b8;color:#062a28;font-weight:600}
@@ -143,7 +144,7 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .kss{display:grid}.kss b{display:inline-block;width:1.4em}
 .qf input[type=number],.qf input[type=text],.qf select{background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;min-height:44px}
 .qf input[type=number]{width:120px}.qf input[type=text]{width:min(100%,360px)}
-.sndbtn,.qgo{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #6b7075;background:#2b2d30;color:#eee;cursor:pointer;margin-bottom:10px}
+.sndbtn,.qgo{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #6b7075;background:#2b2d30;color:#eee;cursor:default;margin-bottom:10px}
 .qgo{background:#3cc3b8;color:#062a28;border-color:#3cc3b8;font-weight:700;margin-top:20px;padding:0 28px}
 .qerr{color:#ff6b60;min-height:1em;margin:24px 0 0}
 body.running{cursor:none}
@@ -220,7 +221,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 #results .sub{color:var(--dmut);font-size:13px;margin:6px 0 0}#results .take{margin:12px 0 0}
 #results .qwarn{margin:10px 0 0;font-size:13px;background:#fff3a3;display:inline-block;padding:3px 8px;border-radius:4px}
 #results .rnotes{font-size:13px;color:var(--dmut);margin:8px 0 0}
-#results .ra{display:flex;gap:8px;flex-wrap:wrap}#results .ra button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border:1px solid #c9ccd0;border-radius:6px;background:#fff;color:#1f1e1b;cursor:pointer}
+#results .ra{display:flex;gap:8px;flex-wrap:wrap}#results .ra button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border:1px solid #c9ccd0;border-radius:6px;background:#fff;color:#1f1e1b;cursor:default}
 #results .dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 #results .dcard{background:var(--dpanel);border:1px solid var(--dline);border-radius:10px;padding:18px;min-width:0}
 #results .k{font-size:13px;color:var(--dmut)}#results .v{font-family:var(--dserif);font-size:34px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -236,24 +237,24 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 #results th{text-align:left;font-weight:600;color:var(--dmut);border-bottom:1px solid var(--dline);padding:6px 8px;white-space:nowrap}
 #results td{padding:6px 8px;border-bottom:1px solid var(--dline);vertical-align:top}
 #results .num{text-align:right}#results .low{color:var(--dbad);font-weight:600}#results th small{display:block;font-weight:400;font-size:.85em}
-#results details{font-size:13px;color:var(--dmut)}#results summary{cursor:pointer;color:var(--dfg)}
+#results details{font-size:13px;color:var(--dmut)}#results summary{cursor:default;color:var(--dfg)}
 .fsbox{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;text-align:center;background:#2b2410;border:1px solid #e8a33d;border-radius:12px;padding:16px 22px;color:#f1e3c4;font:15px system-ui,sans-serif;max-width:min(92vw,560px);z-index:5}
 .scr .txt p.thxd2{margin-top:6px;font-size:14px}.thxres{font:inherit;color:#8b8f94;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:default}
 .scr .txt p.thxd{margin-top:44px;font-size:14px;line-height:1.5;color:#8b8f94}
 .fsmid{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#2b2410;border:1px solid #e8a33d;border-radius:10px;padding:8px 10px 8px 16px;color:#f1e3c4;font:14px system-ui,sans-serif;z-index:6}
-.fsmid button{font:inherit;font-weight:700;min-height:34px;padding:0 14px;border-radius:7px;border:0;background:#e8a33d;color:#2b2410;cursor:pointer}
+.fsmid button{font:inherit;font-weight:700;min-height:34px;padding:0 14px;border-radius:7px;border:0;background:#e8a33d;color:#2b2410;cursor:default}
 .fsbox b{font-size:18px;color:#ffd38a}.fsbox div{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
-.fsbox button{font:inherit;min-height:40px;padding:0 16px;border-radius:8px;cursor:pointer}.fsgo{background:#e8a33d;color:#2b2410;border:0;font-weight:700}.fsno{background:none;color:#c9b48a;border:1px solid #6b5a33}
+.fsbox button{font:inherit;min-height:40px;padding:0 16px;border-radius:8px;cursor:default}.fsgo{background:#e8a33d;color:#2b2410;border:0;font-weight:700}.fsno{background:none;color:#c9b48a;border:1px solid #6b5a33}
 .mx{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:44px}.mxp{margin:0;color:#a7abb0;font-size:15px}
 .mxm{background:#fff;border-radius:8px;padding:6px;line-height:0}.mxm img{width:min(40vh,384px);height:auto}
 .mxfb{height:40px;display:flex;align-items:center;justify-content:center}.mxfb .fb{font-size:21px}.mxcd{font-size:28px;font-weight:700;color:#e8a33d}
-.mxo{display:flex;gap:18px}.mxo button{background:#fff;border:3px solid #6b7075;border-radius:8px;padding:4px;cursor:pointer;position:relative;line-height:0}
+.mxo{display:flex;gap:18px}.mxo button{background:#fff;border:3px solid #6b7075;border-radius:8px;padding:4px;cursor:default;position:relative;line-height:0}
 .mxo label{display:flex;flex-direction:column;align-items:center;gap:6px;color:#a7abb0;font:600 15px system-ui,sans-serif}
 .mxo button img{width:min(14vh,128px);height:auto}
 .mxo button:focus-visible{outline:3px solid #3cc3b8;outline-offset:2px}
 .homex{position:fixed;left:18px;top:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;cursor:default;min-height:32px;padding:0 6px}
 .homex.sure{color:#e8a33d}
-.rlink{position:fixed;right:18px;bottom:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;text-decoration:underline dotted;cursor:pointer;min-height:32px;padding:0 6px}
+.rlink{position:fixed;right:18px;bottom:14px;background:none;border:0;color:#5f6368;font:13px system-ui,sans-serif;text-decoration:underline dotted;cursor:default;min-height:32px;padding:0 6px}
 .rlink:focus-visible{color:#c9ccd0}
 .rpanel{max-width:760px;width:100%;padding:40px 20px 60px;text-align:left;cursor:auto;font-size:16px}
 .rpanel h1{font-size:32px;margin:0 0 4px}.rpanel h2{font-size:19px;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid #45484c}
@@ -263,11 +264,11 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 .savest .ok i{background:#0aac23}.savest .no i{background:#dc3c3d}
 .rbtns,.rfoot{display:flex;flex-wrap:wrap;gap:8px}.rfoot{margin-top:20px;justify-content:space-between}
 .rpanel p.rsave{margin:10px 0 0;font-size:14px;line-height:1.5;color:#8b8f94}.rpanel h2 i.opt{font-weight:400;font-size:15px;color:#a7abb0}
-.rpanel button{font:inherit;font-size:15px;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #45484c;background:#2b2d30;color:#e6e6e6;cursor:pointer}
+.rpanel button{font:inherit;font-size:15px;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #45484c;background:#2b2d30;color:#e6e6e6;cursor:default}
 .rpanel textarea{width:100%;min-height:90px;background:#111;color:#eee;border:1px solid #555;border-radius:6px;padding:10px;font:inherit;font-size:15px}
 .recrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex-basis:100%}
 .scr .demonote{display:inline-block;margin-top:6px;font-size:13px;color:#9aa0a6}
-.scr .vr{font:inherit;font-size:16px;min-height:44px;padding:0 22px;border-radius:6px;border:1px solid;cursor:pointer}
+.scr .vr{font:inherit;font-size:16px;min-height:44px;padding:0 22px;border-radius:6px;border:1px solid;cursor:default}
 .rpanel .vr,.end .vr,.scr .vr{background:#2b5f9e!important;border-color:#2b5f9e!important;color:#fff!important;font-weight:600}
 .scr .dlmsg{font-size:16px;color:#a7abb0}.scr .dlmsg b{color:#d7dadd;font-weight:600}
 @media print{body.showres>*:not(#results){display:none!important}#results{position:static;overflow:visible;background:#fff}#results .ra{display:none!important}}
@@ -287,7 +288,8 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
         <button type="button" class="hb pri" id="hShort"><b>Short demo</b><span>⏱️ 30 min</span><span class="hd">All tests in a shortened version, to get a feel for the battery.</span></button>
         <button type="button" class="hb" id="hFull"><b>Long demo</b><span>⏱️ 125 min</span><span class="hd">Full session, with all full tests selected. ⚠️ Note: this is very long.</span></button>
       </div>
-      <button type="button" class="hadv" id="hAdv">Researcher settings <span aria-hidden="true">→</span></button>
+      <div class="hlinks"><button type="button" class="hadv" id="hAdv">Researcher settings <span aria-hidden="true">→</span></button>
+        <a class="hadv" id="hRes" href="battery_dashboard.html">Results viewer <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="hlogo" role="img" aria-label="Logo placeholder"><!-- Replace this div's content with <img src="logo.png" alt="Lab name"> --><svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="16" fill="currentColor" opacity=".10"/><circle cx="160" cy="80" r="22" fill="currentColor" opacity=".30"/><path d="M30 190 L95 110 L135 160 L160 130 L210 190 Z" fill="currentColor" opacity=".38"/></svg></div>
   </div>
@@ -388,12 +390,16 @@ const MARS_IMG = {"5_ss1_M":"data:image/webp;base64,UklGRkYJAABXRUJQVlA4IDoJAAAw
                       gender "prefer to self-describe" removed; "which video games" text box added;
                       adult questionnaire age limited to 18–40; questionnaire: "tests done before" removed (asked after each test),
                       health list keeps only conditions compatible with eligibility; long demo: questions about today only (eligibility and questionnaire assumed done beforehand); eligibility screen off by default; both demos run the tests in a random order; saves through Claude's downloads when run as a Claude artifact; wording of descriptions, comments and instructions.
+   v1.9 (16 Dec 2026): Matrix reasoning (MaRs-IB, 12 puzzles) added; Tower of Hanoi 12 problems; welcome screen before the questions;
+                      redesigned feedback screen (labelled 1–5 scales, enjoyment, further thoughts); full-screen banner during tests
+                      (exits saved as full_screen_exited_at); thank-you screen shows the data file name; demos link to the results viewer;
+                      researcher panel simplified; homepage link to the results viewer; no hand cursor; wording of comments and instructions.
    v1.5 (5 Dec 2026): home page with short demo, long demo and advanced (researcher setup); demo sessions labelled in the data.
    v1.4 (3 Dec 2026): end of session = thank-you screen + discreet Researcher link; both data files auto-downloaded;
                       per-session browser backup until downloaded; warning before closing with unsaved data.
    v1.3 (3 Dec 2026): researcher results view after the session (data-quality checks and scores); shorter comments;
                       Corsi/digit sequences space-separated (Excel read 2-5-9 as a date); explicit Rey part names; UTF-8 CSV for Excel. */
-const BATTERY_VERSION = '1.8', BATTERY_DATE = '6 Dec 2026';
+const BATTERY_VERSION = '1.9', BATTERY_DATE = '16 Dec 2026';
 
 /* ============ TEST LIBRARY ============
    To attach a PDF to a citation, put the file next to this page (e.g. in a "pdfs" folder)

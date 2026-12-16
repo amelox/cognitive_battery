@@ -72,7 +72,7 @@
   .chart .gmean { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 3 2; }
   td.cmp { color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  th[data-sort] { cursor: pointer; user-select: none; }
+  th[data-sort] { cursor:default; user-select: none; }
   th[data-sort].sorted { color: var(--fg); }
   th .arr { font-size: .8em; margin-left: 3px; }
   th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: bottom; }
@@ -82,16 +82,16 @@
   .low { color: var(--bad); font-weight: 600; }
   .err { color: var(--bad); font-size: 13px; }
   details { font-size: 13px; color: var(--muted); }
-  summary { cursor: pointer; color: var(--fg); }
+  summary { cursor:default; color: var(--fg); }
   details ul { padding-left: 18px; margin: 8px 0 0; }
 .loader { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.fakebtn { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor: pointer; }
+.fakebtn { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px dashed #c9b23c; border-radius: 6px; background: #fff8c4; color: #5c5000; cursor:default; }
 
 @media (prefers-color-scheme: dark) { .fakebtn { background: #3a3510; border-color: #8a7a20; color: #f2e48a; }  }
   td.mainc { min-width: 220px; } td.mainc .ms { font-size: 12.5px; line-height: 1.4; } td.mainc .ms.first { font-weight: 600; } td.mainc .cmp { font-weight: 400; color: var(--muted); }
   td.mainc.cmp { min-width: 190px; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 22px; font-size: 13px; }
-  .tbtn { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .tbtn { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor:default; }
   
   .tpick { color: var(--muted); } .tpick select { font: inherit; margin-left: 4px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
   .homelnk { color: var(--muted); text-decoration: none; margin-right: 6px; cursor: default; } 
@@ -102,6 +102,7 @@
   body.groupview .card .n:not(.gonly), body.groupview .pcol { display: none; }
   body.groupview .gcol { border-left: 0; padding-left: 0; }
   body.groupview .gcol .v, body.groupview .gcol .vs { color: var(--fg); }
+  .chart .glab { fill: var(--muted); fill-opacity: .8; font-size: 11px; }
   .chart .pdot { fill: var(--muted); fill-opacity: .75; stroke: var(--panel); stroke-width: .8; }
   .legend .pdotk { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 75%, transparent); margin: 0 6px 0 2px; vertical-align: 0; }
   table.grid { font-size: 13px; } table.grid th.rot { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; padding: 6px 4px; vertical-align: bottom; text-align: left; }
@@ -479,7 +480,7 @@ function renderChart(scores) {
     // Participant value right at the end of the bar; group value (if any) after it, muted. A halo keeps text readable over the dashed line.
     if (r.dots) r.dots.forEach((d) => svgEl('circle', {class: 'pdot', cx: x(d), cy: yc, r: 2.6}, svg));   // one dot per participant
     const val = svgEl('text', {class: 'val', x: r.dots ? x(100) + 10 : x(r.rate) + 5, y: yc, dy: '0.35em'}, svg);
-    const pv = svgEl('tspan', {}, val); pv.textContent = (r.dots ? 'group ' : '') + r.rate + '%';
+    const pv = svgEl('tspan', r.dots ? {class: 'glab'} : {}, val); pv.textContent = (r.dots ? 'group ' : '') + r.rate + '%';   // group view: muted, like the group values elsewhere
     if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `(group ${r.groupMean}%)`; }
   });
 }
@@ -549,7 +550,7 @@ function feedbackCells(tr, r, fbBy) {
 }
 
 
-/* Fake data for demonstrations: rows in the same format as a battery data file (version 1.8). */
+/* Fake data for demonstrations: rows in the same format as a battery data file (version 1.9). */
 let fakeCount = 0;
 function makeFakeSession() {
   fakeCount++;
