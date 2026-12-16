@@ -40,7 +40,7 @@ h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:bala
 .hintro{font-size:15.5px;color:var(--mute);max-width:480px;margin:18px 0 0;line-height:1.6}
 .homebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:480px}
 .hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
-.hb b{font-size:17px;font-weight:600}.hb .hd{font-size:13px;font-style:italic;line-height:1.4;margin-top:6px;max-width:26ch;text-wrap:pretty}.hb span{font-size:14px;color:var(--mute)}
+.hb b{font-size:17px;font-weight:600}.hb .hd b{font-size:inherit;font-weight:600}.hb .hd{font-size:13px;font-style:italic;line-height:1.4;margin-top:6px;max-width:26ch;text-wrap:pretty}.hb span{font-size:14px;color:var(--mute)}
 .hb.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}.hb.pri span{color:var(--accink);opacity:.85}
 .hb:focus-visible,.hadv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hadv{margin-top:16px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
@@ -118,29 +118,27 @@ dd a{color:var(--acc);text-underline-offset:2px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{display:flex;align-items:center;gap:8px;border:1px solid #45484c;border-radius:8px;padding:8px 12px;min-height:44px;background:#26282b;cursor:pointer}
 .opts label:has(input:checked){border-color:#3cc3b8;background:#123b38}
-.fbf{max-width:640px;padding-top:56px}.fbf h1{margin-bottom:22px}
-.fbeye{margin:0 0 6px;color:#a7abb0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.fbq{margin:0 0 18px}.fbq .ql{margin-bottom:10px}.fbq.miss .ql{color:#ff6b60}.fbq.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
-.lk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,480px);row-gap:2px}
-.lkline{position:absolute;left:10%;right:10%;top:15px;height:2px;background:#45484c}
+.fbf{max-width:660px;padding-top:20px;padding-bottom:40px}
+.fbhead{margin:0 0 14px}.fbhead h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:32px;margin:0 0 6px;letter-spacing:-.01em}
+.fbhead p{margin:0;color:#c9ccd0;font-size:17px;line-height:1.5}.fbhead b{color:#eee;font-weight:600}
+.fbcard{background:#26282b;border:1px solid #33363a;border-radius:16px;padding:16px 28px 4px}
+.fbq{margin:0 0 8px}.fbq .ql{font-weight:500;margin-bottom:16px;color:#e6e6e6}.fbq.miss .ql{color:#ff8a80}.fbq.miss .ql::after{content:' (please answer)';font-weight:400;font-size:14px}
+.lk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,520px);row-gap:2px;align-items:start}
 .lk label{display:grid;justify-items:center;gap:6px;cursor:pointer;position:relative;padding-bottom:2px}
 .lk input{position:absolute;opacity:0;pointer-events:none}
-.lk .dot{width:28px;height:28px;border-radius:50%;border:2px solid #8a8f94;background:#1f2124;box-sizing:border-box}
-.lk label span{font-size:15px;color:#a7abb0}
-.lk label:has(input:checked) .dot{background:#3cc3b8;border-color:#3cc3b8;box-shadow:inset 0 0 0 4px #1f2124}
-.lk label:has(input:checked) span{color:#eee;font-weight:700}
+.lk .dot{width:34px;height:34px;border-radius:50%;border:2px solid #6b7075;background:#26282b;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#9a9ea3}
+.lk label:has(input:checked) .dot{background:#3cc3b8;border-color:#3cc3b8;color:#062a28;font-weight:700;box-shadow:0 0 0 5px rgba(60,195,184,.18)}
 .lk label:has(input:focus-visible) .dot{outline:2px solid #3cc3b8;outline-offset:3px}
-.lk em{font-style:normal;font-size:14px;color:#a7abb0;text-align:center;line-height:1.25;white-space:nowrap}.lklo{grid-column:1}.lkhi{grid-column:5}
-.fbrow{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;gap:12px}.fba{font-size:14px;color:#a7abb0;line-height:1.25}.fbrow .fba:first-child{text-align:right;min-width:5.5em}
-.fbseg{display:inline-flex;border:1px solid #45484c;border-radius:10px;overflow:hidden;background:#26282b}
-.fbseg label{cursor:pointer;position:relative}.fbseg label+label{border-left:1px solid #45484c}
+.lk label span{font-size:11.5px;color:#9a9ea3;text-align:center;line-height:1.25;max-width:84px}
+.lk label:has(input:checked) span{color:#e6e6e6}
+.fbseg{display:inline-flex;gap:10px}
+.fbseg label{cursor:pointer;position:relative}
 .fbseg input{position:absolute;opacity:0;pointer-events:none}
-.fbseg span{display:flex;align-items:center;justify-content:center;min-width:52px;height:46px;font-size:17px;font-weight:600;color:#d7dadd}
-.fbyn span{min-width:84px}
-.fbseg label:has(input:checked){background:#3cc3b8}.fbseg label:has(input:checked) span{color:#062a28}
-.fbseg label:has(input:focus-visible){outline:2px solid #3cc3b8;outline-offset:-4px}
-.fbf textarea{margin-top:0}.fbf textarea::placeholder{color:#6f7479}
-.fbend{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}.fbend .qerr{margin:0}.fbend .qgo{margin:0 0 0 auto}
+.fbseg span{display:flex;align-items:center;justify-content:center;min-width:88px;height:42px;padding:0 18px;border:2px solid #6b7075;border-radius:999px;font-size:16px;font-weight:500;color:#d7dadd;box-sizing:border-box}
+.fbseg label:has(input:checked) span{background:#3cc3b8;border-color:#3cc3b8;color:#062a28;font-weight:600}
+.fbseg label:has(input:focus-visible) span{outline:2px solid #3cc3b8;outline-offset:3px}
+.qf.fbf textarea{margin-top:0;background:#1f2124;border:1px solid #45484c;border-radius:10px;padding:10px 12px;line-height:1.45}.qf.fbf textarea::placeholder{color:#7d8186}
+.fbend{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}.fbend .qerr{margin:0}.fbend .qgo{margin:0 0 0 auto;border-radius:999px}
 .qf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;resize:vertical}
 .kss{display:grid}.kss b{display:inline-block;width:1.4em}
 .qf input[type=number],.qf input[type=text],.qf select{background:#111;color:#eee;border:1px solid #6b7075;border-radius:6px;padding:8px 10px;font:inherit;font-size:16px;min-height:44px}
@@ -240,6 +238,10 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 #results .num{text-align:right}#results .low{color:var(--dbad);font-weight:600}#results th small{display:block;font-weight:400;font-size:.85em}
 #results details{font-size:13px;color:var(--dmut)}#results summary{cursor:pointer;color:var(--dfg)}
 .fsbox{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;text-align:center;background:#2b2410;border:1px solid #e8a33d;border-radius:12px;padding:16px 22px;color:#f1e3c4;font:15px system-ui,sans-serif;max-width:min(92vw,560px);z-index:5}
+.scr .txt p.thxd2{margin-top:6px;font-size:14px}.thxres{font:inherit;color:#8b8f94;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:default}
+.scr .txt p.thxd{margin-top:44px;font-size:14px;line-height:1.5;color:#8b8f94}
+.fsmid{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#2b2410;border:1px solid #e8a33d;border-radius:10px;padding:8px 10px 8px 16px;color:#f1e3c4;font:14px system-ui,sans-serif;z-index:6}
+.fsmid button{font:inherit;font-weight:700;min-height:34px;padding:0 14px;border-radius:7px;border:0;background:#e8a33d;color:#2b2410;cursor:pointer}
 .fsbox b{font-size:18px;color:#ffd38a}.fsbox div{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
 .fsbox button{font:inherit;min-height:40px;padding:0 16px;border-radius:8px;cursor:pointer}.fsgo{background:#e8a33d;color:#2b2410;border:0;font-weight:700}.fsno{background:none;color:#c9b48a;border:1px solid #6b5a33}
 .mx{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:44px}.mxp{margin:0;color:#a7abb0;font-size:15px}
@@ -259,7 +261,8 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
 .savest{list-style:none;padding:0;margin:0 0 12px}.savest li{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px}
 .savest i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:800}
 .savest .ok i{background:#0aac23}.savest .no i{background:#dc3c3d}
-.rbtns,.rfoot{display:flex;flex-wrap:wrap;gap:8px}.rfoot{margin-top:36px;justify-content:space-between}
+.rbtns,.rfoot{display:flex;flex-wrap:wrap;gap:8px}.rfoot{margin-top:20px;justify-content:space-between}
+.rpanel p.rsave{margin:10px 0 0;font-size:14px;line-height:1.5;color:#8b8f94}.rpanel h2 i.opt{font-weight:400;font-size:15px;color:#a7abb0}
 .rpanel button{font:inherit;font-size:15px;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #45484c;background:#2b2d30;color:#e6e6e6;cursor:pointer}
 .rpanel textarea{width:100%;min-height:90px;background:#111;color:#eee;border:1px solid #555;border-radius:6px;padding:10px;font:inherit;font-size:15px}
 .recrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex-basis:100%}
@@ -282,7 +285,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 8px;border:1px solid #777;b
       <div id="recoverHome" class="recover"></div>
       <div class="homebtns">
         <button type="button" class="hb pri" id="hShort"><b>Short demo</b><span>⏱️ 30 min</span><span class="hd">All tests in a shortened version, to get a feel for the battery.</span></button>
-        <button type="button" class="hb" id="hFull"><b>Long demo</b><span>⏱️ 125 min</span><span class="hd">Full session as a participant would do it.</span></button>
+        <button type="button" class="hb" id="hFull"><b>Long demo</b><span>⏱️ 125 min</span><span class="hd">Full session, with all full tests selected. ⚠️ Note: this is very long.</span></button>
       </div>
       <button type="button" class="hadv" id="hAdv">Researcher settings <span aria-hidden="true">→</span></button>
     </div>
@@ -381,7 +384,7 @@ const MARS_IMG = {"5_ss1_M":"data:image/webp;base64,UklGRkYJAABXRUJQVlA4IDoJAAAw
                       Tower of Hanoi: 12 problems (3 and 4 disks, tower and flat goals, 5–15 moves) following Humes et al. (1997);
                       welcome screen before the eligibility / questionnaire screens;
                       homepage: version moved to the end, "Advanced – researcher settings" link, durations shown with a timer icon, link to example results removed; test comments revised;
-                      feedback page redesigned (one row per rating, "how enjoyable" added, one comment box);
+                      feedback page redesigned (thank-you intro, softer card layout, "Any thoughts on this test?" box; one row per rating, "how enjoyable" added);
                       gender "prefer to self-describe" removed; "which video games" text box added;
                       adult questionnaire age limited to 18–40; questionnaire: "tests done before" removed (asked after each test),
                       health list keeps only conditions compatible with eligibility; long demo: questions about today only (eligibility and questionnaire assumed done beforehand); eligibility screen off by default; both demos run the tests in a random order; saves through Claude's downloads when run as a Claude artifact; wording of descriptions, comments and instructions.
@@ -514,7 +517,7 @@ const TASKS = [
    introduced:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'}],
    mostCited:[{label:'Shallice (1982)', q:'Shallice 1982 specific impairments of planning'},{label:'Culbertson & Zillmer (2001)', q:'Culbertson Zillmer 2001 Tower of London Drexel University TOL-DX'}],
    comments:'Original study (Shallice, 1982): physical board and balls. Here: 3 balls, moved by clicking the pegs. 12 problems as in Shallice (1982): two 2-move, two 3-move, four 4-move and four 5-move problems. The 12 problems are the same for all participants and in the same order. Problem ends if not solved after 3 min or 4 × the minimum number of moves (arbitrary number to avoid getting stuck; same rule as Tower of Hanoi).',
-   instructions:'<p>You will see three pegs of different heights with red, green and blue balls. The tall peg holds 3 balls, the middle peg 2 and the short peg 1.</p><p>Make your board look like the <b>goal</b> picture shown above it. Click a peg to pick up its top ball, then click another peg to put it there.</p><p>Each problem tells you the smallest number of moves needed. Try to solve it in that number. <b>Speed does not matter: what counts is the number of moves.</b> Take your time to plan before you start.</p><p>There is one practice problem.</p>',
+   instructions:'<p>You will see three pegs of different heights with red, green and blue balls.</p><p>Make your board look like the <b>goal</b> picture shown above it. Click a peg to pick up its top ball, then click another peg to put it there.</p><p>Each problem tells you the smallest number of moves needed. Try to solve it in that number. <b>Speed does not matter: what counts is the number of moves.</b> Take your time to plan before you start.</p><p>There is one practice problem.</p>',
    run: runTOL, mouse:true },
  { id:'wcst', title:'Card Sorting Test (WCST-64)', category:'Planning, reasoning & flexibility', minutes:8,
    desc:'Match each card to one of four key cards by colour, shape or number. The rule is never told and changes without warning; only "Right"/"Wrong" feedback is given. Measures cognitive flexibility (set-shifting).',
@@ -880,7 +883,17 @@ function fsBox(){
     S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:'session', task_position:0, started:localISO(new Date()), metric:'full_screen_declined_at', value:localISO(new Date())}); }
     b.remove(); };
 }
-document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) disp.querySelector('.fsbox')?.remove(); });
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) { disp.querySelector('.fsbox')?.remove(); document.querySelector('.fsmid')?.remove(); return; }
+  // left full screen in the middle of a test: banner straight away (the test keeps running) and the time is saved
+  if (!S || !S.running || S.fsSkip || S.leaveHome) return;
+  S.summary.push({participant_id:S.pid, session_id:S.sessionId, task:S.cur?.task ?? 'session', task_position:S.cur?.pos ?? 0, started:localISO(new Date()), metric:'full_screen_exited_at', value:localISO(new Date())});
+  if (document.querySelector('.fsmid')) return;
+  const b = document.createElement('div'); b.className = 'fsmid';
+  b.innerHTML = '<span>You have left full screen.</span><button type="button">Go back to full screen</button>';
+  b.querySelector('button').onclick = e => { e.stopPropagation(); try { document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} };
+  document.body.append(b);
+});
 
 async function choiceTrial(o){
   await show('<div class="fix">+</div>'); await sleep(o.fix);
@@ -1533,7 +1546,7 @@ async function runHanoi(ctx){
       legal:(mv,top) => top === undefined || mv < top, timeLimit:180000, maxMoves: 4*(2**n-1) }; };
     const pr = prob(2); const p = await pegProblem(pr);
     ctx.record({block:'practice', trial:0, condition:'2 disks', min_moves:pr.minMoves, ...p});
-    await screen('Practice complete', '<p>Now the real problems. Remember: one disk at a time, never a larger disk on a smaller one, and as few moves as possible.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    await screen('Practice complete', '<p>Now the real problems. Remember: one disk at a time, never a larger disk on a smaller one, and as few moves as possible.</p><p><b>Speed does not matter:</b> take your time to plan before your first move.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
     // 12 fixed problems (structure of Humes et al., 1997): [start, goal, minimum moves, label]; pegs listed bottom → top, disk 1 = smallest
     const TEST = [
       [[[2], [3], [1]],[[], [], [3, 2, 1]],5,'3 disks, tower goal'],
@@ -1578,7 +1591,7 @@ async function runTOL(ctx){
     const run = pr => pegProblem({ start:T.START, goal:pr.goal, caps:T.caps, kind:'tol', minMoves:pr.min, legal:() => true, timeLimit:180000, maxMoves:4*pr.min });   // same cut-off rule as Tower of Hanoi
     const p = await run(T.practice);
     ctx.record({block:'practice', trial:0, condition:`${T.practice.min}-move`, stimulus:T.practice.goal.map(x=>x.join('')).join('|'), min_moves:T.practice.min, ...p});
-    await screen('Practice complete', '<p>Now the real problems. Take your time to plan before your first move, then try to solve each one in the number of moves shown.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
+    await screen('Practice complete', '<p>Now the real problems. Remember: try to solve each one in the number of moves shown.</p><p><b>Speed does not matter:</b> take your time to plan before your first move.</p>', 'Press the <kbd>SPACEBAR</kbd> to start');
     const list = ctx.quick ? [T.test[0], T.test[2], T.test[4]] : T.test, rows = []; let n = 0;
     for (const pr of list) {
       const r = await run(pr);
@@ -1864,20 +1877,21 @@ function qHTML(q){
 function testFeedback(T, ctx){
   const title = T.id === 'ravlt_delayed' ? 'Rey Auditory Verbal Learning Test' : T.title;
   // One row per rating: question, then "low anchor [1][2][3][4][5] high anchor"
-  const scale = (q, name, label, lo, hi) => `<div class="fbq" data-q="${q}"><span class="ql">${label}</span>
-    <div class="lk"><i class="lkline"></i>${[1,2,3,4,5].map(v => `<label><input type="radio" name="${name}" value="${v}"><b class="dot"></b><span>${v}</span></label>`).join('')}
-      <em class="lklo">${lo}</em><em class="lkhi">${hi}</em></div></div>`;
+  const scale = (q, name, label, names) => `<div class="fbq" data-q="${q}"><span class="ql">${label}</span>
+    <div class="lk">${[1,2,3,4,5].map(v => `<label><input type="radio" name="${name}" value="${v}"><b class="dot">${v}</b><span>${names[v-1]}</span></label>`).join('')}</div></div>`;   // every point labelled
   S.running = false; document.body.classList.remove('running'); legend('');
   $('#stage').classList.add('form');
   disp.innerHTML = `<form class="qf fbf" novalidate>
-    <p class="fbeye">Test complete · ${esc(title)}</p><h1>How was it?</h1>
-    ${scale('d', 'fb_d', 'How difficult was this test?', 'Very easy', 'Very difficult')}
-    ${scale('e', 'fb_e', 'How engaging was this test?', 'Not at all', 'Very engaging')}
-    ${scale('j', 'fb_j', 'How enjoyable was this test?', 'Not at all', 'Very enjoyable')}
+    <div class="fbhead"><h1>Thank you!</h1><p>You’ve finished the <b>${esc(title)}</b>. Before moving on, we’d love to hear how it felt for you.</p></div>
+    <div class="fbcard">
+    ${scale('d', 'fb_d', 'How difficult was this test?', ['Very easy','Easy','Neither easy nor difficult','Difficult','Very difficult'])}
+    ${scale('e', 'fb_e', 'How engaging was this test?', ['Not at all','A little','Moderately','Quite','Very engaging'])}
+    ${scale('j', 'fb_j', 'How enjoyable was this test?', ['Not at all','A little','Moderately','Quite','Very enjoyable'])}
     <div class="fbq" data-q="b"><span class="ql">Have you done this test before?</span>
       <div class="fbseg fbyn"><label><input type="radio" name="fb_b" value="yes"><span>Yes</span></label><label><input type="radio" name="fb_b" value="no"><span>No</span></label></div></div>
-    <div class="fbq"><label class="ql" for="fb_c">Anything else? <i>(optional)</i></label>
-      <textarea id="fb_c" name="fb_c" rows="2"></textarea></div>
+    <div class="fbq"><label class="ql" for="fb_c">Further thoughts <i>(optional)</i></label>
+      <textarea id="fb_c" name="fb_c" rows="2" placeholder="e.g. anything you liked or didn’t like, found frustrating or didn’t understand…"></textarea></div>
+    </div>
     <div class="fbend"><p id="qerr" class="qerr"></p><button type="submit" class="qgo">Continue</button></div></form>`;
   $('#stage').scrollTop = 0;
   const form = disp.querySelector('form');
@@ -2179,7 +2193,7 @@ async function runSession(){
     if (S.questionnaire) await questionnaire();
     await screen('INSTRUCTIONS', '<p>Welcome to this part of the testing session!</p><p>In this part you will need to complete a series of traditional cognitive tests. Each test begins with its own instructions.</p><p>Keep your fingers near the keyboard and respond as quickly and accurately as you can.</p>', KEYNOTE, true);
     for (let i = 0; i < S.seq.length; i++) {
-      const T = S.seq[i];
+      const T = S.seq[i]; S.cur = {task:dn(T.id), pos:i+1};
       if (T.before) await T.before();
       await screen(esc(T.title), T.instructions);
       const started = localISO(new Date());
@@ -2196,6 +2210,7 @@ async function runSession(){
 }
 
 function finish(aborted){
+  document.querySelector('.fsmid')?.remove();
   if (S.leaveHome) {                // left from an instruction screen with "Home"
     S.running = false; S.finished = true; S.aborted = true; legend(''); document.body.classList.remove('running');
     if (S.demo) { try { localStorage.removeItem(BPREFIX + S.sessionId + '_' + S.pid); } catch(e){} }
@@ -2223,10 +2238,14 @@ function saveTrials(){
 }
 function autoSave(){ saveTrials(); }
 function saveStatus(){
+  thxData();
   const el = $('#saveStatus'); if (!el) return;
-  const ok = S.trialsSaved && !S.dirty, f = `<b>${esc(fname(S))}</b>`;
-  el.innerHTML = `<li class="${ok ? 'ok' : 'no'}"><i>${ok ? '✓' : '!'}</i>${ok ? `The participant’s data has been downloaded to this computer: ${f}`
-    : S.dirty ? `Notes changed since the last download: download the data again (${f})` : `The participant’s data has not been downloaded yet (${f})`}</li>`;
+  const f = `<span style="white-space:nowrap">${esc(fname(S))}</span>`;
+  el.innerHTML = (S.trialsSaved ? 'Data downloaded to this computer: ' : 'Saving data to this computer as: ') + f;   // same wording and style as the thank-you screen
+}
+function thxData(){                 // data line on the thank-you screen, updated once the download has gone through
+  const el = $('#thxData'); if (!el) return;
+  el.innerHTML = S.trialsSaved ? `Data downloaded to this computer:<br><span style="white-space:nowrap">${esc(fname(S))}</span>` : `Saving data to this computer as:<br><span style="white-space:nowrap">${esc(fname(S))}</span>`;
 }
 function showThanks(){
   $('#stage').classList.remove('form');
@@ -2235,8 +2254,10 @@ function showThanks(){
     : S.aborted
     ? `<div class="scr"><h1>Session stopped</h1><div class="txt"><p>Thank you for your time.</p><p>Please let the researcher know.</p></div></div>`
     : S.demo
-      ? `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for trying the demo!</p></div></div>`
-      : `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for taking part!</p><p>Please let the researcher know that you have finished.</p></div></div>`;
+      ? `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for trying the demo!</p><p id="thxData" class="thxd"></p><p class="thxd2"><button type="button" class="thxres" id="thxRes">See your results</button></p></div></div>`
+      : `<div class="scr"><h1>Thank you!</h1><div class="txt"><p>You have completed all the tests. Thank you for taking part!</p><p>Please let the researcher know that you have finished.</p><p id="thxData" class="thxd"></p></div></div>`;
+  thxData();
+  $('#thxRes')?.addEventListener('click', () => { try { window.open('battery_dashboard.html?file=' + encodeURIComponent(fname(S)), '_blank'); } catch(e){} });   // demos only: opens the dashboard empty; the person loads the file just downloaded
   legendEl.innerHTML = '<button type="button" class="rlink" id="rLink">Researcher</button>';
   $('#rLink').onclick = showResearcher;
 }
@@ -2245,12 +2266,10 @@ function showResearcher(){
   $('#stage').classList.add('form');
   disp.innerHTML = `<div class="rpanel">
     <h1>Researcher</h1>
-    <section><h2>Data file</h2>
-      <ul id="saveStatus" class="savest"></ul>
-      <div class="rbtns"><button type="button" id="dT">Download data again</button></div></section>
-    <section><h2>Notes after the session</h2><label class="rhint" for="eNotes">Optional; saved in the data file. Download the data file again after editing.</label>
+    <p id="saveStatus" class="rsave"></p>
+    <section><h2>Notes after the session <i class="opt">(optional)</i></h2><label class="rhint" for="eNotes">Saved in the data file. Download the data again after editing.</label>
       <textarea id="eNotes" placeholder="e.g. fire alarm during Stroop; participant misunderstood N-back instructions">${esc(S.notesAfter || '')}</textarea></section>
-    <div class="rfoot"><button type="button" id="back2">← Back to the thank-you screen</button><button type="button" id="newS" class="vr">Close this session</button></div>
+    <div class="rfoot"><button type="button" id="back2">← Back to the thank-you screen</button><button type="button" id="dT">Download data again</button><button type="button" id="newS" class="vr">Close this session</button></div>
   </div>`;
   saveStatus();
   $('#eNotes').addEventListener('input', () => { S.notesAfter = $('#eNotes').value.trim(); S.dirty = true; putNotes(); backup(); saveStatus(); });

@@ -34,6 +34,7 @@
   .loader input, .loader select { font-size: 13px; }
   .drop { margin-top: 14px; border: 2px dashed var(--line); border-radius: 10px; padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
   .drop.over { border-color: var(--c0); }
+  .drop { cursor: default; } .drop b.fname { color: var(--ink, inherit); white-space: nowrap; } .drop br + b, .drop b { font-weight: 600; }
   body.empty .tiles, body.empty section, body.empty details, body.empty .take, body.empty h1, body.empty .sub { display: none; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
@@ -60,7 +61,8 @@
   td.fbcol.mainc { min-width: 190px; } td.fbc.fbcol { min-width: 180px; max-width: 260px; }
   .legend .mtick { display: inline-block; width: 0; height: 12px; border-left: 1.5px dashed var(--fg); margin: 0 6px 0 3px; vertical-align: -2px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-  .gcol { background: color-mix(in srgb, var(--line) 40%, transparent); border-radius: 6px; padding: 6px 12px 8px; margin: -6px 0; color: var(--muted); }   /* group half: same faint grey band as table group columns */
+  .cols { gap: 0; } .pcol { padding-right: 14px; }
+  .gcol { border-left: 2px dotted color-mix(in srgb, var(--muted) 45%, transparent); padding-left: 14px; color: var(--muted); }   /* group half: split from the participant by a dotted line */
   .cols:has(.gcol[hidden]) { grid-template-columns: 1fr; }
   .ch { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
   .gcol .v { color: var(--muted); }
@@ -96,6 +98,16 @@
   .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   th small { display: block; font-weight: 400; font-size: .85em; color: var(--muted); }
   td.fbc { min-width: 220px; font-size: 12.5px; } td.fbc .lbl { color: var(--muted); }
+  body:not(.groupview) .gonly { display: none !important; }
+  body.groupview .card .n:not(.gonly), body.groupview .pcol { display: none; }
+  body.groupview .gcol { border-left: 0; padding-left: 0; }
+  body.groupview .gcol .v, body.groupview .gcol .vs { color: var(--fg); }
+  .chart .pdot { fill: var(--muted); fill-opacity: .75; stroke: var(--panel); stroke-width: .8; }
+  .legend .pdotk { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 75%, transparent); margin: 0 6px 0 2px; vertical-align: 0; }
+  table.grid { font-size: 13px; } table.grid th.rot { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; padding: 6px 4px; vertical-align: bottom; text-align: left; }
+  table.grid td, table.grid th { padding: 5px 6px; } table.grid td.num { min-width: 34px; }
+  table.grid td.pname button { font: inherit; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline dotted; text-underline-offset: 3px; cursor: default; }
+  table.grid tr.gmrow td { border-top: 2px solid var(--line); color: var(--muted); }
   td.cmp, th.cmpcol { background: color-mix(in srgb, var(--line) 40%, transparent); }   /* group columns: faint grey band */
 </style>
 </head>
@@ -128,15 +140,15 @@
     <div class="card"><div class="k">Average success per test</div>
       <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="avg">—</div></div>
         <div class="gcol" data-group="avg" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
-      <div class="n">Each test weighted equally</div></div>
+      <div class="n">Each test weighted equally</div><div class="n gonly" data-grange="avg"></div></div>
     <div class="card"><div class="k">All scored items pooled</div>
       <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="pooled">—</div></div>
         <div class="gcol" data-group="pooled" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
-      <div class="n">Participant: <span data-bind="correct">—</span> of <span data-bind="total">—</span> items successful</div></div>
+      <div class="n">Participant: <span data-bind="correct">—</span> of <span data-bind="total">—</span> items successful</div><div class="n gonly" data-grange="pooled"></div></div>
     <div class="card"><div class="k">Tests at 90% or better</div>
       <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v" data-bind="tests90">—</div></div>
         <div class="gcol" data-group="tests90" hidden><div class="ch gn"></div><div class="v gval">—</div></div></div>
-      <div class="n">Out of <span data-bind="tests">—</span> tests</div></div>
+      <div class="n">Out of <span data-bind="tests">—</span> tests</div><div class="n gonly" data-grange="tests90"></div></div>
     <div class="card"><div class="k">Weakest test</div>
       <div class="cols"><div class="pcol"><div class="ch">Participant</div><div class="v sm" data-bind="lowestTest">—</div><div class="vs" data-bind="lowestRate">—</div></div>
         <div class="gcol" data-group="lowestTest" hidden><div class="ch gn"></div><div class="v sm gval">—</div><div class="vs gsub">—</div></div></div></div>
@@ -149,11 +161,17 @@
     <div class="chart" id="chart"></div>
   </section>
 
+  <section class="gonly">
+    <h2>Success % by participant</h2>
+    <p class="gnote">One row per participant (click a name to see their results). Red: 15 points or more below the group median for that test.</p>
+    <div class="tablewrap wide"><table class="grid" id="grid"></table></div>
+  </section>
+
   <section>
     <h2>Detail by test</h2>
     <div class="tablewrap wide">
       <table>
-        <thead><tr>
+        <thead id="thead"><tr>
           <th data-sort="test">Test</th><th data-sort="domain">Domain</th><th data-sort="measure">Counts as success</th>
           <th data-sort="correct" class="num">Successes</th><th data-sort="total" class="num">Items<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(trials, words, puzzles)</span></th><th data-sort="rate" class="num">Success %</th><th data-sort="groupMean" class="num cmpcol">Group<br>success %</th><th data-sort="median_rt" class="num">Median RT (ms)</th><th data-sort="groupRt" class="num cmpcol">Group median<br>RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th>
                   <th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(as defined in the battery)</span></th>
@@ -169,6 +187,7 @@
     <summary>How success is defined for each test</summary>
     <ul>
       <li>Only test trials are counted; practice trials are left out.</li>
+      <li>All participants view (shown first when 2 or more participants are loaded): group means across all loaded sessions of the same kind; ranges are lowest–highest participant; dots in the chart are individual participants.</li>
       <li>Median RT only counted over successful trials.</li>
       <li>Group: all loaded sessions of the same kind, including this participant.</li>
       <li>Group success %: mean of all loaded participants&#39; success rates.</li>
@@ -418,7 +437,9 @@ function renderLegend() {
     sw.className = 'sw'; sw.style.background = colorOf(d);
     s.append(sw, d); return s;
   }));
-  if (GROUP.n >= 2) {
+  if (document.body.classList.contains('groupview')) {
+    const b = document.createElement('span'); b.innerHTML = '<i class="pdotk"></i>'; b.append('One participant (bar: group mean)'); lg.append(b);
+  } else if (GROUP.n >= 2) {
     const b = document.createElement('span'); b.innerHTML = '<i class="mtick"></i>';
     b.append(`Group mean (${GROUP.n} participants, ${GROUP.label})`);
     lg.append(b);
@@ -436,8 +457,8 @@ function renderChart(scores) {
   let maxL = 0;
   rows.forEach((r) => { const t = svgEl('text', {class: 'lab'}, svg); t.textContent = r.test; maxL = Math.max(maxL, t.getComputedTextLength()); t.remove(); });
   // Narrow screens: test name sits above its bar, so the bar can use the full width.
-  const hasG = rows.some((r) => r.groupMean != null);
-  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = hasG ? 138 : 42;
+  const hasG = rows.some((r) => r.groupMean != null), hasD = rows.some((r) => r.dots);
+  const left = narrow ? 0 : Math.min(maxL + 10, W * 0.48), right = hasG ? 138 : hasD ? 92 : 42;
   const x = (v) => left + (W - right - left) * v / 100;
   const band = narrow ? 18 : rowH * 0.78, yOf = (i) => top + i * rowH + (narrow ? rowH - band - 3 : (rowH - band) / 2);
 
@@ -456,9 +477,10 @@ function renderChart(scores) {
     svgEl('rect', {x: x(0), y: yOf(i), width: Math.max(1, x(r.rate) - x(0)), height: band, rx: 2, style: `fill:${colorOf(r.domain)}`}, svg);
     if (r.groupMean != null) svgEl('line', {class: 'gmean', x1: x(r.groupMean), x2: x(r.groupMean), y1: yOf(i) - 3, y2: yOf(i) + band + 3}, svg);
     // Participant value right at the end of the bar; group value (if any) after it, muted. A halo keeps text readable over the dashed line.
-    const val = svgEl('text', {class: 'val', x: x(r.rate) + 5, y: yc, dy: '0.35em'}, svg);
-    const pv = svgEl('tspan', {}, val); pv.textContent = r.rate + '%';
-    if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `(group: ${r.groupMean}%)`; }
+    if (r.dots) r.dots.forEach((d) => svgEl('circle', {class: 'pdot', cx: x(d), cy: yc, r: 2.6}, svg));   // one dot per participant
+    const val = svgEl('text', {class: 'val', x: r.dots ? x(100) + 10 : x(r.rate) + 5, y: yc, dy: '0.35em'}, svg);
+    const pv = svgEl('tspan', {}, val); pv.textContent = (r.dots ? 'group ' : '') + r.rate + '%';
+    if (r.groupMean != null) { const gv = svgEl('tspan', {class: 'gval', dx: 6}, val); gv.textContent = `(group ${r.groupMean}%)`; }
   });
 }
 
@@ -466,7 +488,7 @@ function renderTable(scores, trials) {
   const tb = document.getElementById('table-body');
   const fbBy = Object.fromEntries(feedbackOf(trials || []).map((f) => [f.task, f]));
   tb.replaceChildren();
-  LAST_TABLE = [scores, trials];
+  LAST_TABLE = () => renderTable(scores, trials);
   const order = (d) => DOMAINS.indexOf(d), fbBy0 = fbBy;
   const val = (r) => { const k = SORT.key;
     if (k === 'domain') return order(r.domain);
@@ -496,7 +518,7 @@ function renderTable(scores, trials) {
       if (!r.main.length) td.textContent = '—';
       r.main.forEach((m, i) => { const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
         const a = document.createElement('span'); a.textContent = `${m.name}: ${m.value}${u(m)}`; line.append(a);
-        if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group: ${m.group}${u(m)})`; line.append(g); }
+        if (m.group != null) { const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (group ${m.group}${u(m)})`; line.append(g); }
         td.append(line); }); }
     feedbackCells(tr, r, fbBy);
   });
@@ -508,7 +530,7 @@ document.addEventListener('click', (e) => { const th = e.target.closest('th[data
   const k = th.dataset.sort, textCol = ['test', 'measure', 'comments', 'domain'].includes(k);
   if (SORT.key !== k) SORT = {key: k, dir: textCol ? 1 : -1};
   else if (SORT.dir === (textCol ? 1 : -1)) SORT.dir = -SORT.dir; else SORT = {key: null, dir: 1};
-  renderTable(...LAST_TABLE); });
+  LAST_TABLE(); });
 // Participant feedback per test (asked once per test: Simple + Choice RT share one answer, so do Word recall + Word recognition)
 const FB_TASK = {'Simple reaction time': 'simple_choice_reaction_time', 'Choice reaction time': 'simple_choice_reaction_time', 'Word recall': 'rey_avlt_delayed', 'Word recognition': 'rey_avlt_delayed'};
 const fbTaskOf = (test) => FB_TASK[test] || Object.keys(TASK_TITLE).find((k) => TASK_TITLE[k] === test);
@@ -521,7 +543,7 @@ function feedbackCells(tr, r, fbBy) {
         ['Done before', f.before === 'yes' ? 'Yes' : f.before === 'no' ? 'No' : '—', g.b.length ? Math.round(100 * g.b.filter((x) => x === 'yes').length / g.b.length) + '%' : '—']]
     .forEach(([name, v, gv]) => { const line = document.createElement('div'); line.className = 'ms';
       const a = document.createElement('span'); a.textContent = `${name}: ${v ?? '—'}`; line.append(a);
-      if (on) { const s2 = document.createElement('span'); s2.className = 'cmp'; s2.textContent = ` (group: ${gv})`; line.append(s2); }
+      if (on) { const s2 = document.createElement('span'); s2.className = 'cmp'; s2.textContent = ` (group ${gv})`; line.append(s2); }
       td.append(line); });
   const tc = tr.insertCell(); tc.className = 'fbc fbcol'; tc.textContent = f && f.comments ? f.comments : '—';
 }
@@ -659,6 +681,8 @@ const mean = (v) => v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.lengt
 function showSession(key) {
   const errEl = document.getElementById('error');
   try {
+    if (key === ALL) return showGroup();
+    document.body.classList.remove('groupview'); document.getElementById('thead').innerHTML = THEAD;
     const trials = SESSIONS.get(key);
     const scores = scoreTests(trials);
     GROUP = groupScores(key);
@@ -682,6 +706,91 @@ function showSession(key) {
     errEl.hidden = false;
   }
 }
+/* ---------- All participants view ---------- */
+const ALL = '__all__', THEAD = document.getElementById('thead').innerHTML;
+const rng = (v, u = '') => v.length ? `${Math.min(...v)}–${Math.max(...v)}${u}` : '—';
+const sd = (v) => { if (v.length < 2) return null; const m = v.reduce((a, b) => a + b, 0) / v.length; return Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1)); };
+function showGroup() {
+  const errEl = document.getElementById('error');
+  // Kind shown: the most common kind among loaded sessions (real data of one battery version and mode, or example data)
+  const kinds = {}; for (const rows of SESSIONS.values()) { const k = kindOf(rows); (kinds[k.key] = kinds[k.key] || {...k, n: 0}).n++; }
+  const kind = Object.values(kinds).sort((a, b) => b.n - a.n)[0], left = SESSIONS.size - kind.n;
+  const tests = {}, people = [], fb = {}, mainMeta = {};
+  const keys = [...SESSIONS.keys()].sort(), pidOf = (k) => k.split(' · ')[0], dup = (k) => keys.filter((x) => pidOf(x) === pidOf(k)).length > 1;
+  for (const k of keys) {
+    const rows = SESSIONS.get(k); if (kindOf(rows).key !== kind.key) continue;
+    const sc = scoreTests(rows); if (!sc.length) continue;
+    const name = dup(k) ? `${pidOf(k)} (${k.split(' · ')[1]})` : pidOf(k), sum = summarize(sc, rows), rates = {};
+    people.push({key: k, name, sum, rates});
+    sc.forEach((r) => { const t = tests[r.test] = tests[r.test] || {test: r.test, domain: r.domain, measure: r.measure, rates: [], rts: [], correct: [], total: [], mains: {}};
+      t.rates.push(r.rate); t.correct.push(r.correct); t.total.push(r.total); if (r.median_rt != null) t.rts.push(r.median_rt); rates[r.test] = r.rate; });
+    Object.entries(mainScores(rows)).forEach(([t, list]) => list.forEach((m, i) => { if (!tests[t]) return;
+      const mm = tests[t].mains[m.name] = tests[t].mains[m.name] || {name: m.name, unit: m.unit, dec: m.dec, order: i, v: []}; mm.v.push(m.value); }));
+    feedbackOf(rows).forEach((f) => { const g = fb[f.task] = fb[f.task] || {d: [], e: [], j: [], b: [], c: []};
+      if (f.difficulty != null) g.d.push(f.difficulty); if (f.engagement != null) g.e.push(f.engagement); if (f.enjoyment != null) g.j.push(f.enjoyment);
+      if (f.before) g.b.push(f.before); if (f.comments) g.c.push(`${name}: ${f.comments}`); });
+  }
+  if (!people.length) { errEl.textContent = 'No scorable test trials found in the loaded files.'; errEl.hidden = false; return; }
+  document.body.classList.add('groupview'); document.body.classList.remove('empty'); errEl.hidden = true;
+  GROUP = {n: people.length, label: kind.label};
+  document.querySelector('h1[data-bind="participant"]').textContent = 'All participants';
+  const gn = document.getElementById('gnote'); gn.hidden = false;
+  gn.textContent = `${people.length} participant${people.length > 1 ? 's' : ''} (${kind.label})${left ? `; ${left} other session${left > 1 ? 's' : ''} of a different battery version or mode not included` : ''}. Choose a participant at the top to see their own results.`;
+  document.getElementById('savednote').hidden = true;
+  // Cards: group mean, with the range across participants underneath
+  const S = people.map((p) => p.sum), avgs = S.map((x) => parseFloat(x.avg)), pools = S.map((x) => parseFloat(x.pooled)), t90 = S.map((x) => x.tests90);
+  const T = Object.values(tests).map((t) => ({...t, rate: mean(t.rates)}));
+  const lo = T.reduce((m, t) => (t.rate < m.rate ? t : m), T[0]);
+  const card = (k, v, sub) => { const el = document.querySelector(`[data-group="${k}"]`); el.hidden = false; el.querySelector('.gval').textContent = v; const s2 = el.querySelector('.gsub'); if (s2) s2.textContent = sub || ''; };
+  card('avg', pc(avgs.reduce((a, b) => a + b, 0) / avgs.length)); card('pooled', pc(pools.reduce((a, b) => a + b, 0) / pools.length));
+  card('tests90', (Math.round(10 * t90.reduce((a, b) => a + b, 0) / t90.length) / 10).toString()); card('lowestTest', lo.test, `${lo.rate}% success (${rng(lo.rates, '%')})`);
+  const gr = (k, txt) => { document.querySelector(`[data-grange="${k}"]`).textContent = txt; };
+  gr('avg', `Range ${rng(avgs, '%')} · each test weighted equally`); gr('pooled', `Range ${rng(pools, '%')}`); gr('tests90', `Range ${rng(t90)} · out of ${T.length} tests`);
+  document.querySelectorAll('.gn').forEach((el) => { el.textContent = `Group (${people.length})`; el.title = ''; });
+  // Chart: bar = group mean, dots = participants
+  current = T.map((t) => ({...t, dots: t.rates})); renderLegend(); renderChart(current);
+  // Participant × test grid
+  const order = [...T].sort((a, b) => DOMAINS.indexOf(a.domain) - DOMAINS.indexOf(b.domain) || b.rate - a.rate), med = Object.fromEntries(order.map((t) => [t.test, median(t.rates)]));
+  const grid = document.getElementById('grid');
+  grid.innerHTML = `<thead><tr><th>Participant</th>${order.map((t) => `<th class="rot" title="${t.domain}">${t.test}</th>`).join('')}</tr></thead>`;
+  const gb = grid.createTBody();
+  people.forEach((p) => { const tr = gb.insertRow(), td = tr.insertCell(); td.className = 'pname';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name; b.onclick = () => { document.getElementById('pick').value = p.key; showSession(p.key); window.scrollTo(0, 0); }; td.append(b);
+    order.forEach((t) => { const c = tr.insertCell(), v = p.rates[t.test]; c.className = 'num' + (v != null && v <= med[t.test] - 15 ? ' low' : ''); c.textContent = v == null ? '—' : v + '%'; }); });
+  { const tr = gb.insertRow(); tr.className = 'gmrow'; tr.insertCell().textContent = 'Group mean'; order.forEach((t) => { const c = tr.insertCell(); c.className = 'num'; c.textContent = t.rate + '%'; }); }
+  // Detail table for the group
+  const avg1 = (v) => v.length ? (Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10).toFixed(1) : '—';
+  T.forEach((t) => { const f = fb[fbTaskOf(t.test)] || {d: [], e: [], j: [], b: [], c: []}; t.fb = f; t.fbd = f.d.length ? f.d.reduce((a, b) => a + b, 0) / f.d.length : null;
+    t.n = t.rates.length; t.sd = sd(t.rates); t.min = Math.min(...t.rates); t.median_rt = mean(t.rts); t.comments = f.c.join(' ') || null; });
+  document.getElementById('thead').innerHTML = `<tr><th data-sort="test">Test</th><th data-sort="domain">Domain</th><th data-sort="measure">Counts as success</th>
+    <th data-sort="n" class="num">n</th><th data-sort="rate" class="num">Mean<br>success %</th><th data-sort="sd" class="num">SD</th><th data-sort="min" class="num">Range<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(lowest–highest)</span></th>
+    <th data-sort="median_rt" class="num">Median RT (ms)<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean of medians)</span></th><th>Main scores<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean, range in brackets)</span></th>
+    <th data-sort="fbd" class="fbcol">Participant feedback<br><span style="font-weight:400;font-size:.85em;color:var(--muted)">(mean ratings 1–5)</span></th><th data-sort="comments" class="fbcol">Feedback comments</th></tr>`;
+  const renderG = () => {
+    const tb = document.getElementById('table-body'); tb.replaceChildren(); LAST_TABLE = renderG;
+    const val = (r) => SORT.key === 'domain' ? DOMAINS.indexOf(r.domain) : r[SORT.key] ?? null;
+    const cmp = (a, b) => { const x = val(a), y = val(b); if (x == null || x === '') return (y == null || y === '') ? 0 : 1; if (y == null || y === '') return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * SORT.dir; };
+    const rows = SORT.key ? [...T].sort((a, b) => cmp(a, b) || DOMAINS.indexOf(a.domain) - DOMAINS.indexOf(b.domain)) : [...T].sort((a, b) => DOMAINS.indexOf(a.domain) - DOMAINS.indexOf(b.domain) || b.rate - a.rate);
+    document.querySelectorAll('th[data-sort]').forEach((th) => { th.classList.toggle('sorted', th.dataset.sort === SORT.key);
+      th.querySelector('.arr')?.remove(); if (th.dataset.sort === SORT.key) { const a = document.createElement('span'); a.className = 'arr'; a.textContent = SORT.dir > 0 ? '▲' : '▼'; th.firstChild.after(a); } });
+    rows.forEach((t) => { const tr = tb.insertRow(), cell = (v, cls) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; };
+      cell(t.test); cell(t.domain); cell(t.measure); cell(String(t.n), 'num'); cell(t.rate + '%', 'num' + (t.rate < 70 ? ' low' : ''));
+      cell(t.sd == null ? '—' : String(Math.round(t.sd)), 'num'); cell(rng(t.rates, '%'), 'num'); cell(t.median_rt == null ? '—' : String(t.median_rt), 'num');
+      { const td = tr.insertCell(); td.className = 'mainc', u = (m) => m.unit === '%' ? '%' : m.unit ? ' ' + m.unit : '';
+        const ms = Object.values(t.mains).sort((a, b) => a.order - b.order); if (!ms.length) td.textContent = '—';
+        ms.forEach((m, i) => { const d = m.dec || (m.unit === '' ? 1 : 0), r = (x) => Math.round(10 ** d * x) / 10 ** d;
+          const line = document.createElement('div'); line.className = 'ms' + (i ? '' : ' first');
+          const a = document.createElement('span'); a.textContent = `${m.name}: ${r(m.v.reduce((x, y) => x + y, 0) / m.v.length)}${u(m)}`; line.append(a);
+          const g = document.createElement('span'); g.className = 'cmp'; g.textContent = ` (${r(Math.min(...m.v))}–${r(Math.max(...m.v))})`; line.append(g); td.append(line); }); }
+      { const td = tr.insertCell(), f = t.fb; td.className = 'mainc fbcol';
+        if (!f.d.length && !f.b.length) td.textContent = '—';
+        else [['Difficulty', avg1(f.d)], ['Engagement', avg1(f.e)], ['Enjoyment', avg1(f.j)], ['Done before', f.b.length ? Math.round(100 * f.b.filter((x) => x === 'yes').length / f.b.length) + '% yes' : '—']]
+          .forEach(([n, v]) => { const line = document.createElement('div'); line.className = 'ms'; line.textContent = `${n}: ${v}`; td.append(line); }); }
+      { const td = tr.insertCell(); td.className = 'fbc fbcol'; if (!t.fb.c.length) td.textContent = '—'; t.fb.c.forEach((c) => { const d = document.createElement('div'); d.textContent = c; td.append(d); }); }
+    });
+  };
+  SORT = {key: null, dir: 1}; renderG();
+}
 async function addFiles(files) {
   const errEl = document.getElementById('error'), bad = [];
   for (const f of files) {
@@ -696,11 +805,13 @@ async function addFiles(files) {
 function refreshSessions(select) {
   const keys = [...SESSIONS.keys()].sort(), pick = document.getElementById('pick');
   const pidOf = (k) => k.split(' · ')[0], dup = (k) => keys.filter((x) => pidOf(x) === pidOf(k)).length > 1;
-  pick.replaceChildren(...keys.map((k) => { const o = document.createElement('option'); o.value = k;
-    o.textContent = dup(k) ? `${pidOf(k)} (${k.split(' · ')[1]})` : pidOf(k); return o; }));
+  const opts = keys.map((k) => { const o = document.createElement('option'); o.value = k;
+    o.textContent = dup(k) ? `${pidOf(k)} (${k.split(' · ')[1]})` : pidOf(k); return o; });
+  if (keys.length >= 2) { const o = document.createElement('option'); o.value = ALL; o.textContent = `All participants (${keys.length})`; opts.unshift(o); }
+  pick.replaceChildren(...opts);
   document.getElementById('pick-wrap').hidden = keys.length < 2;
   document.getElementById('drop').hidden = keys.length > 0;
-  if (keys.length) { pick.value = select || keys[keys.length - 1]; showSession(pick.value); }
+  if (keys.length) { pick.value = select || (keys.length >= 2 ? ALL : keys[0]); showSession(pick.value); }   // 2+ participants: group view first
 }
 
 renderLegend();
@@ -729,12 +840,17 @@ if (/[?&]session\b/.test(location.search)) {
     if (!got) { const el = document.getElementById('error'); el.textContent = 'The session data did not arrive from the battery. Use Load data files to open the data file it downloaded.'; el.hidden = false; }
   }, 1500);
 }
+/* Opened from the end of a demo ("See your results"): the page starts empty and asks the person to load the file
+   the battery just downloaded, so they see how the dashboard is used. */
+const askFile = new URLSearchParams(location.search).get('file');
+if (askFile) document.getElementById('drop').innerHTML = `<b>Load your data file to see your results</b><br>The battery downloaded it to this computer as <b class="fname">${askFile.replace(/[<>&"]/g, '')}</b> (usually in your Downloads folder).<br>Drop it here, or click here to choose it.`;
+document.getElementById('drop').addEventListener('click', () => document.getElementById('file-input').click());
 if (/[?#&]demo\b/.test(location.search + location.hash)) setTimeout(() => document.getElementById('fake-btn').click(), 0);
 document.getElementById('file-input').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
 document.getElementById('fake-btn').addEventListener('click', () => {
   let first;
   for (let i = 0; i < 4; i++) { const rows = makeFakeSession(), k = `${rows[0].participant_id} · ${rows[0].session_id}`; SESSIONS.set(k, rows); first = first || k; }
-  refreshSessions(first);   // show the first example participant
+  refreshSessions();   // opens on the All participants view
 });
 document.getElementById('pick').addEventListener('change', (e) => showSession(e.target.value));
 const dropEl = document.getElementById('drop');
